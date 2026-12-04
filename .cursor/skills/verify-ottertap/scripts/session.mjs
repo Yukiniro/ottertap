@@ -1,75 +1,18 @@
 #!/usr/bin/env node
-// OtterTap verification session. From the repo root:
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs launch
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs doctor
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive popup-playback
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive skip-step
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive skip-with-rate
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive volume-step
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive fine-wheel
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive coarse-step
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive rate-step
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive extension-pip
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive default-rate
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive hold-boost
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive hold-skip-combo
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive frame-step
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive hotkey-remap
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive floating-speed
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive floating-playback
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive floating-entry-note
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive floating-open-panel
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive floating-while-playing
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive floating-hidden-sites
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive wheel-direction
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive fullscreen-wheel
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive sidebar-ignore
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive settings-memory-filter
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive settings-sites-filter
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive settings-floating-hidden-filter
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive settings-current-site
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive settings-clear-remembered
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive horizontal-mirror
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive progress-mark
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive mute-other-tabs
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive mute-others-undo
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive listen-current
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive auto-mute-others
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive quiet-feedback
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive mirror-mark-commands
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive mirror-mark-feedback
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive auto-follow-playing
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive selection-highlight
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive prev-next-media
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive panel-media-list
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive float-prev-next
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive float-pip
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive page-pip
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive pip-feedback
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive pip-active
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive pip-away-tab
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive pip-auto-hide
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive pip-auto-scroll
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive pip-auto-exit
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive pip-auto-excluded-sites
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive pip-auto-feedback
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive resume-save
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive sleep-timer
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive sleep-timer-cancel
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive sleep-timer-hints
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive remaining-at-rate
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs drive floating-sleep-note
-//   node .cursor/skills/verify-ottertap/scripts/session.mjs cleanup
+// OtterTap verification session.
+// node .cursor/skills/verify-ottertap/scripts/session.mjs <launch|doctor|drive|cleanup> [feature]
+// Feature names are `supportedFeatures`. Steps are features/<feature>.md.
 
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
 import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
-import { openSync, closeSync, readFileSync, readlinkSync, readdirSync, unlinkSync } from 'node:fs';
+import { openSync, closeSync, readFileSync, readlinkSync, readdirSync, statSync, unlinkSync } from 'node:fs';
 import { createServer as createNetServer } from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
+import { mayKillRecordedProcess, sessionScriptStale } from '../../../../lib/agent-checks.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const extensionPath = path.join(root, '.output', 'chrome-mv3');
@@ -658,6 +601,7 @@ async function driveSidebarIgnore(context, dir, note) {
 }
 
 async function drivePopupPlayback(context, dir, note) {
+  await rm(dir, { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
   const fixture = await openFixture(context);
   try {
@@ -3314,6 +3258,7 @@ async function serve() {
       uiLanguage: info.uiLanguage,
       serviceWorker: info.serviceWorker,
       backgroundMtimeMs: info.backgroundMtimeMs,
+      scriptMtimeMs: statSync(fileURLToPath(import.meta.url)).mtimeMs,
       browserPids: descendantPids(process.pid),
     };
     await writeJson(sessionPath, session);
@@ -8197,6 +8142,10 @@ async function drive(feature) {
   if (!supportedFeatures.includes(feature)) throw new Error(`用法：drive ${supportedFeatures.join('|')}`);
   const session = await readJson(sessionPath);
   if (!alive(session.pid)) throw new Error('会话没有在跑。先 launch');
+  const scriptMtimeMs = statSync(fileURLToPath(import.meta.url)).mtimeMs;
+  if (sessionScriptStale(session.scriptMtimeMs, scriptMtimeMs)) {
+    throw new Error('session.mjs 比正在运行的 serve 新，或这次会话没有记下脚本时间。先 cleanup 再 launch，然后才能 drive。sessionScriptStale（lib/agent-checks.ts）');
+  }
   const result = await callSession(session, 'POST', '/drive', { feature });
   console.log(`ottertap-verify drove feature=${result.feature} evidence=${result.evidenceDir}`);
   console.log(JSON.stringify(result.state, null, 2));
@@ -8326,8 +8275,6 @@ async function drivePipAwayTab(context, dir, note) {
   }
 }
 
-// Playwright turns on focus emulation for every page it drives, which keeps `document.visibilityState` at `visible`
-// even behind another tab. Hiding a tab for real needs a browser reached without those overrides.
 async function launchPlainBrowser(note, name = 'pip-auto-hide') {
   const port = await freePort();
   const profile = `${profileDir}-${name}`;
@@ -11860,13 +11807,12 @@ async function cleanup() {
   const recorded = new Set(session?.browserPids ?? []);
   for (const pid of pidsUsingProfile(profileDir)) recorded.add(pid);
   for (const pid of recorded) {
-    if (!alive(pid) || pid === process.pid) continue;
-    if (!cmdline(pid).includes(profileDir)) continue;
+    if (!mayKillRecordedProcess({ pid, selfPid: process.pid, cmdline: cmdline(pid), profileDir, alive: alive(pid) })) continue;
     try { process.kill(pid, 'SIGTERM'); } catch { /* already gone */ }
   }
   await new Promise(resolve => setTimeout(resolve, 300));
   for (const pid of recorded) {
-    if (!alive(pid) || !cmdline(pid).includes(profileDir)) continue;
+    if (!mayKillRecordedProcess({ pid, selfPid: process.pid, cmdline: cmdline(pid), profileDir, alive: alive(pid) })) continue;
     try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ }
   }
   if (path.resolve(stateDir).startsWith(path.resolve(evidenceRoot))) throw new Error('cleanup 拒绝删除证据目录');

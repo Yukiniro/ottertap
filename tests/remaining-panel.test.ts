@@ -86,7 +86,7 @@ test('直播、未知时长和不可 seek 不显示剩余', async () => {
   ]) {
     const view = await render(media);
     try {
-      assert.equal(view.host.querySelector('#episode-remaining'), null);
+      assert.equal(view.host.querySelector('#episode-remaining') == null, true);
       assert.equal(view.line(), '');
     } finally { await view.close(); }
   }

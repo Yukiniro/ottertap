@@ -130,7 +130,7 @@ test('浮动药丸与弹出面板一键隐藏本站浮动，设置页可查看�
     assert.deepEqual(value.floatingHiddenSites, ['other.test'], '面板里关掉即撤销本站');
     await act(refresh);
     assert.ok(aside(), '撤销后入口回来');
-    assert.equal(floater.node.querySelector('[role="dialog"]'), null, '回来时不会自己展开药丸');
+    assert.equal(floater.node.querySelector('[role="dialog"]') == null, true, '回来时不会自己展开药丸');
 
     await act(async () => { panelToggle()!.click(); await new Promise(resolve => setTimeout(resolve, 20)); });
     assert.deepEqual(value.floatingHiddenSites, ['other.test', 'www.example.com'], '面板也能一键隐藏');

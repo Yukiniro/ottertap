@@ -89,8 +89,8 @@ test('设置页按主机名过滤隐藏浮动名单；恢复、导出导入都�
     assert.deepEqual(titlesIn(floating()), initial);
     assert.deepEqual(titlesIn(sitesSection()), rules);
     assert.deepEqual(titlesIn(memory()), ['kept.example', 'noted.test']);
-    assert.equal(floating().querySelector('#floating-hidden-no-match'), null);
-    assert.equal(floating().querySelector('[role="list"]'), floating().querySelector('[aria-label="隐藏浮动入口的站点"]'));
+    assert.equal(floating().querySelector('#floating-hidden-no-match') == null, true);
+    assert.ok(floating().querySelector('[role="list"]') === floating().querySelector('[aria-label="隐藏浮动入口的站点"]'));
 
     await type(hiddenFilter()!, 'Example');
     assert.equal(hiddenFilter()?.value, 'Example');
@@ -155,7 +155,7 @@ test('设置页按主机名过滤隐藏浮动名单；恢复、导出导入都�
 
     await type(hiddenFilter()!, 'zzzz');
     assert.deepEqual(titlesIn(floating()), []);
-    assert.equal(floating().querySelector('[role="list"]'), null, '无匹配时不留空白列表');
+    assert.equal(floating().querySelector('[role="list"]') == null, true, '无匹配时不留空白列表');
     assert.equal(floating().querySelector('#floating-hidden-no-match')?.textContent, '没有匹配的隐藏站点。');
     assert.equal(hiddenFilter()?.getAttribute('aria-describedby'), 'floating-hidden-no-match');
     assert.deepEqual(storedHidden(), ['alpha.test', 'beta.example', 'gamma.example', 'delta.test']);
@@ -169,7 +169,7 @@ test('设置页按主机名过滤隐藏浮动名单；恢复、导出导入都�
     assert.deepEqual(value.floatingHiddenSites, []);
     assert.equal(hiddenFilter(), null, '名单空了就不留过滤框');
     assert.match(floating().textContent ?? '', /还没有站点/);
-    assert.equal(floating().querySelector('#floating-hidden-no-match'), null);
+    assert.equal(floating().querySelector('#floating-hidden-no-match') == null, true);
     assert.equal(memoryFilter()?.value, 'kept');
     assert.deepEqual(titlesIn(memory()), ['kept.example']);
     assert.deepEqual(value.sites, rules);

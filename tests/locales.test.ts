@@ -13,7 +13,7 @@ test('扩展文案键、占位符和语言标记一致', () => {
   const en = read('../locales/en.yml');
   for (const file of files) {
     const messages = read(`../locales/${file}`);
-    assert.deepEqual(Object.keys(messages).sort(), Object.keys(en).sort(), file);
+    assert.deepEqual(Object.keys(messages).sort(), Object.keys(en).sort(), `${file} keys must match en.yml`);
     for (const [key, value] of Object.entries(messages)) {
       assert.notEqual(value, '', `${file} ${key}`);
       assert.deepEqual(names(en[key] ?? ''), names(value), `${file} ${key}`);
@@ -35,7 +35,7 @@ test('官网文案键和占位符一致', () => {
   const en = read('../site/locales/en.yml');
   for (const file of files) {
     const messages = read(`../site/locales/${file}`);
-    assert.deepEqual(Object.keys(messages).sort(), Object.keys(en).sort(), file);
+    assert.deepEqual(Object.keys(messages).sort(), Object.keys(en).sort(), `${file} keys must match en.yml`);
     for (const [key, value] of Object.entries(messages)) {
       assert.notEqual(value, '', `${file} ${key}`);
       assert.deepEqual(names(en[key] ?? ''), names(value), `${file} ${key}`);

@@ -101,7 +101,7 @@ test('面板在画中画中显示退出和短状态，换选中或退出后跟�
     assert.equal(exit.getAttribute('aria-pressed'), 'true');
     assert.equal(exit.getAttribute('aria-describedby'), 'pip-status');
     assert.equal(host.querySelector('#pip-status')?.textContent, '画中画中');
-    assert.equal(host.querySelector('#pip-hint'), null);
+    assert.equal(host.querySelector('#pip-hint') == null, true);
     assert.match(host.querySelector('#popup-media')?.textContent ?? '', /画中画/);
     assert.doesNotMatch(host.querySelector('#popup-media')?.textContent ?? '', /画中画中/);
     await openMenu(window, host as unknown as HTMLElement);
@@ -112,7 +112,7 @@ test('面板在画中画中显示退出和短状态，换选中或退出后跟�
     const other = menuItems().find(node => (node.textContent || '').includes('正片'));
     await act(async () => { (other as unknown as { click(): void }).click(); });
     assert.equal(button('画中画')?.getAttribute('aria-pressed'), 'false');
-    assert.equal(host.querySelector('#pip-status'), null);
+    assert.equal(host.querySelector('#pip-status') == null, true);
     assert.equal(button('退出画中画'), null);
     if (menuItems().length === 0) await openMenu(window, host as unknown as HTMLElement);
     const afterSwitch = rows();
@@ -127,7 +127,7 @@ test('面板在画中画中显示退出和短状态，换选中或退出后跟�
     assert.deepEqual(sent.at(-1), { type: 'pip' });
     assert.equal(media.find(item => item.id === 'a')?.pip, false);
     assert.equal(button('画中画')?.getAttribute('aria-pressed'), 'false');
-    assert.equal(host.querySelector('#pip-status'), null);
+    assert.equal(host.querySelector('#pip-status') == null, true);
     if (menuItems().length === 0) await openMenu(window, host as unknown as HTMLElement);
     assert.equal(rows().some(text => text.includes('画中画')), false, JSON.stringify(rows()));
 
@@ -136,10 +136,10 @@ test('面板在画中画中显示退出和短状态，换选中或退出后跟�
     await show();
     assert.equal(button('画中画')?.disabled, true);
     assert.equal(button('退出画中画'), null);
-    assert.equal(host.querySelector('#pip-status'), null);
+    assert.equal(host.querySelector('#pip-status') == null, true);
     assert.equal(host.querySelector('#pip-hint')?.textContent, '音频无法进入画中画。');
     assert.equal((host.textContent || '').includes('画中画中'), false);
-    assert.equal(host.querySelector('#popup-media'), null);
+    assert.equal(host.querySelector('#popup-media') == null, true);
   } finally {
     await act(async () => { root.unmount(); });
     await window.happyDOM.close();
@@ -193,11 +193,11 @@ test('展开的音量药丸在画中画中改成退出并显示同一句短状�
     assert.equal(exit.getAttribute('aria-pressed'), 'true');
     assert.equal(exit.getAttribute('aria-describedby'), 'floating-pip-status');
     assert.equal(host.querySelector('#floating-pip-status')?.textContent, '画中画中');
-    assert.equal(host.querySelector('#floating-pip-hint'), null);
+    assert.equal(host.querySelector('#floating-pip-hint') == null, true);
     const beforeSaves = saves.length;
     await act(async () => { button('下一条媒体')?.click(); });
     assert.equal(button('画中画')?.getAttribute('aria-pressed'), 'false');
-    assert.equal(host.querySelector('#floating-pip-status'), null);
+    assert.equal(host.querySelector('#floating-pip-status') == null, true);
     assert.equal(button('退出画中画'), null);
     await act(async () => { button('上一条媒体')?.click(); });
     assert.equal(host.querySelector('#floating-pip-status')?.textContent, '画中画中');
@@ -205,7 +205,7 @@ test('展开的音量药丸在画中画中改成退出并显示同一句短状�
     assert.deepEqual(sent.at(-1), { id: 'a', command: { type: 'pip' } });
     assert.equal(media.find(item => item.id === 'a')?.pip, false);
     assert.equal(button('画中画')?.getAttribute('aria-pressed'), 'false');
-    assert.equal(host.querySelector('#floating-pip-status'), null);
+    assert.equal(host.querySelector('#floating-pip-status') == null, true);
     assert.equal(saves.length, beforeSaves);
 
     media = [clip({ id: 'audio', label: '播客', title: '播客', kind: 'audio', pip: true, pipAvailable: false, pipBlock: 'audio' })];
@@ -218,7 +218,7 @@ test('展开的音量药丸在画中画中改成退出并显示同一句短状�
     assert.ok(audio);
     assert.equal(audio.disabled, true);
     assert.equal(button('退出画中画'), null);
-    assert.equal(host.querySelector('#floating-pip-status'), null);
+    assert.equal(host.querySelector('#floating-pip-status') == null, true);
     assert.equal(host.querySelector('#floating-pip-hint')?.textContent, '音频无法进入画中画。');
     assert.equal((host.textContent || '').includes('画中画中'), false);
     await act(async () => { audioRoot.unmount(); });

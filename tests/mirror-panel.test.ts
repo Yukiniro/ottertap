@@ -55,7 +55,7 @@ test('弹出面板的水平镜像默认关，点击只发出镜像指令', async
     assert.ok(toggle);
     assert.equal(toggle.getAttribute('aria-checked'), 'false');
     assert.equal(view.off(toggle), false);
-    assert.equal(view.host.querySelector('#mirror-hint'), null);
+    assert.equal(view.host.querySelector('#mirror-hint') == null, true);
     assert.match(view.host.textContent ?? '', /水平镜像/);
     await view.click(toggle);
     assert.deepEqual(view.sent, [{ type: 'mirror', value: true }]);

@@ -42,7 +42,7 @@ node .cursor/skills/verify-ottertap/scripts/session.mjs drive pip-away-tab
 
 ## Gotchas
 
-- 设置页地址是 `chrome-extension://<extensionId>/options.html#shortcuts`，不是 `https://`。
+- 设置页地址是 `chrome-extension://<extensionId>/options.html#shortcuts`。
 - 夹具视频是 wav，没有画面。旅程先补一帧，补帧时会把元素设成静音，后面用这一点区分「键打到了哪一页」。
 - 页内 `Alt+M` 是静音，不写 `sitePrefs`。不要在这条旅程里按会记住倍速或音量的键。
 - 扩展命令的快捷键要用户在 `chrome://extensions/shortcuts` 里绑定。四个建议键名额不变，`pip` 仍没有建议键。

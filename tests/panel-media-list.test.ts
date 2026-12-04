@@ -102,8 +102,8 @@ async function renderPanel(media: MediaState[], selectedId = media[0]?.id ?? '')
 test('一条媒体时不出现列表，四条时能分清播放和选中且没有过滤', async () => {
   const alone = await renderPanel([clip({ id: 'only', label: '正片', title: '正片' })]);
   try {
-    assert.equal(alone.window.document.getElementById('popup-media'), null);
-    assert.equal(alone.window.document.getElementById('popup-media-filter'), null);
+    assert.equal(alone.window.document.getElementById('popup-media') == null, true);
+    assert.equal(alone.window.document.getElementById('popup-media-filter') == null, true);
     assert.equal(alone.window.document.querySelector('h1')?.textContent, '正片');
   } finally { await alone.close(); }
 
@@ -113,7 +113,7 @@ test('一条媒体时不出现列表，四条时能分清播放和选中且没�
   const extra = clip({ id: 'extra', label: '花絮', title: '花絮', paused: true });
   const panel = await renderPanel([preview, feature, ending, extra], 'feature');
   try {
-    assert.equal(panel.window.document.getElementById('popup-media-filter'), null);
+    assert.equal(panel.window.document.getElementById('popup-media-filter') == null, true);
     assert.match(panel.window.document.getElementById('popup-media')?.textContent ?? '', /正片/);
     assert.match(panel.window.document.getElementById('popup-media')?.textContent ?? '', /正在播放/);
     await panel.open();

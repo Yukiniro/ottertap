@@ -41,6 +41,6 @@ node .cursor/skills/verify-ottertap/scripts/session.mjs drive extension-pip
 - 音量药丸的播放控制里也有画中画按钮，和这条命令、面板按钮是同一次切换。见 `float-pip.md`。
 - 扩展命令触发的 `requestPictureInPicture` 若被拒绝（`NotAllowedError`），页面提示用现有的 `pipNeedsGesture`，和面板点击失败是同一句，里面仍写「这次点击」。其它拒绝（例如无头 Chromium 里这次点击得到的 `Couldn't switch picture-in-picture. Try again.`）走 `pipFailed`。都不是静默。不要为此加 `scripting` 或其它权限。
 - 这次无头 Chromium 里 `pictureInPictureEnabled` 为 true，按钮可点，但 `button.click()` 没有进入画中画，面板底部出现 `Couldn't switch picture-in-picture. Try again.`。
-- 设置页地址是 `chrome-extension://<extensionId>/options.html#shortcuts`，不是 `https://`。
+- 设置页地址是 `chrome-extension://<extensionId>/options.html#shortcuts`。
 
 页内快捷键现在也可以绑定同一个动作，默认仍是 `Not set`。扩展命令这一行保持原样：没有建议键，未绑定显示 `Not set`。同一句 `Enter or exit picture-in-picture` 会同时出现在扩展快捷键和页内快捷键里，核对扩展命令时只看「Extension shortcuts」那一列。页内改键见 [page-pip.md](page-pip.md)。

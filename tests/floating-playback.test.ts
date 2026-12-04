@@ -81,7 +81,7 @@ test('展开浮动药丸后可播放暂停，并按面板同一条步进路径�
     assert.equal(forward.disabled, false);
     assert.equal(back.querySelector('span')?.textContent, '10');
     assert.equal(forward.querySelector('span')?.textContent, '10');
-    assert.equal(host.querySelector('#floating-skip-hint'), null);
+    assert.equal(host.querySelector('#floating-skip-hint') == null, true);
     await click(back);
     await click(forward);
     assert.deepEqual(sent.filter(item => item.type === 'skip'), [{ type: 'skip', value: -10 }, { type: 'skip', value: 10 }]);
@@ -130,7 +130,7 @@ test('展开浮动药丸后可播放暂停，并按面板同一条步进路径�
     media = { ...media, live: true, seekable: [{ start: 20, end: 80 }] };
     await refresh();
     assert.equal(button('前进 10 秒')!.disabled, false, '有可跳窗口的直播与面板一样可以跳');
-    assert.equal(host.querySelector('#floating-skip-hint'), null);
+    assert.equal(host.querySelector('#floating-skip-hint') == null, true);
   } finally {
     await act(async () => { root.unmount(); });
     await window.happyDOM.close();

@@ -49,4 +49,4 @@ node .cursor/skills/verify-ottertap/scripts/session.mjs drive prev-next-media
 - 这两项不要求单键模式。没绑定的键不会拦截页面。
 - 顺序用当前收集到的媒体列表，不按 id 数字重排。已经不在文档里的元素不进这个列表。
 - 只有一条时键已经被页面吃掉，短说明是这次动作的结果。没有媒体时不提示。
-- 设置页地址是 `chrome-extension://<extensionId>/options.html#shortcuts`，不是 `https://`。
+- 设置页地址是 `chrome-extension://<extensionId>/options.html#shortcuts`。

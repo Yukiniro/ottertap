@@ -100,8 +100,8 @@ test('展开音量药丸后，画中画在播放控制旁切换进入和退出�
     assert.equal(enter.disabled, false);
     assert.equal(enter.getAttribute('aria-pressed'), 'false');
     assert.ok(playback.querySelector('button[aria-label="画中画"]'), '画中画在播放那一组');
-    assert.equal(playback.querySelector('button[aria-label="打开面板"]'), null, '画中画不放进打开面板那一栏');
-    assert.equal(host.querySelector('#floating-pip-hint'), null);
+    assert.equal(playback.querySelector('button[aria-label="打开面板"]') == null, true, '画中画不放进打开面板那一栏');
+    assert.equal(host.querySelector('#floating-pip-hint') == null, true);
     assert.equal(button('上一条媒体'), null);
 
     await click(enter);
@@ -110,7 +110,7 @@ test('展开音量药丸后，画中画在播放控制旁切换进入和退出�
     const exit = button('退出画中画');
     assert.ok(exit);
     assert.equal(exit.getAttribute('aria-pressed'), 'true');
-    assert.equal(host.querySelector('[role="alert"]'), null);
+    assert.equal(host.querySelector('[role="alert"]') == null, true);
     await click(exit);
     assert.equal(media[0]?.pip, false);
     assert.equal(button('画中画')?.getAttribute('aria-pressed'), 'false');
@@ -149,7 +149,7 @@ test('展开音量药丸后，画中画在播放控制旁切换进入和退出�
     assert.ok(group?.querySelector('button[aria-label="上一条媒体"]'));
     assert.ok(group?.querySelector('button[aria-label="下一条媒体"]'));
     assert.ok(group?.querySelector('button[aria-label="画中画"]'));
-    assert.equal(group?.querySelector('button[aria-label="打开面板"]'), null);
+    assert.equal(group?.querySelector('button[aria-label="打开面板"]') == null, true);
     assert.deepEqual(saves, [], '画中画不写位置或站点记忆');
     assert.deepEqual(settings.floatingPosition, { side: 'right', y: .8 });
   } finally {

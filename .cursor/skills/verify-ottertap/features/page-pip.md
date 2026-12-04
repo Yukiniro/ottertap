@@ -48,4 +48,4 @@ node .cursor/skills/verify-ottertap/scripts/session.mjs drive page-pip
 - 输入框聚焦时，内容脚本在派发页内键之前就返回，和其它页内快捷键相同。扩展命令仍走原来的 `commands.onCommand`，这次不改它何时执行。
 - 共享夹具的 `/video` 源是 wav，没有画面。无头 Chromium 对这种元素会拒绝画中画。旅程先给同一个元素补一帧，再按键。按键经过后台再回到页面，用户手势可能已经丢掉，这时短句用现有的 `pipNeedsGesture` 或 `pipFailed`，并和面板点击失败的那一句对照。
 - 不可用时的短句就是 `pipUnavailableAudio`、`pipDisabledBySite`、`pipNotReady`，和面板 `#pip-hint` 相同。
-- 设置页地址是 `chrome-extension://<extensionId>/options.html#shortcuts`，不是 `https://`。
+- 设置页地址是 `chrome-extension://<extensionId>/options.html#shortcuts`。

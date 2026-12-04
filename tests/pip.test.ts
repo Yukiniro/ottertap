@@ -187,7 +187,7 @@ test('面板按钮跟随画中画是否可用，点击发送切换指令', async
   try {
     await show();
     assert.equal(button()?.disabled, false);
-    assert.equal(host.querySelector('#pip-hint'), null);
+    assert.equal(host.querySelector('#pip-hint') == null, true);
     await act(async () => { button()?.dispatchEvent(new window.MouseEvent('click', { bubbles: true }) as unknown as Event); });
     assert.deepEqual(sent, ['pip']);
     assert.equal(button()?.getAttribute('aria-label'), '退出画中画');

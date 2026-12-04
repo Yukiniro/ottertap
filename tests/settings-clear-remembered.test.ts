@@ -135,7 +135,7 @@ test('设置页二次确认后只清空记住站点，取消则不动', async ()
     assert.equal(value.defaultRate, 1.25);
     assert.equal(region(), null);
     assert.equal(buttonsNamed(memory(), '清空全部').length, 0);
-    assert.equal(memory().querySelector('#remembered-filter'), null);
+    assert.equal(memory().querySelector('#remembered-filter') == null, true);
     assert.match(memory().textContent ?? '', /还没有记住的站点/);
     assert.equal(remember()?.getAttribute('aria-checked'), 'false');
     assert.equal(sitePrefFor('player.test', value.sitePrefs), null);

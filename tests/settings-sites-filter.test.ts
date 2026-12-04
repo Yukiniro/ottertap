@@ -76,8 +76,8 @@ test('设置页按主机名过滤网站规则；添加、移除和模式切换�
     assert.notEqual(siteFilter()?.id, memoryFilter()?.id);
     assert.deepEqual(titlesIn(sitesSection()), ['alpha.test', 'beta.example', 'gamma.example']);
     assert.deepEqual(titlesIn(memory()), ['kept.example', 'other.test']);
-    assert.equal(sitesSection().querySelector('#site-list-no-match'), null);
-    assert.equal(sitesSection().querySelector('[role="list"]'), sitesSection().querySelector('[aria-label="网站列表"]'));
+    assert.equal(sitesSection().querySelector('#site-list-no-match') == null, true);
+    assert.ok(sitesSection().querySelector('[role="list"]') === sitesSection().querySelector('[aria-label="网站列表"]'));
 
     await type(siteFilter()!, 'Example');
     assert.equal(siteFilter()?.value, 'Example');
@@ -118,7 +118,7 @@ test('设置页按主机名过滤网站规则；添加、移除和模式切换�
 
     await type(siteFilter()!, 'zzzz');
     assert.deepEqual(titlesIn(sitesSection()), []);
-    assert.equal(sitesSection().querySelector('[role="list"]'), null, '无匹配时不留空白列表');
+    assert.equal(sitesSection().querySelector('[role="list"]') == null, true, '无匹配时不留空白列表');
     assert.equal(sitesSection().querySelector('#site-list-no-match')?.textContent, '没有匹配的网站。');
     assert.equal(siteFilter()?.getAttribute('aria-describedby'), 'site-list-no-match');
     assert.deepEqual(titlesIn(memory()), ['kept.example']);
@@ -147,7 +147,7 @@ test('设置页按主机名过滤网站规则；添加、移除和模式切换�
     assert.deepEqual(value.sites, []);
     assert.equal(siteFilter(), null, '名单空了就不留过滤框');
     assert.match(sitesSection().textContent ?? '', /暂未添加网站/);
-    assert.equal(sitesSection().querySelector('#site-list-no-match'), null);
+    assert.equal(sitesSection().querySelector('#site-list-no-match') == null, true);
     assert.equal(memoryFilter()?.value, 'kept');
     assert.deepEqual(titlesIn(memory()), ['kept.example']);
     assert.deepEqual(value.sitePrefs, prefs);

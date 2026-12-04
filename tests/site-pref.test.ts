@@ -148,7 +148,7 @@ test('弹出面板的声道下拉：跨域置灰并说明原因，选择后下�
     media = { ...media, maxVolume: 2, channelAvailable: true };
     await render(createElement(MediaPanel, { client: { ...client }, openSettings() {} }));
     assert.equal(trigger().hasAttribute('disabled'), false);
-    assert.equal(window.document.getElementById('channel-hint'), null);
+    assert.equal(window.document.getElementById('channel-hint') == null, true);
     await act(async () => {
       trigger().dispatchEvent(new window.PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' }));
       trigger().dispatchEvent(new window.MouseEvent('mousedown', { bubbles: true, button: 0 }));
