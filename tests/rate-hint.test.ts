@@ -31,7 +31,7 @@ test('倍速提示在浮动控制器隐藏时仍显示，并对读屏可读', as
     const hint = createElement(RateHint);
     const floating = createElement(FloatingController, { client });
     await act(async () => { root.render(createElement(ThemeProvider, { store, children: createElement(Fragment, null, floating, hint) })); });
-    assert.equal(host.querySelector('aside'), null);
+    assert.equal(host.querySelector('aside') == null, true);
     const show = async (rate: number) => {
       await act(async () => { window.dispatchEvent(new window.CustomEvent(rateHintEvent, { detail: rate as unknown as object })); });
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 30)); });

@@ -129,7 +129,7 @@ test('设置页开关默认关闭，打开后只改这一项；浮动入口随�
     media = { ...media, paused: false };
     await act(refresh);
     assert.ok(aside(), '隐藏期间的音量手势之后，再播放入口仍出现');
-    assert.equal(floatHost.querySelector('[role="dialog"]'), null, '入口隐藏时的音量手势不会把药丸展开');
+    assert.equal(floatHost.querySelector('[role="dialog"]') == null, true, '入口隐藏时的音量手势不会把药丸展开');
     media = { ...media, paused: true };
     await act(refresh);
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 80)); });

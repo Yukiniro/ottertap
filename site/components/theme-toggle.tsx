@@ -9,7 +9,10 @@ const order: Theme[] = ['system', 'light', 'dark'];
 const icons = { system: Monitor, light: Sun, dark: Moon };
 
 export function ThemeToggle({ label, names }: { label: string; names: Record<Theme, string> }) {
-  const { themeAtom, writeSettingsAtom } = useSettingsAtoms();
+  const {
+    themeAtom,
+    writeSettingsAtom
+  } = useSettingsAtoms();
   const theme = useAtomValue(themeAtom);
   const write = useSetAtom(writeSettingsAtom);
   const Icon = icons[theme];

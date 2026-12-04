@@ -47,4 +47,4 @@ node .cursor/skills/verify-ottertap/scripts/session.mjs drive mirror-mark-comman
 - 这三项不要求单键模式。没绑定的键不会拦截页面。
 - 清除标记没有页内键，也没有扩展命令。
 - 成功和失败的页内字样见 [mirror-mark-feedback.md](mirror-mark-feedback.md)。这一项本身不另做提示。
-- 设置页地址是 `chrome-extension://<extensionId>/options.html#shortcuts`，不是 `https://`。
+- 设置页地址是 `chrome-extension://<extensionId>/options.html#shortcuts`。

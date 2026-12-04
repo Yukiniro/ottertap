@@ -1,6 +1,7 @@
 import { chromium, expect, test, type BrowserContext, type Page, type Worker } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
+import { popupMaxHeightPx } from '../lib/agent-checks';
 
 const host = 'media.ottertap.test';
 const origin = `https://${host}`;
@@ -1095,7 +1096,7 @@ test('单媒体弹出面板常用控制完整可见且说明可展开', async ()
           presets: presets.querySelectorAll('button').length };
       })()`) as { height: number; viewportHeight: number; overflowX: boolean; controlsBottom: number; playSize: number; presets: number };
       console.log('[popup layout]', layout);
-      expect(layout.height).toBeLessThanOrEqual(600);
+      expect(layout.height, 'popup usable height is popupMaxHeightPx in lib/agent-checks.ts').toBeLessThanOrEqual(popupMaxHeightPx);
       expect(layout.overflowX).toBe(false);
       expect(layout.controlsBottom).toBeLessThanOrEqual(layout.viewportHeight);
       expect(layout.playSize).toBeGreaterThanOrEqual(44);

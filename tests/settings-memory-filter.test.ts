@@ -75,8 +75,8 @@ test('设置页按主机名过滤展示；删除和记住此站点都写回同�
     assert.equal(filter()?.tagName, 'INPUT');
     assert.equal(filter()?.getAttribute('placeholder'), '按主机名筛选');
     assert.deepEqual(titles(), ['alpha.test', 'beta.example', 'gamma.example']);
-    assert.equal(memory().querySelector('#remembered-no-match'), null);
-    assert.equal(memory().querySelector('[role="list"]'), memory().querySelector('[aria-label="已记住的站点"]'));
+    assert.equal(memory().querySelector('#remembered-no-match') == null, true);
+    assert.ok(memory().querySelector('[role="list"]') === memory().querySelector('[aria-label="已记住的站点"]'));
 
     await type('Example');
     assert.equal(filter()?.value, 'Example');
@@ -104,7 +104,7 @@ test('设置页按主机名过滤展示；删除和记住此站点都写回同�
 
     await type('zzzz');
     assert.deepEqual(titles(), []);
-    assert.equal(memory().querySelector('[role="list"]'), null, '无匹配时不留空白列表');
+    assert.equal(memory().querySelector('[role="list"]') == null, true, '无匹配时不留空白列表');
     assert.equal(memory().querySelector('#remembered-no-match')?.textContent, '没有匹配的已记住站点。');
     assert.equal(filter()?.getAttribute('aria-describedby'), 'remembered-no-match');
     assert.deepEqual(keys(), ['alpha.test', 'gamma.example', 'player.test']);
@@ -116,7 +116,7 @@ test('设置页按主机名过滤展示；删除和记住此站点都写回同�
     assert.deepEqual(value.sitePrefs, {});
     assert.equal(filter(), null, '表空了就不留过滤框');
     assert.match(memory().textContent ?? '', /还没有记住的站点/);
-    assert.equal(memory().querySelector('#remembered-no-match'), null);
+    assert.equal(memory().querySelector('#remembered-no-match') == null, true);
   } finally {
     await act(async () => { root.unmount(); });
     await window.happyDOM.close();

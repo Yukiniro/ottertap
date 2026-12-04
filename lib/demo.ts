@@ -97,8 +97,9 @@ export function createDemo(document: Document, { src, title, store }: { src: str
       if (allow()) hotkeys.wheel(event);
     };
     window.addEventListener('keydown', onKey, true);
+    window.addEventListener('keyup', onKey, true);
     window.addEventListener('wheel', onWheel, { capture: true, passive: false });
-    return () => { unwatch(); hotkeys.dispose(); window.removeEventListener('keydown', onKey, true); window.removeEventListener('wheel', onWheel, true); };
+    return () => { unwatch(); hotkeys.dispose(); window.removeEventListener('keydown', onKey, true); window.removeEventListener('keyup', onKey, true); window.removeEventListener('wheel', onWheel, true); };
   };
   return {
     media,

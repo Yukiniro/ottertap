@@ -242,7 +242,7 @@ test('面板一键加入本站，设置页按主机名筛选、删除，导出�
     assert.equal(panelToggle(), null);
 
     await act(async () => { page.root.render(createElement(ThemeProvider, { store, children: createElement(SettingsPage) })); await wait(30); });
-    assert.equal(playback().querySelector('[role="list"]'), playback().querySelector('[aria-label="不自动画中画的站点"]'));
+    assert.ok(playback().querySelector('[role="list"]') === playback().querySelector('[aria-label="不自动画中画的站点"]'));
     assert.deepEqual(titles(), ['alpha.test', 'beta.example', 'gamma.example']);
     assert.match(playback().textContent ?? '', /手动|你自己打开、关掉画中画照常可用/);
     assert.equal(filter()?.getAttribute('placeholder'), '筛选不自动画中画的站点');

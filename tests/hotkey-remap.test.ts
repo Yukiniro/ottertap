@@ -133,7 +133,7 @@ describe('页内快捷键改键', () => {
       assert.equal(value.keybinds.toggle, 'Space');
       assert.equal(value.singleKey, true, '改键不用关掉单键模式');
       assert.equal(recording(), null);
-      assert.equal(host.querySelector('#keybind-error'), null);
+      assert.equal(host.querySelector('#keybind-error') == null, true);
       assert.equal(keyButton('播放或暂停')?.textContent, '空格');
 
       await act(async () => { keyButton('按住临时加速')!.click(); });

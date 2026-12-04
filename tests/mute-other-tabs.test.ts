@@ -100,7 +100,7 @@ test('静音其他把列表里的标签都静音，当前页音量和站点记�
     assert.ok(view.calls.every(call => call.muted === true));
     assert.equal(view.rowMute('音乐')?.getAttribute('aria-pressed'), 'true');
     assert.equal(view.rowMute('会议')?.getAttribute('aria-pressed'), 'true');
-    assert.equal(view.host.querySelector('[role="alert"]'), null);
+    assert.equal(view.host.querySelector('[role="alert"]') == null, true);
     assert.match(view.host.textContent ?? '', /50%/);
     assert.equal(view.sent.some(command => command.type === 'volume' || command.type === 'mute'), false);
     assert.equal(view.saves(), 0);
