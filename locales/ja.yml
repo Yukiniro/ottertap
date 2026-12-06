@@ -84,6 +84,7 @@ floatingHiddenHint: "このサイトでフローティングボタンを隠し�
 floatingHiddenNoMatch: "一致する隠したサイトはありません。"
 floatingHiddenSites: "フローティングボタンを隠すサイト"
 floatingHiddenSitesDescription: "これらのサイトではフローティングボタンを表示しません。ツールバーのパネルとページ内ショートカットはそのまま使えます。サイト全体で OtterTap をオフにする「サイトルール」とは別の設定です。ドメインにはサブドメインも含まれます。"
+floatingMore: "その他"
 floatingNote: "ボタン横のメモ"
 floatingNoteDescription: "音量優先では、ページ上のボタンの横に今の音量（%）を出します。音量が 100% で速度が 1× でないときは速度を出します。速度優先では常に速度を出します。非表示にするとメモは出ません。ツールバーの 100% 超バッジとは別です。"
 floatingNoteOff: "非表示"

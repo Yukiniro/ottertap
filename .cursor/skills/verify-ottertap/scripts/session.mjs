@@ -21,7 +21,7 @@ const stateRoot = '/tmp/ottertap-verify';
 const host = 'media.ottertap.test';
 const origin = `https://${host}`;
 const fixturePath = '/video';
-const supportedFeatures = ['popup-playback', 'wheel-volume', 'skip-step', 'skip-with-rate', 'volume-step', 'fine-wheel', 'coarse-step', 'rate-step', 'extension-pip', 'default-rate', 'hold-boost', 'hold-skip-combo', 'frame-step', 'hotkey-remap', 'floating-speed', 'floating-playback', 'floating-entry-note', 'floating-open-panel', 'floating-while-playing', 'floating-hidden-sites', 'wheel-direction', 'fullscreen-wheel', 'sidebar-ignore', 'settings-memory-filter', 'settings-sites-filter', 'settings-floating-hidden-filter', 'settings-current-site', 'settings-clear-remembered', 'horizontal-mirror', 'progress-mark', 'mute-other-tabs', 'mute-others-undo', 'listen-current', 'quiet-hotkeys', 'auto-mute-others', 'mirror-mark-commands', 'mirror-mark-feedback', 'auto-follow-playing', 'selection-highlight', 'prev-next-media', 'panel-media-list', 'float-prev-next', 'float-pip', 'page-pip', 'pip-feedback', 'pip-active', 'pip-away-tab', 'pip-auto-hide', 'pip-auto-scroll', 'pip-auto-exit', 'pip-auto-excluded-sites', 'pip-auto-feedback', 'resume-save', 'sleep-timer', 'sleep-timer-cancel', 'sleep-timer-hints', 'sleep-hotkeys', 'remaining-at-rate', 'floating-sleep-note', 'quiet-feedback'];
+const supportedFeatures = ['popup-playback', 'wheel-volume', 'skip-step', 'skip-with-rate', 'volume-step', 'fine-wheel', 'coarse-step', 'rate-step', 'extension-pip', 'default-rate', 'hold-boost', 'hold-skip-combo', 'frame-step', 'hotkey-remap', 'floating-speed', 'floating-channel', 'floating-playback', 'floating-entry-note', 'floating-open-panel', 'floating-while-playing', 'floating-hidden-sites', 'wheel-direction', 'fullscreen-wheel', 'sidebar-ignore', 'settings-memory-filter', 'settings-sites-filter', 'settings-floating-hidden-filter', 'settings-current-site', 'settings-clear-remembered', 'horizontal-mirror', 'progress-mark', 'mute-other-tabs', 'mute-others-undo', 'listen-current', 'quiet-hotkeys', 'auto-mute-others', 'mirror-mark-commands', 'mirror-mark-feedback', 'auto-follow-playing', 'selection-highlight', 'prev-next-media', 'panel-media-list', 'float-prev-next', 'float-pip', 'page-pip', 'pip-feedback', 'pip-active', 'pip-away-tab', 'pip-auto-hide', 'pip-auto-scroll', 'pip-auto-exit', 'pip-auto-excluded-sites', 'pip-auto-feedback', 'resume-save', 'sleep-timer', 'sleep-timer-cancel', 'sleep-timer-hints', 'sleep-hotkeys', 'remaining-at-rate', 'floating-sleep-note', 'quiet-feedback'];
 
 const id = sessionId();
 const stateDir = path.join(stateRoot, id);
@@ -190,6 +190,44 @@ function toneWav() {
 
 const tone = toneWav();
 
+function stereoToneWav() {
+  const rate = 8000;
+  const frames = rate / 2;
+  const bytes = new Uint8Array(44 + frames * 4);
+  const view = new DataView(bytes.buffer);
+  const text = (offset, value) => {
+    for (let index = 0; index < value.length; index += 1) bytes[offset + index] = value.charCodeAt(index);
+  };
+  text(0, 'RIFF');
+  view.setUint32(4, 36 + frames * 4, true);
+  text(8, 'WAVE');
+  text(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 2, true);
+  view.setUint32(24, rate, true);
+  view.setUint32(28, rate * 4, true);
+  view.setUint16(32, 4, true);
+  view.setUint16(34, 16, true);
+  text(36, 'data');
+  view.setUint32(40, frames * 4, true);
+  for (let frame = 0; frame < frames; frame += 1) {
+    const time = frame / rate;
+    view.setInt16(44 + frame * 4, Math.round(0.5 * Math.sin(2 * Math.PI * 440 * time) * 32767), true);
+    view.setInt16(46 + frame * 4, Math.round(0.2 * Math.sin(2 * Math.PI * 1000 * time) * 32767), true);
+  }
+  return bytes;
+}
+
+const stereoToneBytes = stereoToneWav();
+const stereoTone = `data:audio/wav;base64,${Buffer.from(stereoToneBytes).toString('base64')}`;
+const channelLevels = {
+  stereo: [0.5 / Math.SQRT2, 0.2 / Math.SQRT2],
+  mono: [Math.hypot(0.25, 0.1) / Math.SQRT2, Math.hypot(0.25, 0.1) / Math.SQRT2],
+  left: [0.5 / Math.SQRT2, 0.5 / Math.SQRT2],
+  right: [0.2 / Math.SQRT2, 0.2 / Math.SQRT2],
+};
+
 function tonePage(title) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title></head><body style="min-height:100vh;margin:0;background:#f4f1ea"><audio id="media" aria-label="${title}" src="${tone}" preload="auto" loop></audio></body></html>`;
 }
@@ -205,6 +243,8 @@ function routedHtml(pathname) {
   if (pathname === '/feed') return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>OtterTap fixture</title></head><body style="min-height:100vh;margin:0;background:#f4f1ea"><video id="preview" aria-label="Feed preview" src="${wav}" preload="auto" playsinline loop style="display:block;width:240px;height:135px;margin:24px"></video><video id="media" aria-label="Main player" src="${wav}" preload="auto" playsinline loop style="display:block;width:640px;height:360px;margin:24px"></video><div style="height:1600px"></div></body></html>`;
   if (pathname === '/cards') return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>OtterTap fixture</title></head><body style="min-height:100vh;margin:0;background:#f4f1ea"><video id="card" aria-label="Feed card" src="${wav}" preload="auto" playsinline loop style="display:block;width:240px;height:135px;margin:24px"></video><div style="height:1600px"></div></body></html>`;
   if (pathname === '/audio') return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>OtterTap fixture</title></head><body style="min-height:100vh;margin:0;background:#f4f1ea"><audio id="media" aria-label="Fixture audio" src="${wav}" preload="auto"></audio></body></html>`;
+  if (pathname === '/stereo') return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stereo tone</title></head><body style="min-height:100vh;margin:0;background:#f4f1ea"><audio id="media" aria-label="Stereo tone" src="${stereoTone}" preload="auto" loop></audio></body></html>`;
+  if (pathname === '/cross') return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cross-origin tone</title></head><body style="min-height:100vh;margin:0;background:#f4f1ea"><audio id="media" aria-label="Cross-origin tone" src="https://cdn.ottertap.test/tone.wav" preload="auto" loop></audio></body></html>`;
   if (pathname === '/mixed') return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>OtterTap fixture</title></head><body style="min-height:100vh;margin:0;background:#f4f1ea"><video id="media" aria-label="Fixture video" src="${wav}" preload="auto" playsinline loop style="display:block;width:640px;height:360px;margin:48px"></video><audio id="clip" aria-label="Fixture audio" src="${wav}" preload="auto"></audio></body></html>`;
   if (pathname === '/playlist') return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Playlist page</title></head><body style="min-height:100vh;margin:0;background:#f4f1ea"><video id="alpha" title="Alpha reel" src="${wav}" preload="auto" playsinline style="display:block;width:160px;height:90px;margin:8px"></video><video id="beta" title="Beta reel" src="${wav}" preload="auto" playsinline style="display:block;width:160px;height:90px;margin:8px"></video><video id="gamma" title="Gamma reel" src="${wav}" preload="auto" playsinline style="display:block;width:160px;height:90px;margin:8px"></video><video id="delta" src="delta-reel.mp4" preload="none" style="display:block;width:160px;height:90px;margin:8px"></video><video id="echo" preload="none" style="display:block;width:160px;height:90px;margin:8px"></video></body></html>`;
   if (pathname === '/pip-off') return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>OtterTap fixture</title></head><body style="min-height:100vh;margin:0;background:#f4f1ea"><video id="media" aria-label="Fixture video" src="${wav}" preload="auto" playsinline disablepictureinpicture style="display:block;width:640px;height:360px;margin:48px"></video></body></html>`;
@@ -3216,7 +3256,7 @@ async function serve() {
           const lines = [];
           const note = line => { lines.push(`${new Date().toISOString()} ${line}`); console.log(line); };
           try {
-            const drivers = { 'popup-playback': drivePopupPlayback, 'wheel-volume': driveWheelVolume, 'skip-step': driveSkipStep, 'skip-with-rate': driveSkipWithRate, 'volume-step': driveVolumeStep, 'fine-wheel': driveFineWheel, 'coarse-step': driveCoarseStep, 'rate-step': driveRateStep, 'extension-pip': driveExtensionPip, 'default-rate': driveDefaultRate, 'hold-boost': driveHoldBoost, 'hold-skip-combo': driveHoldSkipCombo, 'frame-step': driveFrameStep, 'hotkey-remap': driveHotkeyRemap, 'floating-speed': driveFloatingSpeed, 'floating-playback': driveFloatingPlayback, 'floating-entry-note': driveFloatingEntryNote, 'floating-open-panel': driveFloatingOpenPanel, 'floating-while-playing': driveFloatingWhilePlaying, 'floating-hidden-sites': driveFloatingHiddenSites, 'wheel-direction': driveWheelDirection, 'fullscreen-wheel': driveFullscreenWheel, 'sidebar-ignore': driveSidebarIgnore, 'settings-memory-filter': driveSettingsMemoryFilter, 'settings-sites-filter': driveSettingsSitesFilter, 'settings-floating-hidden-filter': driveSettingsFloatingHiddenFilter, 'settings-current-site': driveSettingsCurrentSite, 'settings-clear-remembered': driveSettingsClearRemembered, 'horizontal-mirror': driveHorizontalMirror, 'progress-mark': driveProgressMark, 'mute-other-tabs': driveMuteOtherTabs, 'mute-others-undo': driveMuteOthersUndo, 'listen-current': driveListenCurrent, 'quiet-hotkeys': driveQuietHotkeys, 'auto-mute-others': driveAutoMuteOthers, 'mirror-mark-commands': driveMirrorMarkCommands, 'mirror-mark-feedback': driveMirrorMarkFeedback, 'auto-follow-playing': driveAutoFollowPlaying, 'selection-highlight': driveSelectionHighlight, 'prev-next-media': drivePrevNextMedia, 'panel-media-list': drivePanelMediaList, 'float-prev-next': driveFloatPrevNext, 'float-pip': driveFloatPip, 'page-pip': drivePagePip, 'pip-feedback': drivePipFeedback, 'pip-active': drivePipActive, 'pip-away-tab': drivePipAwayTab, 'pip-auto-hide': drivePipAutoHide, 'pip-auto-scroll': drivePipAutoScroll, 'pip-auto-exit': drivePipAutoExit, 'pip-auto-excluded-sites': drivePipAutoExcludedSites, 'pip-auto-feedback': drivePipAutoFeedback, 'resume-save': driveResumeSave, 'sleep-timer': driveSleepTimer, 'sleep-timer-cancel': driveSleepTimerCancel, 'sleep-timer-hints': driveSleepTimerHints, 'sleep-hotkeys': driveSleepHotkeys, 'remaining-at-rate': driveRemainingAtRate, 'floating-sleep-note': driveFloatingSleepNote, 'quiet-feedback': driveQuietFeedback };
+            const drivers = { 'popup-playback': drivePopupPlayback, 'wheel-volume': driveWheelVolume, 'skip-step': driveSkipStep, 'skip-with-rate': driveSkipWithRate, 'volume-step': driveVolumeStep, 'fine-wheel': driveFineWheel, 'coarse-step': driveCoarseStep, 'rate-step': driveRateStep, 'extension-pip': driveExtensionPip, 'default-rate': driveDefaultRate, 'hold-boost': driveHoldBoost, 'hold-skip-combo': driveHoldSkipCombo, 'frame-step': driveFrameStep, 'hotkey-remap': driveHotkeyRemap, 'floating-speed': driveFloatingSpeed, 'floating-channel': driveFloatingChannel, 'floating-playback': driveFloatingPlayback, 'floating-entry-note': driveFloatingEntryNote, 'floating-open-panel': driveFloatingOpenPanel, 'floating-while-playing': driveFloatingWhilePlaying, 'floating-hidden-sites': driveFloatingHiddenSites, 'wheel-direction': driveWheelDirection, 'fullscreen-wheel': driveFullscreenWheel, 'sidebar-ignore': driveSidebarIgnore, 'settings-memory-filter': driveSettingsMemoryFilter, 'settings-sites-filter': driveSettingsSitesFilter, 'settings-floating-hidden-filter': driveSettingsFloatingHiddenFilter, 'settings-current-site': driveSettingsCurrentSite, 'settings-clear-remembered': driveSettingsClearRemembered, 'horizontal-mirror': driveHorizontalMirror, 'progress-mark': driveProgressMark, 'mute-other-tabs': driveMuteOtherTabs, 'mute-others-undo': driveMuteOthersUndo, 'listen-current': driveListenCurrent, 'quiet-hotkeys': driveQuietHotkeys, 'auto-mute-others': driveAutoMuteOthers, 'mirror-mark-commands': driveMirrorMarkCommands, 'mirror-mark-feedback': driveMirrorMarkFeedback, 'auto-follow-playing': driveAutoFollowPlaying, 'selection-highlight': driveSelectionHighlight, 'prev-next-media': drivePrevNextMedia, 'panel-media-list': drivePanelMediaList, 'float-prev-next': driveFloatPrevNext, 'float-pip': driveFloatPip, 'page-pip': drivePagePip, 'pip-feedback': drivePipFeedback, 'pip-active': drivePipActive, 'pip-away-tab': drivePipAwayTab, 'pip-auto-hide': drivePipAutoHide, 'pip-auto-scroll': drivePipAutoScroll, 'pip-auto-exit': drivePipAutoExit, 'pip-auto-excluded-sites': drivePipAutoExcludedSites, 'pip-auto-feedback': drivePipAutoFeedback, 'resume-save': driveResumeSave, 'sleep-timer': driveSleepTimer, 'sleep-timer-cancel': driveSleepTimerCancel, 'sleep-timer-hints': driveSleepTimerHints, 'sleep-hotkeys': driveSleepHotkeys, 'remaining-at-rate': driveRemainingAtRate, 'floating-sleep-note': driveFloatingSleepNote, 'quiet-feedback': driveQuietFeedback };
             const state = await drivers[feature](context, dir, note);
             await writeFile(path.join(dir, 'transcript.txt'), `${lines.join('\n')}\n`);
             send(200, { ok: true, feature, evidenceDir: dir, state });
@@ -7191,6 +7231,281 @@ async function driveFloatPrevNext(context, dir, note) {
   } finally {
     await popup?.close().catch(() => {});
     await page?.close().catch(() => {});
+  }
+}
+
+async function driveFloatingChannel(context, dir, note) {
+  await rm(dir, { recursive: true, force: true });
+  await mkdir(dir, { recursive: true });
+  const worker = await serviceWorker(context);
+  const stored = () => worker.evaluate(async () => (await chrome.storage.local.get('ottertap-settings-v1'))['ottertap-settings-v1'] ?? {});
+  const positionOf = value => JSON.stringify(value?.floatingPosition ?? null);
+  const dialog = page => page.getByRole('dialog', { name: 'Volume pill' });
+  const trigger = page => page.getByRole('button', { name: /volume pill/i });
+  const place = async page => {
+    const box = await trigger(page).boundingBox();
+    if (!box) throw new Error('浮动入口没有位置');
+    return { x: Math.round(box.x), y: Math.round(box.y) };
+  };
+  const expand = async page => {
+    const box = await trigger(page).boundingBox();
+    if (!box) throw new Error('浮动入口没有位置');
+    await page.mouse.move(box.x + Math.min(8, box.width / 4), box.y + box.height / 2);
+    await trigger(page).click();
+    await dialog(page).waitFor({ state: 'visible', timeout: 5_000 });
+  };
+  const channelNames = { stereo: 'Stereo', mono: 'Mono', left: 'Left channel only', right: 'Right channel only' };
+  const radio = (page, mode) => dialog(page).getByRole('radio', { name: channelNames[mode], exact: true });
+  const hintText = (page, label) => page.getByRole('status').filter({ hasText: label }).first();
+  const routed = page => page.evaluate(() => {
+    const media = document.querySelector('#media');
+    if (!(media instanceof HTMLMediaElement)) return 'missing';
+    const context = new AudioContext();
+    try {
+      context.createMediaElementSource(media);
+      return 'not-connected';
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      return /already connected/i.test(message) ? 'connected' : message;
+    } finally { void context.close(); }
+  });
+  const tapScript = `(() => {
+    if (globalThis.__ottertapTapInstalled) return true;
+    globalThis.__ottertapTapInstalled = true;
+    const connect = AudioNode.prototype.connect;
+    AudioNode.prototype.connect = function (target, ...rest) {
+      const result = connect.call(this, target, ...rest);
+      if (target instanceof AudioDestinationNode && !globalThis.__ottertapTap) {
+        const split = this.context.createChannelSplitter(2);
+        connect.call(this, split);
+        const analysers = [0, 1].map(index => {
+          const analyser = this.context.createAnalyser();
+          analyser.fftSize = 8192;
+          connect.call(split, analyser, index);
+          return analyser;
+        });
+        globalThis.__ottertapTap = () => {
+          let peak = 0;
+          const rms = analysers.map(analyser => {
+            const data = new Float32Array(analyser.fftSize);
+            analyser.getFloatTimeDomainData(data);
+            let sum = 0;
+            for (const value of data) { sum += value * value; peak = Math.max(peak, Math.abs(value)); }
+            return Math.sqrt(sum / data.length);
+          });
+          return { rms, peak };
+        };
+      }
+      return result;
+    };
+    return true;
+  })()`;
+  const watchAudio = async page => {
+    const session = await page.context().newCDPSession(page);
+    const seen = [];
+    let contextId = 0;
+    const ready = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`找不到扩展内容脚本的执行环境：${JSON.stringify(seen)}`)), 15_000);
+      session.on('Runtime.executionContextCreated', event => {
+        const item = event.context;
+        seen.push(`${item.auxData?.type ?? ''}:${item.name ?? ''}`);
+        if (item.auxData?.type !== 'isolated' || !String(item.name ?? '').startsWith('OtterTap')) return;
+        contextId = item.id;
+        void session.send('Runtime.evaluate', { expression: tapScript, contextId }).then(result => {
+          if (result.exceptionDetails) {
+            clearTimeout(timer);
+            reject(new Error(result.exceptionDetails.text || 'tap install failed'));
+            return;
+          }
+          clearTimeout(timer);
+          resolve(contextId);
+        }).catch(error => { clearTimeout(timer); reject(error); });
+      });
+    });
+    await session.send('Runtime.enable');
+    const read = async () => {
+      if (!contextId) return null;
+      const result = await session.send('Runtime.evaluate', { expression: 'globalThis.__ottertapTap?.() ?? null', contextId, returnByValue: true, awaitPromise: true });
+      if (result.exceptionDetails) throw new Error(result.exceptionDetails.text || 'tap read failed');
+      return result.result?.value ?? null;
+    };
+    return { ready, read, detach: () => session.detach().catch(() => {}) };
+  };
+  const expectLevels = async (read, label, expected, options = {}) => {
+    const tolerance = options.tolerance ?? 0.15;
+    const matches = levels => {
+      if (!levels?.rms || levels.rms.length < 2) return false;
+      const close = expected.every((target, index) => Math.abs(levels.rms[index] - target) <= Math.max(0.02, target * tolerance));
+      return close && (options.maxPeak === undefined || levels.peak <= options.maxPeak);
+    };
+    await poll(read, matches, `${label} 电平`);
+    await new Promise(resolve => setTimeout(resolve, 300));
+    const settled = await read();
+    if (!matches(settled)) throw new Error(`${label} 电平没稳住：${JSON.stringify(settled)}，预期 ${expected.map(value => value.toFixed(3)).join(',')}`);
+    note(`[levels] ${label}: L=${settled.rms[0].toFixed(3)} R=${settled.rms[1].toFixed(3)} peak=${settled.peak.toFixed(3)}`);
+    return settled;
+  };
+  const choose = async (page, mode) => {
+    await radio(page, mode).click();
+    const label = `Channels: ${channelNames[mode]}`;
+    try {
+      await hintText(page, label).waitFor({ state: 'visible', timeout: 5_000 });
+    } catch (error) {
+      const dump = await page.evaluate(() => {
+        const root = document.querySelector('ottertap-controller')?.shadowRoot;
+        const statuses = [...(root?.querySelectorAll('[role="status"]') ?? [])].map(node => ({ text: node.textContent, className: node.className }));
+        const alerts = [...(root?.querySelectorAll('[role="alert"]') ?? [])].map(node => node.textContent);
+        const checked = [...(root?.querySelectorAll('[role="radio"]') ?? [])].map(node => ({
+          name: node.getAttribute('aria-label'),
+          checked: node.getAttribute('aria-checked'),
+          disabled: node.hasAttribute('disabled') || node.getAttribute('aria-disabled'),
+        }));
+        return { statuses, alerts, checked };
+      });
+      await page.screenshot({ path: path.join(dir, 'pill-failed.png'), animations: 'disabled' }).catch(() => {});
+      throw new Error(`${label} 没有出现。${JSON.stringify(dump)} ${error instanceof Error ? error.message : error}`);
+    }
+    await poll(() => radio(page, mode).getAttribute('aria-checked'), value => value === 'true', `${label} 应被选中`);
+    return label;
+  };
+  await context.route('https://cdn.ottertap.test/**', route => route.fulfill({
+    status: 200,
+    contentType: 'audio/wav',
+    body: Buffer.from(stereoToneBytes),
+  }));
+  let page;
+  let cross;
+  let tap;
+  let popup;
+  try {
+    const before = await stored();
+    const beforePosition = positionOf(before);
+    if (JSON.stringify(before.sitePrefs ?? {}) !== '{}') throw new Error(`旅程开始时 sitePrefs 应为空：${JSON.stringify(before.sitePrefs)}`);
+    page = await context.newPage();
+    tap = await watchAudio(page);
+    await page.goto(`${origin}/stereo`, { waitUntil: 'domcontentloaded' });
+    await tap.ready;
+    await trigger(page).waitFor({ state: 'visible', timeout: 15_000 });
+    await page.locator('#media').evaluate(async element => {
+      if (element.readyState < 1) await new Promise(resolve => element.addEventListener('loadedmetadata', resolve, { once: true }));
+    });
+    await expand(page);
+    const anchored = await place(page);
+    const playback = dialog(page).getByRole('group', { name: 'Playback', exact: true });
+    if (await playback.getByRole('radio').count() !== 0) throw new Error('声道不应出现在播放那一组');
+    const more = dialog(page).getByRole('button', { name: 'More', exact: true });
+    await more.waitFor({ state: 'visible' });
+    if (await more.getAttribute('aria-expanded') !== 'false') throw new Error('更多默认应收起');
+    if (await dialog(page).getByRole('radio').count() !== 0) throw new Error('收起时声道选项不应出现');
+    if (await dialog(page).getByRole('button', { name: 'Remember this site', exact: true }).count() !== 0) throw new Error('药丸里不应出现记住此站点');
+    await page.screenshot({ path: path.join(dir, 'pill-before.png'), animations: 'disabled' });
+    note('more collapsed');
+
+    await more.click();
+    if (await more.getAttribute('aria-expanded') !== 'true') throw new Error('更多应展开');
+    await radio(page, 'stereo').waitFor({ state: 'visible' });
+    if (await radio(page, 'stereo').getAttribute('aria-checked') !== 'true') throw new Error('默认应是立体声');
+    for (const mode of ['mono', 'left', 'right']) {
+      if (await radio(page, mode).isDisabled()) throw new Error(`${channelNames[mode]} 在同源音色上不应禁用`);
+    }
+    if (await dialog(page).locator('#floating-channel-hint').count() !== 0) throw new Error('可用时不应出现跨域说明');
+    await dialog(page).getByRole('button', { name: 'Play', exact: true }).click();
+    await poll(() => page.locator('#media').evaluate(element => element.paused), value => value === false, '药丸里的播放应让音色响起来');
+    // createMediaElementSource would claim the element, so the "not yet routed" check is the tap staying empty.
+    if (await tap.read() !== null) throw new Error('还没选非立体声时不应有输出链路');
+    note('playing stereo, not routed');
+
+    const monoLabel = await choose(page, 'mono');
+    await page.screenshot({ path: path.join(dir, 'pill-mono.png'), animations: 'disabled' });
+    const mono = await expectLevels(tap.read, 'mono @100%', channelLevels.mono, { maxPeak: 1 });
+    note(`hint ${monoLabel}`);
+    await choose(page, 'left');
+    await expectLevels(tap.read, 'left @100%', channelLevels.left, { maxPeak: 1 });
+    await choose(page, 'right');
+    await expectLevels(tap.read, 'right @100%', channelLevels.right, { maxPeak: 1 });
+    await choose(page, 'stereo');
+    await expectLevels(tap.read, 'stereo @100%', channelLevels.stereo, { maxPeak: 1 });
+    await choose(page, 'mono');
+    const slider = dialog(page).getByRole('slider', { name: 'Volume' });
+    const sliderReading = () => slider.evaluate(element => ({
+      max: Number(element.getAttribute('aria-valuemax') ?? element.getAttribute('max')),
+      now: Number(element.getAttribute('aria-valuenow') ?? element.value),
+    }));
+    await poll(async () => (await sliderReading()).max, value => value >= 200, '音量应能超过 100%');
+    await slider.focus();
+    await page.keyboard.press('End');
+    await poll(async () => (await sliderReading()).now, value => value === 200, 'End 应把音量放到 200%');
+    const boosted = await expectLevels(tap.read, 'mono @200%', channelLevels.mono.map(value => value * 2), { tolerance: 0.2, maxPeak: 1 });
+    await page.screenshot({ path: path.join(dir, 'pill-boost.png'), animations: 'disabled' });
+    note('mono stacked with 200%');
+
+    popup = await openActionPopup(context, page);
+    const panel = await poll(() => popup.evaluate(`(() => {
+      const button = [...document.querySelectorAll('button')].find(item => item.getAttribute('aria-label')?.startsWith('Channels: '));
+      if (!button) return null;
+      return { label: button.getAttribute('aria-label'), disabled: button.disabled, hint: document.getElementById('channel-hint')?.textContent ?? '' };
+    })()`), value => value?.label === 'Channels: Mono' && value.disabled === false, '弹出面板应显示单声道且可点');
+    await popup.close();
+    popup = null;
+    note(`popup ${panel.label}`);
+
+    const after = await stored();
+    if (JSON.stringify(after.sitePrefs ?? {}) !== '{}') throw new Error(`切换声道写入了 sitePrefs：${JSON.stringify(after.sitePrefs)}`);
+    if (positionOf(after) !== beforePosition) throw new Error(`floatingPosition 变了：${beforePosition} -> ${positionOf(after)}`);
+    const stayed = await place(page);
+    if (stayed.x !== anchored.x || stayed.y !== anchored.y) throw new Error(`入口位置变了：${JSON.stringify(anchored)} -> ${JSON.stringify(stayed)}`);
+    const unknown = await unknownStorageKeys(worker);
+    if (unknown.length) throw new Error(`出现了新的存储键：${unknown.join(', ')}`);
+    await page.close();
+    await tap.detach();
+    page = null;
+    tap = null;
+
+    cross = await context.newPage();
+    const crossTap = await watchAudio(cross);
+    await cross.goto(`${origin}/cross`, { waitUntil: 'domcontentloaded' });
+    await crossTap.ready;
+    await trigger(cross).waitFor({ state: 'visible', timeout: 15_000 });
+    const source = await poll(() => cross.locator('#media').evaluate(element => element.currentSrc), value => value.includes('cdn.ottertap.test'), '跨域夹具应载入 cdn 上的音色');
+    await expand(cross);
+    await cross.getByRole('dialog', { name: 'Volume pill' }).getByRole('button', { name: 'More', exact: true }).click();
+    const reason = 'This media is from another site, so its channels cannot be changed.';
+    const crossDialog = dialog(cross);
+    for (const mode of ['stereo', 'mono', 'left', 'right']) {
+      if (await radio(cross, mode).isDisabled() !== true) throw new Error(`${channelNames[mode]} 在跨域媒体上应禁用`);
+    }
+    if (await radio(cross, 'stereo').getAttribute('aria-checked') !== 'true') throw new Error('跨域时仍应停在立体声');
+    const floatingHint = (await crossDialog.locator('#floating-channel-hint').innerText()).trim();
+    if (floatingHint !== reason) throw new Error(`药丸说明不是跨域那句：${floatingHint}`);
+    if (await routed(cross) !== 'not-connected') throw new Error('跨域媒体不应被占住');
+    if (await crossTap.read() !== null) throw new Error('跨域媒体不应建立输出链路');
+    const success = await cross.getByRole('status').filter({ hasText: 'Channels: Mono' }).count();
+    if (success !== 0) throw new Error('跨域时不应出现成功字样');
+    await cross.screenshot({ path: path.join(dir, 'pill-cross.png'), animations: 'disabled' });
+    popup = await openActionPopup(context, cross);
+    const blocked = await poll(() => popup.evaluate(`(() => {
+      const button = [...document.querySelectorAll('button')].find(item => item.getAttribute('aria-label')?.startsWith('Channels: '));
+      if (!button) return null;
+      return { label: button.getAttribute('aria-label'), disabled: button.disabled, hint: document.getElementById('channel-hint')?.textContent ?? '' };
+    })()`), value => value?.label === 'Channels: Stereo' && value.disabled === true && value.hint === reason, '弹出面板应禁用声道并给出同一句说明');
+    await popup.close();
+    popup = null;
+    const end = await stored();
+    if (JSON.stringify(end.sitePrefs ?? {}) !== '{}' || positionOf(end) !== beforePosition) throw new Error('跨域路径改了记忆或贴边位置');
+    note(`cross src=${source} panel=${blocked.label}`);
+    const heard = {
+      mono: mono.rms.map(value => Number(value.toFixed(3))),
+      boosted: boosted.rms.map(value => Number(value.toFixed(3))),
+    };
+    const state = { ok: true, heard, popup: panel.label, cross: blocked, sitePrefs: {}, floatingPosition: beforePosition, anchor: anchored };
+    await writeFile(path.join(dir, 'state.json'), `${JSON.stringify(state, null, 2)}\n`);
+    await crossTap.detach();
+    return state;
+  } finally {
+    await popup?.close().catch(() => {});
+    await tap?.detach();
+    await page?.close().catch(() => {});
+    await cross?.close().catch(() => {});
   }
 }
 

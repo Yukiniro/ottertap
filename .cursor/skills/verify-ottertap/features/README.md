@@ -32,7 +32,8 @@
 | Shift 粗调步长 | [coarse-step.md](coarse-step.md) | 设置页「Playback」的 `Coarse step`，默认 20%。按住 Shift 滚动用这一档，并优先于低于 25% 的自动细调。松开回到音量步长。输入框聚焦时不拦截。Alt+滚轮仍可在任意位置调音 | `drive coarse-step`；`tests/coarse-step.test.ts`、`tests/coarse-step-background.test.ts` |
 | 1× 与之前倍速来回切换 | [rate-recall.md](rate-recall.md) | 页内 Alt+0，或扩展命令 rate-reset | `e2e/smoke.spec.ts` 中「1× 与之前的倍速」 |
 | 设置导出导入 | [settings-backup.md](settings-backup.md) | 设置页「Backup and restore」 | `e2e/smoke.spec.ts` 的「备份导出」；格式见 `tests/settings-backup.test.ts` |
-| 单声道与左右声道 | [channel-mode.md](channel-mode.md) | 弹出面板音量区的声道菜单 | `e2e/smoke.spec.ts` 中声道三条 |
+| 单声道与左右声道 | [channel-mode.md](channel-mode.md) | 弹出面板音量区的声道菜单。页内路径见 [floating-channel.md](floating-channel.md) | `e2e/smoke.spec.ts` 中声道三条 |
+| 音量药丸里的声道 | [floating-channel.md](floating-channel.md) | 展开音量药丸，点 `More`，在立体声、单声道、只听左、只听右之间切换。可与音量放大叠加。跨域且无 CORS 时禁用。不因此记住此站点 | `drive floating-channel`；`tests/floating-channel.test.ts` |
 | 水平镜像 | [horizontal-mirror.md](horizontal-mirror.md) | 弹出面板播放卡片标题右侧的 `Mirror horizontally`。只翻转当前选中的视频画面，不写入记住此站点。换一条媒体时那一条默认关。音频上开关禁用 | `drive horizontal-mirror`；`tests/mirror.test.ts`、`tests/mirror-panel.test.ts` |
 | 扩展命令 → 画中画 | [extension-pip.md](extension-pip.md) | 设置页「Keyboard shortcuts」的扩展命令列表；没有画中画时对活动标签页里当前媒体切换画中画 | `drive extension-pip`；命令分发见 `tests/pip-command.test.ts`；面板按钮见 `e2e/smoke.spec.ts` 中画中画那条 |
 | 页内快捷键改键 | [hotkey-remap.md](hotkey-remap.md) | 设置页「Keyboard shortcuts」里带铅笔图标的按键按钮：播放暂停、快进快退、倍速增减、静音、按住临时加速、逐帧。点一下再按新键，已打开的网页立即生效；撞键时提示被谁占用；`Restore default keys` 恢复默认 | `drive hotkey-remap`；`tests/keybinds.test.ts`、`tests/hotkey-remap.test.ts` |
