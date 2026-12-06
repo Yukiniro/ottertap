@@ -1,5 +1,5 @@
 import { i18n } from '#i18n';
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { CircleAlert, EyeOff, Minus, PanelTop, Pause, PictureInPicture2, Play, Plus, RotateCcw, RotateCw, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import otterMark from '../assets/otter-mark';
@@ -9,16 +9,17 @@ import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { ToggleGroup, ToggleGroupItem } from './ui/toggle-group';
 import { VolumeSlider } from './volume-slider';
 import { useMedia } from '../hooks/use-media';
+import { channelModes } from '../lib/amplifier';
 import { dockedPoint, dockSize, dropPosition, nudgePosition, type Viewport } from '../lib/dock';
 import { actionHintEvent, commandForHotkey, createHotkeySession, rateHintEvent, volumeGestureEvent } from '../lib/hotkey';
 import { floatingEntryNote, type FloatingEntryNote } from '../lib/floating-note';
-import { cycleMediaId, pipHint, showsPictureInPicture } from '../lib/media';
+import { channelLabel, cycleMediaId, pipHint, showsPictureInPicture } from '../lib/media';
 import { createFloatingWhilePlayingGate, floatingWhilePlayingHideMs, stepFloatingWhilePlaying } from '../lib/floating-play';
 import { formatRate, nextRate, sameRate } from '../lib/rate';
 import { hideFloating, isFloatingHidden } from '../lib/settings';
 import { actualSkipSeconds } from '../lib/skip';
 import { sleepRemainingSeconds } from '../lib/sleep-timer';
-import type { FloatingPosition, MediaClient, MediaState } from '../lib/types';
+import type { ChannelMode, FloatingPosition, MediaClient, MediaState } from '../lib/types';
 import { useSettingsAtoms } from './theme';
 
 const readViewport = (): Viewport => ({ width: document.documentElement.clientWidth || window.innerWidth, height: document.documentElement.clientHeight || window.innerHeight });
@@ -40,6 +41,19 @@ function entryNoteLabel(note: FloatingEntryNote, volume: number, rate: number) {
   if (note.kind === 'sleep') return i18n.t('sleepTimerRemaining', { time: note.time });
   if (note.kind === 'volume') return i18n.t('floatingEntryVolume', { percent: volume });
   return i18n.t('floatingEntrySpeed', { rate: formatRate(rate) });
+}
+
+/** Collapses extra pill actions so the playback row stays short. */
+function FloatingMore({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div data-slot="floating-more" className="relative shrink-0 border-t border-border/70">
+      <Button type="button" variant="ghost" size="sm" className="h-8 w-full rounded-none px-2 text-xs text-muted-foreground" aria-expanded={open} aria-controls="floating-more-panel" aria-label={i18n.t('floatingMore')} onClick={() => setOpen(value => !value)}>{i18n.t('floatingMore')}</Button>
+      <div id="floating-more-panel" role="group" aria-label={i18n.t('floatingMore')} hidden={!open} className={open ? 'absolute inset-x-1 bottom-full z-10 mb-1 flex max-h-52 flex-col gap-1 overflow-y-auto rounded-2xl bg-popover p-1.5 shadow-[0_4px_16px_rgb(0_0_0/.16)] ring-1 ring-foreground/10' : 'hidden'}>
+        {children}
+      </div>
+    </div>
+  );
 }
 
 /** `hideOnSite` offers 「本站隐藏浮动」. Leave it off where the settings are not the user's real ones, such as demos. */
@@ -238,6 +252,12 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
     });
   };
   const stepPlayback = (direction: 1 | -1) => commitRate(nextRate(aimedRate.current ?? selected.rate, direction, null, rateStep));
+  const setChannel = (mode: ChannelMode) => {
+    if (!selected.channelAvailable || selected.channel === mode) return;
+    void command({ type: 'channel', value: mode }).then(ok => {
+      if (ok) window.dispatchEvent(new CustomEvent(actionHintEvent, { detail: i18n.t('channelModeLabel', { mode: channelLabel(mode) }) }));
+    });
+  };
   const stepMedia = (direction: 1 | -1) => {
     const nextId = cycleMediaId(page.media, selected.id, direction);
     if (nextId) select(nextId);
@@ -324,6 +344,12 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
               {ratePresets.map(speed => <ToggleGroupItem key={speed} value={String(speed)} aria-label={i18n.t('speedOption', { speed: formatRate(speed) })} className="h-7 w-full min-w-0 rounded-md border-0 bg-secondary/60 px-0.5 text-xs text-muted-foreground shadow-none aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground">{formatRate(speed)}×</ToggleGroupItem>)}
             </ToggleGroup>
           </div>
+          <FloatingMore>
+            <div role="radiogroup" aria-label={i18n.t('channelMode')} className="flex flex-col gap-0.5">
+              {channelModes.map(mode => <Button key={mode} type="button" role="radio" variant="ghost" size="sm" className="h-auto min-h-7 w-full justify-start px-1.5 py-1 text-left text-xs leading-4 whitespace-normal text-muted-foreground aria-checked:bg-accent aria-checked:font-semibold aria-checked:text-primary" aria-label={channelLabel(mode)} aria-checked={selected.channel === mode} disabled={!selected.channelAvailable} aria-describedby={selected.channelAvailable ? undefined : 'floating-channel-hint'} onClick={() => setChannel(mode)}>{channelLabel(mode)}</Button>)}
+            </div>
+            {!selected.channelAvailable && <p id="floating-channel-hint" className="px-1 text-center text-[11px] leading-4 text-muted-foreground">{i18n.t('channelCrossOrigin')}</p>}
+          </FloatingMore>
           {(openPanel || hideOnSite) && <div className="shrink-0 border-t border-border/70 px-1.5 py-1.5">
             <div className="flex items-center justify-end gap-0.5">
               {openPanel && <Button type="button" variant="ghost" size="sm" className="h-auto min-h-8 min-w-0 flex-1 gap-1 whitespace-normal px-2 py-1 text-xs text-muted-foreground" aria-label={i18n.t('openPanel')} disabled={openingPanel} onClick={() => void requestPanel()}><PanelTop />{i18n.t('openPanel')}</Button>}
