@@ -21,7 +21,7 @@ const stateRoot = '/tmp/ottertap-verify';
 const host = 'media.ottertap.test';
 const origin = `https://${host}`;
 const fixturePath = '/video';
-const supportedFeatures = ['popup-playback', 'wheel-volume', 'skip-step', 'skip-with-rate', 'volume-step', 'fine-wheel', 'coarse-step', 'rate-step', 'extension-pip', 'default-rate', 'hold-boost', 'hold-skip-combo', 'frame-step', 'hotkey-remap', 'floating-speed', 'floating-channel', 'floating-playback', 'floating-entry-note', 'floating-open-panel', 'floating-while-playing', 'floating-hidden-sites', 'wheel-direction', 'fullscreen-wheel', 'sidebar-ignore', 'settings-memory-filter', 'settings-sites-filter', 'settings-floating-hidden-filter', 'settings-current-site', 'settings-clear-remembered', 'horizontal-mirror', 'progress-mark', 'mute-other-tabs', 'mute-others-undo', 'listen-current', 'quiet-hotkeys', 'auto-mute-others', 'mirror-mark-commands', 'mirror-mark-feedback', 'auto-follow-playing', 'selection-highlight', 'prev-next-media', 'panel-media-list', 'float-prev-next', 'float-pip', 'page-pip', 'pip-feedback', 'pip-active', 'pip-away-tab', 'pip-auto-hide', 'pip-auto-scroll', 'pip-auto-exit', 'pip-auto-excluded-sites', 'pip-auto-feedback', 'resume-save', 'sleep-timer', 'sleep-timer-cancel', 'sleep-timer-hints', 'sleep-hotkeys', 'remaining-at-rate', 'floating-sleep-note', 'quiet-feedback'];
+const supportedFeatures = ['popup-playback', 'wheel-volume', 'skip-step', 'skip-with-rate', 'volume-step', 'fine-wheel', 'coarse-step', 'rate-step', 'extension-pip', 'default-rate', 'hold-boost', 'hold-skip-combo', 'frame-step', 'hotkey-remap', 'floating-speed', 'floating-channel', 'floating-mirror', 'floating-playback', 'floating-entry-note', 'floating-open-panel', 'floating-while-playing', 'floating-hidden-sites', 'wheel-direction', 'fullscreen-wheel', 'sidebar-ignore', 'settings-memory-filter', 'settings-sites-filter', 'settings-floating-hidden-filter', 'settings-current-site', 'settings-clear-remembered', 'horizontal-mirror', 'progress-mark', 'mute-other-tabs', 'mute-others-undo', 'listen-current', 'quiet-hotkeys', 'auto-mute-others', 'mirror-mark-commands', 'mirror-mark-feedback', 'auto-follow-playing', 'selection-highlight', 'prev-next-media', 'panel-media-list', 'float-prev-next', 'float-pip', 'page-pip', 'pip-feedback', 'pip-active', 'pip-away-tab', 'pip-auto-hide', 'pip-auto-scroll', 'pip-auto-exit', 'pip-auto-excluded-sites', 'pip-auto-feedback', 'resume-save', 'sleep-timer', 'sleep-timer-cancel', 'sleep-timer-hints', 'sleep-hotkeys', 'remaining-at-rate', 'floating-sleep-note', 'quiet-feedback'];
 
 const id = sessionId();
 const stateDir = path.join(stateRoot, id);
@@ -3256,7 +3256,7 @@ async function serve() {
           const lines = [];
           const note = line => { lines.push(`${new Date().toISOString()} ${line}`); console.log(line); };
           try {
-            const drivers = { 'popup-playback': drivePopupPlayback, 'wheel-volume': driveWheelVolume, 'skip-step': driveSkipStep, 'skip-with-rate': driveSkipWithRate, 'volume-step': driveVolumeStep, 'fine-wheel': driveFineWheel, 'coarse-step': driveCoarseStep, 'rate-step': driveRateStep, 'extension-pip': driveExtensionPip, 'default-rate': driveDefaultRate, 'hold-boost': driveHoldBoost, 'hold-skip-combo': driveHoldSkipCombo, 'frame-step': driveFrameStep, 'hotkey-remap': driveHotkeyRemap, 'floating-speed': driveFloatingSpeed, 'floating-channel': driveFloatingChannel, 'floating-playback': driveFloatingPlayback, 'floating-entry-note': driveFloatingEntryNote, 'floating-open-panel': driveFloatingOpenPanel, 'floating-while-playing': driveFloatingWhilePlaying, 'floating-hidden-sites': driveFloatingHiddenSites, 'wheel-direction': driveWheelDirection, 'fullscreen-wheel': driveFullscreenWheel, 'sidebar-ignore': driveSidebarIgnore, 'settings-memory-filter': driveSettingsMemoryFilter, 'settings-sites-filter': driveSettingsSitesFilter, 'settings-floating-hidden-filter': driveSettingsFloatingHiddenFilter, 'settings-current-site': driveSettingsCurrentSite, 'settings-clear-remembered': driveSettingsClearRemembered, 'horizontal-mirror': driveHorizontalMirror, 'progress-mark': driveProgressMark, 'mute-other-tabs': driveMuteOtherTabs, 'mute-others-undo': driveMuteOthersUndo, 'listen-current': driveListenCurrent, 'quiet-hotkeys': driveQuietHotkeys, 'auto-mute-others': driveAutoMuteOthers, 'mirror-mark-commands': driveMirrorMarkCommands, 'mirror-mark-feedback': driveMirrorMarkFeedback, 'auto-follow-playing': driveAutoFollowPlaying, 'selection-highlight': driveSelectionHighlight, 'prev-next-media': drivePrevNextMedia, 'panel-media-list': drivePanelMediaList, 'float-prev-next': driveFloatPrevNext, 'float-pip': driveFloatPip, 'page-pip': drivePagePip, 'pip-feedback': drivePipFeedback, 'pip-active': drivePipActive, 'pip-away-tab': drivePipAwayTab, 'pip-auto-hide': drivePipAutoHide, 'pip-auto-scroll': drivePipAutoScroll, 'pip-auto-exit': drivePipAutoExit, 'pip-auto-excluded-sites': drivePipAutoExcludedSites, 'pip-auto-feedback': drivePipAutoFeedback, 'resume-save': driveResumeSave, 'sleep-timer': driveSleepTimer, 'sleep-timer-cancel': driveSleepTimerCancel, 'sleep-timer-hints': driveSleepTimerHints, 'sleep-hotkeys': driveSleepHotkeys, 'remaining-at-rate': driveRemainingAtRate, 'floating-sleep-note': driveFloatingSleepNote, 'quiet-feedback': driveQuietFeedback };
+            const drivers = { 'popup-playback': drivePopupPlayback, 'wheel-volume': driveWheelVolume, 'skip-step': driveSkipStep, 'skip-with-rate': driveSkipWithRate, 'volume-step': driveVolumeStep, 'fine-wheel': driveFineWheel, 'coarse-step': driveCoarseStep, 'rate-step': driveRateStep, 'extension-pip': driveExtensionPip, 'default-rate': driveDefaultRate, 'hold-boost': driveHoldBoost, 'hold-skip-combo': driveHoldSkipCombo, 'frame-step': driveFrameStep, 'hotkey-remap': driveHotkeyRemap, 'floating-speed': driveFloatingSpeed, 'floating-channel': driveFloatingChannel, 'floating-mirror': driveFloatingMirror, 'floating-playback': driveFloatingPlayback, 'floating-entry-note': driveFloatingEntryNote, 'floating-open-panel': driveFloatingOpenPanel, 'floating-while-playing': driveFloatingWhilePlaying, 'floating-hidden-sites': driveFloatingHiddenSites, 'wheel-direction': driveWheelDirection, 'fullscreen-wheel': driveFullscreenWheel, 'sidebar-ignore': driveSidebarIgnore, 'settings-memory-filter': driveSettingsMemoryFilter, 'settings-sites-filter': driveSettingsSitesFilter, 'settings-floating-hidden-filter': driveSettingsFloatingHiddenFilter, 'settings-current-site': driveSettingsCurrentSite, 'settings-clear-remembered': driveSettingsClearRemembered, 'horizontal-mirror': driveHorizontalMirror, 'progress-mark': driveProgressMark, 'mute-other-tabs': driveMuteOtherTabs, 'mute-others-undo': driveMuteOthersUndo, 'listen-current': driveListenCurrent, 'quiet-hotkeys': driveQuietHotkeys, 'auto-mute-others': driveAutoMuteOthers, 'mirror-mark-commands': driveMirrorMarkCommands, 'mirror-mark-feedback': driveMirrorMarkFeedback, 'auto-follow-playing': driveAutoFollowPlaying, 'selection-highlight': driveSelectionHighlight, 'prev-next-media': drivePrevNextMedia, 'panel-media-list': drivePanelMediaList, 'float-prev-next': driveFloatPrevNext, 'float-pip': driveFloatPip, 'page-pip': drivePagePip, 'pip-feedback': drivePipFeedback, 'pip-active': drivePipActive, 'pip-away-tab': drivePipAwayTab, 'pip-auto-hide': drivePipAutoHide, 'pip-auto-scroll': drivePipAutoScroll, 'pip-auto-exit': drivePipAutoExit, 'pip-auto-excluded-sites': drivePipAutoExcludedSites, 'pip-auto-feedback': drivePipAutoFeedback, 'resume-save': driveResumeSave, 'sleep-timer': driveSleepTimer, 'sleep-timer-cancel': driveSleepTimerCancel, 'sleep-timer-hints': driveSleepTimerHints, 'sleep-hotkeys': driveSleepHotkeys, 'remaining-at-rate': driveRemainingAtRate, 'floating-sleep-note': driveFloatingSleepNote, 'quiet-feedback': driveQuietFeedback };
             const state = await drivers[feature](context, dir, note);
             await writeFile(path.join(dir, 'transcript.txt'), `${lines.join('\n')}\n`);
             send(200, { ok: true, feature, evidenceDir: dir, state });
@@ -7506,6 +7506,216 @@ async function driveFloatingChannel(context, dir, note) {
     await tap?.detach();
     await page?.close().catch(() => {});
     await cross?.close().catch(() => {});
+  }
+}
+
+async function driveFloatingMirror(context, dir, note) {
+  await rm(dir, { recursive: true, force: true });
+  await mkdir(dir, { recursive: true });
+  const worker = await serviceWorker(context);
+  const stored = () => worker.evaluate(async () => (await chrome.storage.local.get('ottertap-settings-v1'))['ottertap-settings-v1'] ?? {});
+  const positionOf = value => JSON.stringify(value?.floatingPosition ?? null);
+  const dialog = page => page.getByRole('dialog', { name: 'Volume pill' });
+  const trigger = page => page.getByRole('button', { name: /volume pill/i });
+  const mirror = page => dialog(page).getByRole('switch', { name: 'Mirror horizontally', exact: true });
+  const moreButton = page => dialog(page).getByRole('button', { name: 'More', exact: true });
+  const titleOf = async page => ((await trigger(page).getAttribute('title')) ?? '').split(' · ')[0];
+  const flipped = value => value.mirrored && (value.scale === '-1 1' || value.computedScale === '-1 1');
+  const plain = value => !value.mirrored && value.scale !== '-1 1' && value.computedScale !== '-1 1';
+  const hint = (page, label) => page.getByRole('status').filter({ hasText: label }).first();
+  const switchState = page => mirror(page).evaluate(node => ({
+    checked: node.getAttribute('aria-checked') ?? '',
+    disabled: !!(node.disabled || node.hasAttribute('data-disabled') || node.getAttribute('aria-disabled') === 'true'),
+  }));
+  const expand = async page => {
+    const box = await trigger(page).boundingBox();
+    if (!box) throw new Error('浮动入口没有位置');
+    await page.mouse.move(box.x + Math.min(8, box.width / 4), box.y + box.height / 2);
+    await trigger(page).click();
+    await dialog(page).waitFor({ state: 'visible', timeout: 5_000 });
+  };
+  const openMore = async page => {
+    const button = moreButton(page);
+    if (await button.getAttribute('aria-expanded') !== 'true') await button.click();
+    await mirror(page).waitFor({ state: 'visible', timeout: 5_000 });
+  };
+  // The more sheet floats over the playback row, so next/previous is clicked with it closed.
+  const stepMedia = async (page, name) => {
+    const button = moreButton(page);
+    if (await button.getAttribute('aria-expanded') === 'true') await button.click();
+    await dialog(page).getByRole('button', { name, exact: true }).click();
+    await openMore(page);
+  };
+  const place = async page => {
+    const box = await trigger(page).boundingBox();
+    if (!box) throw new Error('浮动入口没有位置');
+    return { x: Math.round(box.x), y: Math.round(box.y) };
+  };
+  const rejectClick = page => page.evaluate(() => {
+    const root = document.querySelector('ottertap-controller')?.shadowRoot;
+    const node = root?.querySelector('[role="switch"][aria-label="Mirror horizontally"]');
+    if (!node || node.hasAttribute('data-disabled') || node.getAttribute('aria-disabled') === 'true' || node.getAttribute('disabled') !== null) return false;
+    node.click();
+    return true;
+  });
+  let page;
+  let feed;
+  let audio;
+  let popup;
+  try {
+    const before = await stored();
+    const beforePosition = positionOf(before);
+    if (JSON.stringify(before.sitePrefs ?? {}) !== '{}') throw new Error(`旅程开始时 sitePrefs 应为空：${JSON.stringify(before.sitePrefs)}`);
+    page = await context.newPage();
+    await page.goto(`${origin}/video`, { waitUntil: 'domcontentloaded' });
+    await trigger(page).waitFor({ state: 'visible', timeout: 15_000 });
+    await page.locator('#media').evaluate(async element => {
+      if (element.readyState < 1) await new Promise(resolve => element.addEventListener('loadedmetadata', resolve, { once: true }));
+      element.pause();
+      element.style.borderLeft = '28px solid #e4572e';
+    });
+    const still = await pictureOf(page, '#media');
+    if (!plain(still)) throw new Error(`视频默认应未镜像：${JSON.stringify(still)}`);
+    await expand(page);
+    const anchored = await place(page);
+    const playback = dialog(page).getByRole('group', { name: 'Playback', exact: true });
+    if (await playback.getByRole('switch').count() !== 0) throw new Error('镜像不应出现在播放那一组');
+    const more = moreButton(page);
+    if (await more.getAttribute('aria-expanded') !== 'false') throw new Error('更多默认应收起');
+    if (await dialog(page).getByRole('switch').count() !== 0) throw new Error('收起时不应看见水平镜像');
+    if (await dialog(page).getByRole('button', { name: 'Remember this site', exact: true }).count() !== 0) throw new Error('药丸里不应出现记住此站点');
+    await openMore(page);
+    const off = await switchState(page);
+    if (off.checked !== 'false' || off.disabled) throw new Error(`视频上开关默认应关且可点：${JSON.stringify(off)}`);
+    if (await dialog(page).locator('#floating-mirror-hint').count() !== 0) throw new Error('视频上不应出现音频说明');
+    await page.screenshot({ path: path.join(dir, 'pill-before.png'), animations: 'disabled' });
+    note('switch off');
+
+    await mirror(page).click();
+    const onPicture = await poll(() => pictureOf(page, '#media'), flipped, '开启后当前视频应水平翻转');
+    if (!soundSame(still, onPicture)) throw new Error(`镜像改了声音或进度：${JSON.stringify({ still, onPicture })}`);
+    if (onPicture.width !== still.width || onPicture.height !== still.height) throw new Error(`镜像改了布局盒子：${JSON.stringify({ still, onPicture })}`);
+    if (onPicture.transform !== still.transform) throw new Error(`镜像改了 transform：${still.transform} -> ${onPicture.transform}`);
+    await hint(page, 'Mirror on').waitFor({ state: 'visible', timeout: 5_000 });
+    await poll(() => switchState(page), value => value.checked === 'true' && !value.disabled, '药丸开关应为开');
+    await page.screenshot({ path: path.join(dir, 'pill-on.png'), animations: 'disabled' });
+    note(`on scale=${onPicture.scale}`);
+    popup = await openActionPopup(context, page);
+    const panelOn = await poll(() => popup.evaluate(mirrorSwitchExpr), value => value.checked === 'true' && !value.disabled && !value.hint && !value.alert, '弹出面板应同步为开');
+    await popup.close();
+    popup = null;
+    note(`panel on ${panelOn.checked}`);
+
+    await page.bringToFront();
+    await mirror(page).click();
+    const restored = await poll(() => pictureOf(page, '#media'), plain, '关闭后画面应恢复');
+    if (!soundSame(still, restored)) throw new Error(`关闭后声音变了：${JSON.stringify({ still, restored })}`);
+    await hint(page, 'Mirror off').waitFor({ state: 'visible', timeout: 5_000 });
+    await poll(() => switchState(page), value => value.checked === 'false' && !value.disabled, '药丸开关应为关');
+    popup = await openActionPopup(context, page);
+    const panelOff = await poll(() => popup.evaluate(mirrorSwitchExpr), value => value.checked === 'false' && !value.alert, '弹出面板应同步为关');
+    await popup.close();
+    popup = null;
+    note(`panel off ${panelOff.checked}`);
+    await page.close();
+    page = null;
+
+    feed = await context.newPage();
+    await feed.goto(`${origin}/feed`, { waitUntil: 'domcontentloaded' });
+    await trigger(feed).waitFor({ state: 'visible', timeout: 15_000 });
+    await feed.evaluate(async () => {
+      for (const element of [document.querySelector('#preview'), document.querySelector('#media')]) {
+        if (!(element instanceof HTMLMediaElement)) return;
+        if (element.readyState < 1) await new Promise(resolve => element.addEventListener('loadedmetadata', resolve, { once: true }));
+        element.pause();
+      }
+    });
+    const firstTitle = await poll(() => titleOf(feed), value => value === 'Feed preview' || value === 'Main player', '应先选中 feed 里的一条');
+    const firstSelector = firstTitle === 'Feed preview' ? '#preview' : '#media';
+    const otherSelector = firstSelector === '#preview' ? '#media' : '#preview';
+    const otherTitle = otherSelector === '#media' ? 'Main player' : 'Feed preview';
+    await expand(feed);
+    await openMore(feed);
+    const feedOff = await switchState(feed);
+    if (feedOff.checked !== 'false' || feedOff.disabled) throw new Error(`feed 上新目标默认应关：${JSON.stringify(feedOff)}`);
+    const otherBefore = await pictureOf(feed, otherSelector);
+    if (!plain(otherBefore)) throw new Error(`另一条一开始就被镜像了：${JSON.stringify(otherBefore)}`);
+    await mirror(feed).click();
+    await poll(() => pictureOf(feed, firstSelector), flipped, 'feed 上只应翻转当前选中的视频');
+    await hint(feed, 'Mirror on').waitFor({ state: 'visible', timeout: 5_000 });
+    const otherStill = await pictureOf(feed, otherSelector);
+    if (!plain(otherStill)) throw new Error(`另一条视频被镜像了：${JSON.stringify(otherStill)}`);
+    await stepMedia(feed, 'Next media');
+    await poll(() => titleOf(feed), value => value === otherTitle, `下一条应是 ${otherTitle}`);
+    await poll(() => switchState(feed), value => value.checked === 'false', '换条后开关应关');
+    const otherAfter = await pictureOf(feed, otherSelector);
+    const firstKept = await pictureOf(feed, firstSelector);
+    if (!plain(otherAfter) || !flipped(firstKept)) throw new Error(`换条串了镜像：${JSON.stringify({ otherAfter, firstKept })}`);
+    if (Math.abs(otherAfter.volume - otherBefore.volume) > 0.001 || Math.abs(otherAfter.rate - otherBefore.rate) > 0.001) throw new Error('换条改了另一条的声音');
+    await poll(async () => hint(feed, 'Mirror on').count(), value => value === 0, '换到新目标后不应留下镜像开');
+    await feed.screenshot({ path: path.join(dir, 'feed-other.png'), animations: 'disabled' });
+    popup = await openActionPopup(context, feed);
+    const feedPanel = await poll(() => popup.evaluate(mirrorSwitchExpr), value => value.heading === otherTitle && value.checked === 'false' && !value.alert, '弹出面板应停在新目标且开关关着');
+    await popup.close();
+    popup = null;
+    await feed.bringToFront();
+    await stepMedia(feed, 'Next media');
+    await poll(() => titleOf(feed), value => value === firstTitle, `再下一条应回到 ${firstTitle}`);
+    await poll(() => switchState(feed), value => value.checked === 'true', '回到已翻转的那一条时开关应为开');
+    if (!flipped(await pictureOf(feed, firstSelector)) || !plain(await pictureOf(feed, otherSelector))) throw new Error('回到原目标后镜像状态错了');
+    popup = await openActionPopup(context, feed);
+    const feedBack = await poll(() => popup.evaluate(mirrorSwitchExpr), value => value.heading === firstTitle && value.checked === 'true' && !value.alert, '弹出面板回到已翻转的那一条时应为开');
+    await popup.close();
+    popup = null;
+    note(`feed ${firstTitle} -> ${feedPanel.heading} -> ${feedBack.heading}`);
+    await feed.close();
+    feed = null;
+
+    audio = await context.newPage();
+    await audio.goto(`${origin}/audio`, { waitUntil: 'domcontentloaded' });
+    await trigger(audio).waitFor({ state: 'visible', timeout: 15_000 });
+    await audio.locator('#media').evaluate(async element => {
+      if (element.readyState < 1) await new Promise(resolve => element.addEventListener('loadedmetadata', resolve, { once: true }));
+      element.pause();
+    });
+    const audioBefore = await pictureOf(audio, '#media');
+    await expand(audio);
+    await openMore(audio);
+    const reason = 'Audio has no picture, so it cannot be mirrored.';
+    const audioSwitch = await switchState(audio);
+    if (!audioSwitch.disabled || audioSwitch.checked !== 'false') throw new Error(`音频开关不对：${JSON.stringify(audioSwitch)}`);
+    const floatingHint = (await dialog(audio).locator('#floating-mirror-hint').innerText()).trim();
+    if (floatingHint !== reason) throw new Error(`药丸说明不是音频那句：${floatingHint}`);
+    const clipped = await dialog(audio).locator('#floating-mirror-hint').evaluate(node => {
+      const hintBox = node.getBoundingClientRect();
+      const panel = node.closest('#floating-more-panel')?.getBoundingClientRect();
+      if (!panel || hintBox.height === 0) return true;
+      return hintBox.bottom > panel.bottom + 1 || hintBox.top < panel.top - 1;
+    });
+    if (clipped) throw new Error('音频说明被更多浮层裁掉了');
+    if (await rejectClick(audio)) throw new Error('音频开关不应能点');
+    const audioAfter = await pictureOf(audio, '#media');
+    if (!plain(audioAfter) || !soundSame(audioBefore, audioAfter)) throw new Error(`音频被改了：${JSON.stringify({ audioBefore, audioAfter })}`);
+    if (await audio.getByRole('status').filter({ hasText: 'Mirror on' }).count() !== 0) throw new Error('音频上不应出现镜像开');
+    await audio.screenshot({ path: path.join(dir, 'audio-disabled.png'), animations: 'disabled' });
+    popup = await openActionPopup(context, audio);
+    const audioPanel = await poll(() => popup.evaluate(mirrorSwitchExpr), value => value.disabled && value.checked === 'false' && value.hint === reason, '弹出面板应禁用并给出同一句说明');
+    await popup.close();
+    popup = null;
+    const end = await stored();
+    if (JSON.stringify(end.sitePrefs ?? {}) !== '{}') throw new Error(`镜像写入了 sitePrefs：${JSON.stringify(end.sitePrefs)}`);
+    if (positionOf(end) !== beforePosition) throw new Error(`floatingPosition 变了：${beforePosition} -> ${positionOf(end)}`);
+    const unknown = await unknownStorageKeys(worker);
+    if (unknown.length) throw new Error(`出现了新的存储键：${unknown.join(', ')}`);
+    note(`audio panel disabled=${audioPanel.disabled}`);
+    const state = { ok: true, on: panelOn.checked, off: panelOff.checked, feed: { from: firstTitle, other: feedPanel.heading, back: feedBack.heading }, audio: audioPanel.hint, sitePrefs: {}, floatingPosition: beforePosition, anchor: anchored };
+    await writeFile(path.join(dir, 'state.json'), `${JSON.stringify(state, null, 2)}\n`);
+    return state;
+  } finally {
+    await popup?.close().catch(() => {});
+    await page?.close().catch(() => {});
+    await feed?.close().catch(() => {});
+    await audio?.close().catch(() => {});
   }
 }
 

@@ -6,6 +6,7 @@ import otterMark from '../assets/otter-mark';
 import { Alert, AlertDescription } from './ui/alert';
 import { Button } from './ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
+import { Switch } from './ui/switch';
 import { ToggleGroup, ToggleGroupItem } from './ui/toggle-group';
 import { VolumeSlider } from './volume-slider';
 import { useMedia } from '../hooks/use-media';
@@ -49,7 +50,7 @@ function FloatingMore({ children }: { children: ReactNode }) {
   return (
     <div data-slot="floating-more" className="relative shrink-0 border-t border-border/70">
       <Button type="button" variant="ghost" size="sm" className="h-8 w-full rounded-none px-2 text-xs text-muted-foreground" aria-expanded={open} aria-controls="floating-more-panel" aria-label={i18n.t('floatingMore')} onClick={() => setOpen(value => !value)}>{i18n.t('floatingMore')}</Button>
-      <div id="floating-more-panel" role="group" aria-label={i18n.t('floatingMore')} hidden={!open} className={open ? 'absolute inset-x-1 bottom-full z-10 mb-1 flex max-h-52 flex-col gap-1 overflow-y-auto rounded-2xl bg-popover p-1.5 shadow-[0_4px_16px_rgb(0_0_0/.16)] ring-1 ring-foreground/10' : 'hidden'}>
+      <div id="floating-more-panel" role="group" aria-label={i18n.t('floatingMore')} hidden={!open} className={open ? 'absolute inset-x-1 bottom-full z-10 mb-1 flex max-h-64 flex-col gap-1 overflow-y-auto rounded-2xl bg-popover p-1.5 shadow-[0_4px_16px_rgb(0_0_0/.16)] ring-1 ring-foreground/10' : 'hidden'}>
         {children}
       </div>
     </div>
@@ -349,6 +350,11 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
               {channelModes.map(mode => <Button key={mode} type="button" role="radio" variant="ghost" size="sm" className="h-auto min-h-7 w-full justify-start px-1.5 py-1 text-left text-xs leading-4 whitespace-normal text-muted-foreground aria-checked:bg-accent aria-checked:font-semibold aria-checked:text-primary" aria-label={channelLabel(mode)} aria-checked={selected.channel === mode} disabled={!selected.channelAvailable} aria-describedby={selected.channelAvailable ? undefined : 'floating-channel-hint'} onClick={() => setChannel(mode)}>{channelLabel(mode)}</Button>)}
             </div>
             {!selected.channelAvailable && <p id="floating-channel-hint" className="px-1 text-center text-[11px] leading-4 text-muted-foreground">{i18n.t('channelCrossOrigin')}</p>}
+            <div className="flex items-center justify-between gap-2 border-t border-border/70 px-0.5 pt-1">
+              <label htmlFor="floating-horizontal-mirror" className="min-w-0 text-xs leading-4 text-muted-foreground">{i18n.t('mirror')}</label>
+              <Switch id="floating-horizontal-mirror" size="sm" className="shrink-0" aria-label={i18n.t('mirror')} checked={selected.kind === 'video' && selected.mirrored === true} disabled={selected.kind !== 'video'} aria-describedby={selected.kind === 'video' ? undefined : 'floating-mirror-hint'} onCheckedChange={checked => { if (selected.kind !== 'video') return; void command({ type: 'mirror', value: checked }); }} />
+            </div>
+            {selected.kind !== 'video' ? <p id="floating-mirror-hint" className="px-1 text-center text-[11px] leading-4 text-muted-foreground">{i18n.t('mirrorUnavailableAudio')}</p> : null}
           </FloatingMore>
           {(openPanel || hideOnSite) && <div className="shrink-0 border-t border-border/70 px-1.5 py-1.5">
             <div className="flex items-center justify-end gap-0.5">
