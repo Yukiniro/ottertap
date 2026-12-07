@@ -12,6 +12,7 @@ import { VolumeSlider } from './volume-slider';
 import { useMedia } from '../hooks/use-media';
 import { channelModes } from '../lib/amplifier';
 import { dockedPoint, dockSize, dropPosition, nudgePosition, type Viewport } from '../lib/dock';
+import { canStepFrames } from '../lib/frame';
 import { actionHintEvent, commandForHotkey, createHotkeySession, rateHintEvent, volumeGestureEvent } from '../lib/hotkey';
 import { floatingEntryNote, type FloatingEntryNote } from '../lib/floating-note';
 import { channelLabel, cycleMediaId, pipHint, showsPictureInPicture } from '../lib/media';
@@ -21,6 +22,7 @@ import { hideFloating, isFloatingHidden } from '../lib/settings';
 import { actualSkipSeconds } from '../lib/skip';
 import { sleepRemainingSeconds } from '../lib/sleep-timer';
 import type { ChannelMode, FloatingPosition, MediaClient, MediaState } from '../lib/types';
+import { formatTime } from '../lib/utils';
 import { useSettingsAtoms } from './theme';
 
 const readViewport = (): Viewport => ({ width: document.documentElement.clientWidth || window.innerWidth, height: document.documentElement.clientHeight || window.innerHeight });
@@ -50,7 +52,7 @@ function FloatingMore({ children }: { children: ReactNode }) {
   return (
     <div data-slot="floating-more" className="relative shrink-0 border-t border-border/70">
       <Button type="button" variant="ghost" size="sm" className="h-8 w-full rounded-none px-2 text-xs text-muted-foreground" aria-expanded={open} aria-controls="floating-more-panel" aria-label={i18n.t('floatingMore')} onClick={() => setOpen(value => !value)}>{i18n.t('floatingMore')}</Button>
-      <div id="floating-more-panel" role="group" aria-label={i18n.t('floatingMore')} hidden={!open} className={open ? 'absolute inset-x-1 bottom-full z-10 mb-1 flex max-h-64 flex-col gap-1 overflow-y-auto rounded-2xl bg-popover p-1.5 shadow-[0_4px_16px_rgb(0_0_0/.16)] ring-1 ring-foreground/10' : 'hidden'}>
+      <div id="floating-more-panel" role="group" aria-label={i18n.t('floatingMore')} hidden={!open} className={open ? 'absolute inset-x-1 bottom-full z-10 mb-1 flex max-h-56 flex-col gap-1 overflow-y-auto rounded-2xl bg-popover p-1.5 shadow-[0_4px_16px_rgb(0_0_0/.16)] ring-1 ring-foreground/10' : 'hidden'}>
         {children}
       </div>
     </div>
@@ -230,6 +232,8 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
   const seekMin = ranges[0]?.start ?? 0;
   const seekMax = ranges[ranges.length - 1]?.end ?? 0;
   const canSeek = seekMax > seekMin;
+  const canMark = canStepFrames(selected);
+  const progressMark = canMark && typeof selected.mark === 'number' && Number.isFinite(selected.mark) ? selected.mark : null;
   const activePreset = ratePresets.find(speed => sameRate(speed, playbackRate));
   const slowerRate = nextRate(playbackRate, -1, null, rateStep);
   const fasterRate = nextRate(playbackRate, 1, null, rateStep);
@@ -355,6 +359,11 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
               <Switch id="floating-horizontal-mirror" size="sm" className="shrink-0" aria-label={i18n.t('mirror')} checked={selected.kind === 'video' && selected.mirrored === true} disabled={selected.kind !== 'video'} aria-describedby={selected.kind === 'video' ? undefined : 'floating-mirror-hint'} onCheckedChange={checked => { if (selected.kind !== 'video') return; void command({ type: 'mirror', value: checked }); }} />
             </div>
             {selected.kind !== 'video' ? <p id="floating-mirror-hint" className="px-1 text-center text-[11px] leading-4 text-muted-foreground">{i18n.t('mirrorUnavailableAudio')}</p> : null}
+            <div className="grid grid-cols-2 gap-0.5">
+              <Button type="button" variant="ghost" size="sm" className="h-6 min-w-0 whitespace-nowrap px-0.5 text-[11px] text-muted-foreground data-set:bg-accent data-set:font-semibold data-set:text-primary" aria-label={i18n.t('setMark')} title={canMark ? i18n.t('setMark') : i18n.t('markUnavailable')} aria-describedby="floating-mark-status" disabled={!canMark} data-set={progressMark != null ? '' : undefined} onClick={() => { if (!canMark) return; void command({ type: 'mark', action: 'set' }); }}>{i18n.t('setMark')}</Button>
+              <Button type="button" variant="ghost" size="sm" className="h-6 min-w-0 whitespace-nowrap px-0.5 text-[11px] text-muted-foreground" aria-label={i18n.t('jumpToMark')} title={canMark ? i18n.t('jumpToMark') : i18n.t('markUnavailable')} aria-describedby="floating-mark-status" disabled={!canMark || progressMark == null} onClick={() => { if (!canMark || progressMark == null) return; void command({ type: 'mark', action: 'jump' }); }}>{i18n.t('jumpToMark')}</Button>
+            </div>
+            <p id="floating-mark-status" aria-live="polite" className={canMark ? 'sr-only' : 'px-1 text-center text-[11px] leading-4 text-muted-foreground'}>{!canMark ? i18n.t('markUnavailable') : progressMark == null ? '' : i18n.t('markAt', { time: formatTime(progressMark) })}</p>
           </FloatingMore>
           {(openPanel || hideOnSite) && <div className="shrink-0 border-t border-border/70 px-1.5 py-1.5">
             <div className="flex items-center justify-end gap-0.5">
