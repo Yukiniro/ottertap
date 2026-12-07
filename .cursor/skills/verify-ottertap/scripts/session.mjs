@@ -21,7 +21,7 @@ const stateRoot = '/tmp/ottertap-verify';
 const host = 'media.ottertap.test';
 const origin = `https://${host}`;
 const fixturePath = '/video';
-const supportedFeatures = ['popup-playback', 'wheel-volume', 'skip-step', 'skip-with-rate', 'volume-step', 'fine-wheel', 'coarse-step', 'rate-step', 'extension-pip', 'default-rate', 'hold-boost', 'hold-skip-combo', 'frame-step', 'hotkey-remap', 'floating-speed', 'floating-channel', 'floating-mirror', 'floating-mark', 'floating-playback', 'floating-entry-note', 'floating-open-panel', 'floating-while-playing', 'floating-hidden-sites', 'wheel-direction', 'fullscreen-wheel', 'sidebar-ignore', 'settings-memory-filter', 'settings-sites-filter', 'settings-floating-hidden-filter', 'settings-current-site', 'settings-clear-remembered', 'horizontal-mirror', 'progress-mark', 'mute-other-tabs', 'mute-others-undo', 'listen-current', 'quiet-hotkeys', 'auto-mute-others', 'mirror-mark-commands', 'mirror-mark-feedback', 'auto-follow-playing', 'selection-highlight', 'prev-next-media', 'panel-media-list', 'float-prev-next', 'float-pip', 'page-pip', 'pip-feedback', 'pip-active', 'pip-away-tab', 'pip-auto-hide', 'pip-auto-scroll', 'pip-auto-exit', 'pip-auto-excluded-sites', 'pip-auto-feedback', 'resume-save', 'sleep-timer', 'sleep-timer-cancel', 'sleep-timer-hints', 'sleep-hotkeys', 'remaining-at-rate', 'floating-sleep-note', 'quiet-feedback'];
+const supportedFeatures = ['popup-playback', 'wheel-volume', 'skip-step', 'skip-with-rate', 'volume-step', 'fine-wheel', 'coarse-step', 'rate-step', 'extension-pip', 'default-rate', 'hold-boost', 'hold-skip-combo', 'frame-step', 'hotkey-remap', 'floating-speed', 'floating-channel', 'floating-mirror', 'floating-mark', 'floating-sleep', 'floating-playback', 'floating-entry-note', 'floating-open-panel', 'floating-while-playing', 'floating-hidden-sites', 'wheel-direction', 'fullscreen-wheel', 'sidebar-ignore', 'settings-memory-filter', 'settings-sites-filter', 'settings-floating-hidden-filter', 'settings-current-site', 'settings-clear-remembered', 'horizontal-mirror', 'progress-mark', 'mute-other-tabs', 'mute-others-undo', 'listen-current', 'quiet-hotkeys', 'auto-mute-others', 'mirror-mark-commands', 'mirror-mark-feedback', 'auto-follow-playing', 'selection-highlight', 'prev-next-media', 'panel-media-list', 'float-prev-next', 'float-pip', 'page-pip', 'pip-feedback', 'pip-active', 'pip-away-tab', 'pip-auto-hide', 'pip-auto-scroll', 'pip-auto-exit', 'pip-auto-excluded-sites', 'pip-auto-feedback', 'resume-save', 'sleep-timer', 'sleep-timer-cancel', 'sleep-timer-hints', 'sleep-hotkeys', 'remaining-at-rate', 'floating-sleep-note', 'quiet-feedback'];
 
 const id = sessionId();
 const stateDir = path.join(stateRoot, id);
@@ -3256,7 +3256,7 @@ async function serve() {
           const lines = [];
           const note = line => { lines.push(`${new Date().toISOString()} ${line}`); console.log(line); };
           try {
-            const drivers = { 'popup-playback': drivePopupPlayback, 'wheel-volume': driveWheelVolume, 'skip-step': driveSkipStep, 'skip-with-rate': driveSkipWithRate, 'volume-step': driveVolumeStep, 'fine-wheel': driveFineWheel, 'coarse-step': driveCoarseStep, 'rate-step': driveRateStep, 'extension-pip': driveExtensionPip, 'default-rate': driveDefaultRate, 'hold-boost': driveHoldBoost, 'hold-skip-combo': driveHoldSkipCombo, 'frame-step': driveFrameStep, 'hotkey-remap': driveHotkeyRemap, 'floating-speed': driveFloatingSpeed, 'floating-channel': driveFloatingChannel, 'floating-mirror': driveFloatingMirror, 'floating-mark': driveFloatingMark, 'floating-playback': driveFloatingPlayback, 'floating-entry-note': driveFloatingEntryNote, 'floating-open-panel': driveFloatingOpenPanel, 'floating-while-playing': driveFloatingWhilePlaying, 'floating-hidden-sites': driveFloatingHiddenSites, 'wheel-direction': driveWheelDirection, 'fullscreen-wheel': driveFullscreenWheel, 'sidebar-ignore': driveSidebarIgnore, 'settings-memory-filter': driveSettingsMemoryFilter, 'settings-sites-filter': driveSettingsSitesFilter, 'settings-floating-hidden-filter': driveSettingsFloatingHiddenFilter, 'settings-current-site': driveSettingsCurrentSite, 'settings-clear-remembered': driveSettingsClearRemembered, 'horizontal-mirror': driveHorizontalMirror, 'progress-mark': driveProgressMark, 'mute-other-tabs': driveMuteOtherTabs, 'mute-others-undo': driveMuteOthersUndo, 'listen-current': driveListenCurrent, 'quiet-hotkeys': driveQuietHotkeys, 'auto-mute-others': driveAutoMuteOthers, 'mirror-mark-commands': driveMirrorMarkCommands, 'mirror-mark-feedback': driveMirrorMarkFeedback, 'auto-follow-playing': driveAutoFollowPlaying, 'selection-highlight': driveSelectionHighlight, 'prev-next-media': drivePrevNextMedia, 'panel-media-list': drivePanelMediaList, 'float-prev-next': driveFloatPrevNext, 'float-pip': driveFloatPip, 'page-pip': drivePagePip, 'pip-feedback': drivePipFeedback, 'pip-active': drivePipActive, 'pip-away-tab': drivePipAwayTab, 'pip-auto-hide': drivePipAutoHide, 'pip-auto-scroll': drivePipAutoScroll, 'pip-auto-exit': drivePipAutoExit, 'pip-auto-excluded-sites': drivePipAutoExcludedSites, 'pip-auto-feedback': drivePipAutoFeedback, 'resume-save': driveResumeSave, 'sleep-timer': driveSleepTimer, 'sleep-timer-cancel': driveSleepTimerCancel, 'sleep-timer-hints': driveSleepTimerHints, 'sleep-hotkeys': driveSleepHotkeys, 'remaining-at-rate': driveRemainingAtRate, 'floating-sleep-note': driveFloatingSleepNote, 'quiet-feedback': driveQuietFeedback };
+            const drivers = { 'popup-playback': drivePopupPlayback, 'wheel-volume': driveWheelVolume, 'skip-step': driveSkipStep, 'skip-with-rate': driveSkipWithRate, 'volume-step': driveVolumeStep, 'fine-wheel': driveFineWheel, 'coarse-step': driveCoarseStep, 'rate-step': driveRateStep, 'extension-pip': driveExtensionPip, 'default-rate': driveDefaultRate, 'hold-boost': driveHoldBoost, 'hold-skip-combo': driveHoldSkipCombo, 'frame-step': driveFrameStep, 'hotkey-remap': driveHotkeyRemap, 'floating-speed': driveFloatingSpeed, 'floating-channel': driveFloatingChannel, 'floating-mirror': driveFloatingMirror, 'floating-mark': driveFloatingMark, 'floating-sleep': driveFloatingSleep, 'floating-playback': driveFloatingPlayback, 'floating-entry-note': driveFloatingEntryNote, 'floating-open-panel': driveFloatingOpenPanel, 'floating-while-playing': driveFloatingWhilePlaying, 'floating-hidden-sites': driveFloatingHiddenSites, 'wheel-direction': driveWheelDirection, 'fullscreen-wheel': driveFullscreenWheel, 'sidebar-ignore': driveSidebarIgnore, 'settings-memory-filter': driveSettingsMemoryFilter, 'settings-sites-filter': driveSettingsSitesFilter, 'settings-floating-hidden-filter': driveSettingsFloatingHiddenFilter, 'settings-current-site': driveSettingsCurrentSite, 'settings-clear-remembered': driveSettingsClearRemembered, 'horizontal-mirror': driveHorizontalMirror, 'progress-mark': driveProgressMark, 'mute-other-tabs': driveMuteOtherTabs, 'mute-others-undo': driveMuteOthersUndo, 'listen-current': driveListenCurrent, 'quiet-hotkeys': driveQuietHotkeys, 'auto-mute-others': driveAutoMuteOthers, 'mirror-mark-commands': driveMirrorMarkCommands, 'mirror-mark-feedback': driveMirrorMarkFeedback, 'auto-follow-playing': driveAutoFollowPlaying, 'selection-highlight': driveSelectionHighlight, 'prev-next-media': drivePrevNextMedia, 'panel-media-list': drivePanelMediaList, 'float-prev-next': driveFloatPrevNext, 'float-pip': driveFloatPip, 'page-pip': drivePagePip, 'pip-feedback': drivePipFeedback, 'pip-active': drivePipActive, 'pip-away-tab': drivePipAwayTab, 'pip-auto-hide': drivePipAutoHide, 'pip-auto-scroll': drivePipAutoScroll, 'pip-auto-exit': drivePipAutoExit, 'pip-auto-excluded-sites': drivePipAutoExcludedSites, 'pip-auto-feedback': drivePipAutoFeedback, 'resume-save': driveResumeSave, 'sleep-timer': driveSleepTimer, 'sleep-timer-cancel': driveSleepTimerCancel, 'sleep-timer-hints': driveSleepTimerHints, 'sleep-hotkeys': driveSleepHotkeys, 'remaining-at-rate': driveRemainingAtRate, 'floating-sleep-note': driveFloatingSleepNote, 'quiet-feedback': driveQuietFeedback };
             const state = await drivers[feature](context, dir, note);
             await writeFile(path.join(dir, 'transcript.txt'), `${lines.join('\n')}\n`);
             send(200, { ok: true, feature, evidenceDir: dir, state });
@@ -8942,6 +8942,254 @@ async function drivePipActive(context, dir, note) {
   } finally {
     await popup?.close().catch(() => {});
     await page?.close().catch(() => {});
+  }
+}
+
+async function driveFloatingSleep(context, dir, note) {
+  await rm(dir, { recursive: true, force: true });
+  await mkdir(dir, { recursive: true });
+  const worker = await serviceWorker(context);
+  const extensionId = new URL(worker.url()).host;
+  const permissions = await worker.evaluate(() => chrome.runtime.getManifest().permissions ?? []);
+  if (JSON.stringify(permissions) !== JSON.stringify(['storage'])) throw new Error(`权限应仍只有 storage：${JSON.stringify(permissions)}`);
+  const stored = () => worker.evaluate(async () => (await chrome.storage.local.get('ottertap-settings-v1'))['ottertap-settings-v1'] ?? {});
+  const restore = () => worker.evaluate(async () => {
+    const key = 'ottertap-settings-v1';
+    const current = (await chrome.storage.local.get(key))[key];
+    if (!current || typeof current !== 'object') return;
+    await chrome.storage.local.set({ [key]: { ...current, floatingSleepNote: false, sleepDefaultMinutes: 30 } });
+  });
+  const startLabel = 'Start the sleep timer at the default length';
+  const dialog = page => page.getByRole('dialog', { name: 'Volume pill' });
+  const trigger = page => page.getByRole('button', { name: /volume pill/i });
+  const moreButton = page => dialog(page).getByRole('button', { name: 'More', exact: true });
+  const named = (page, name) => dialog(page).getByRole('button', { name, exact: true });
+  const feedback = page => dialog(page).locator('#floating-sleep-feedback');
+  const entry = page => page.locator('[data-slot="entry-note"]');
+  const clockOf = text => {
+    const match = /(\d{1,2}:\d{2}(?::\d{2})?)/.exec(text || '');
+    if (!match) return null;
+    return match[1].split(':').reduce((total, part) => total * 60 + Number(part), 0);
+  };
+  const readNote = async page => {
+    if (await entry(page).count() === 0) return null;
+    return entry(page).evaluate(node => ({
+      text: (node.textContent || '').trim(),
+      label: node.getAttribute('aria-label') || '',
+      kind: node.getAttribute('data-kind') || '',
+    }));
+  };
+  const sample = page => page.locator('#media').evaluate(element => ({ paused: element.paused, volume: element.volume, muted: element.muted }));
+  const expand = async page => {
+    await trigger(page).click();
+    await dialog(page).waitFor({ state: 'visible', timeout: 5_000 });
+  };
+  const collapse = async page => {
+    if (await dialog(page).count() === 0) return;
+    await trigger(page).click();
+    await dialog(page).waitFor({ state: 'hidden', timeout: 5_000 });
+  };
+  const openMore = async page => {
+    const button = moreButton(page);
+    if (await button.getAttribute('aria-expanded') !== 'true') await button.click();
+    const target = named(page, startLabel).or(named(page, 'Cancel sleep')).first();
+    await target.evaluate(node => node.scrollIntoView({ block: 'nearest' }));
+    await target.waitFor({ state: 'visible', timeout: 5_000 });
+  };
+  const scrollSleep = async page => {
+    const target = named(page, startLabel).or(named(page, 'Cancel sleep')).first();
+    await target.evaluate(node => node.scrollIntoView({ block: 'nearest' }));
+  };
+  const play = async page => {
+    await page.locator('#media').evaluate(async element => {
+      element.loop = true;
+      if (element.readyState < 1) await new Promise(resolve => element.addEventListener('loadedmetadata', resolve, { once: true }));
+      try { await element.play(); }
+      catch { element.muted = true; await element.play(); }
+    });
+    await poll(() => page.locator('#media').evaluate(element => element.paused), value => value === false, '媒体应开始播放');
+  };
+  let settings = null;
+  let long = null;
+  let other = null;
+  let silent = null;
+  let popup = null;
+  try {
+    const before = await stored();
+    if (before.floatingSleepNote === true) throw new Error('睡眠旁注出厂应关闭');
+    if (before.sleepDefaultMinutes != null && before.sleepDefaultMinutes !== 30) throw new Error(`默认睡眠档出厂应是 30：${before.sleepDefaultMinutes}`);
+    settings = await context.newPage();
+    await settings.goto(`chrome-extension://${extensionId}/options.html#floating`, { waitUntil: 'domcontentloaded' });
+    const noteSwitch = settings.getByRole('switch', { name: 'Countdown while sleeping', exact: true });
+    await noteSwitch.waitFor({ state: 'visible', timeout: 15_000 });
+    if (await noteSwitch.getAttribute('aria-checked') !== 'false') throw new Error('倒计时开关默认应关闭');
+    await noteSwitch.click();
+    const enabled = await poll(stored, value => value.floatingSleepNote === true && value.sleepDefaultMinutes === 30, '应只打开睡眠旁注，默认时长仍是 30');
+    const beforePosition = JSON.stringify(enabled.floatingPosition ?? null);
+    await settings.goto(`chrome-extension://${extensionId}/options.html#playback`, { waitUntil: 'domcontentloaded' });
+    const lengthGroup = settings.getByRole('group', { name: 'Shortcut sleep length' });
+    await lengthGroup.waitFor({ state: 'visible', timeout: 15_000 });
+    const pressed = (await lengthGroup.locator('button[aria-pressed="true"]').allInnerTexts()).map(text => text.trim());
+    if (JSON.stringify(pressed) !== JSON.stringify(['30 min'])) throw new Error(`默认时长按钮应是 30 min：${JSON.stringify(pressed)}`);
+
+    long = await context.newPage();
+    await long.goto(`${origin}/long`, { waitUntil: 'domcontentloaded' });
+    await trigger(long).waitFor({ state: 'visible', timeout: 15_000 });
+    await play(long);
+    const startedAt = await sample(long);
+    other = await context.newPage();
+    await other.goto(`${origin}/video`, { waitUntil: 'domcontentloaded' });
+    await trigger(other).waitFor({ state: 'visible', timeout: 15_000 });
+    await play(other);
+    await long.bringToFront();
+    await expand(long);
+    const playback = dialog(long).getByRole('group', { name: 'Playback', exact: true });
+    if (await playback.getByRole('button', { name: startLabel, exact: true }).count() !== 0) throw new Error('开始不应出现在播放那一组');
+    if (await moreButton(long).getAttribute('aria-expanded') !== 'false') throw new Error('更多默认应收起');
+    if (await named(long, startLabel).count() !== 0) throw new Error('收起时开始不应在可访问树里');
+    if (await named(long, 'Cancel sleep').count() !== 0 || await named(long, 'Add 15 minutes').count() !== 0) throw new Error('未开始时不应露出取消或续时');
+    await openMore(long);
+    if (await named(long, 'Cancel sleep').count() !== 0 || await named(long, 'Add 15 minutes').count() !== 0) throw new Error('未开始时更多里只有开始');
+    if (await dialog(long).getByRole('textbox', { name: 'Custom minutes', exact: true }).count() !== 0) throw new Error('药丸里不应有自定义分钟');
+    if (await named(long, 'Pause in 15 minutes').count() !== 0) throw new Error('药丸里不应有睡眠档位');
+    await scrollSleep(long);
+    await long.screenshot({ path: path.join(dir, 'pill-start.png'), animations: 'disabled' });
+    note('only start, at the default length');
+
+    await named(long, startLabel).click();
+    await long.getByText('Sleep 30 min', { exact: true }).waitFor({ state: 'visible', timeout: 8_000 });
+    await scrollSleep(long);
+    await long.screenshot({ path: path.join(dir, 'pill-running.png'), animations: 'disabled' });
+    if (await named(long, startLabel).count() !== 0) throw new Error('进行中不应再露开始');
+    if (await named(long, 'Cancel sleep').count() !== 1 || await named(long, 'Add 15 minutes').count() !== 1) throw new Error('进行中应露出取消和续时');
+    const running = await sample(long);
+    if (running.paused || running.volume !== startedAt.volume) throw new Error(`开始睡眠改了播放：${JSON.stringify({ startedAt, running })}`);
+    popup = await openActionPopup(context, long);
+    const panel = await poll(() => popup.evaluate(sleepTimerView), value => value.running && clockOf(value.text) > 1740 && clockOf(value.text) <= 1800, '面板倒计时应约 30 分钟');
+    await popup.click('Sleep timer');
+    const menu = await poll(() => popup.evaluate(sleepTimerView), value => value.presets.length === 4 && value.custom && value.presets.includes('Pause in 30 minutes'), '面板应仍有四个档位和自定义分钟');
+    if (JSON.stringify(menu.presets) !== JSON.stringify(['Pause in 15 minutes', 'Pause in 30 minutes', 'Pause in 45 minutes', 'Pause in 60 minutes'])) throw new Error(`档位被改了：${JSON.stringify(menu.presets)}`);
+    await poll(() => popup.evaluate(`(() => { const node = document.querySelector('[data-slot="popover-content"]'); return !!node && node.getAnimations().every(item => item.playState !== 'running'); })()`), value => value === true, '定时弹层应已展开完');
+    await popup.screenshot(path.join(dir, 'popup-presets.png'));
+    await popup.close();
+    popup = null;
+    note(`panel ${panel.text}; presets kept`);
+    await long.bringToFront();
+    await collapse(long);
+    const countdown = await poll(() => readNote(long), value => value?.kind === 'sleep' && clockOf(value.text) > 1740 && clockOf(value.text) <= 1800 && (value.label || '').startsWith('Sleep left '), '旁注应显示约 30 分钟');
+    await long.screenshot({ path: path.join(dir, 'note-countdown.png'), animations: 'disabled' });
+    const otherPlaying = await sample(other);
+    if (otherPlaying.paused || other.isClosed()) throw new Error('睡眠不应停掉或关掉别的标签');
+    note(`countdown ${countdown.text}; other tab still playing`);
+
+    await expand(long);
+    await openMore(long);
+    await named(long, 'Add 15 minutes').click();
+    await poll(() => feedback(long).innerText(), value => value.trim() === 'Added 15 minutes.', '续时应有短说明');
+    await feedback(long).evaluate(node => node.scrollIntoView({ block: 'nearest' }));
+    await long.screenshot({ path: path.join(dir, 'pill-extended.png'), animations: 'disabled' });
+    const extendedSample = await sample(long);
+    if (extendedSample.paused || extendedSample.volume !== startedAt.volume) throw new Error('续时不应改播放或音量');
+    await collapse(long);
+    const extended = await poll(() => readNote(long), value => {
+      const seconds = clockOf(value?.text);
+      const base = clockOf(countdown.text);
+      return value?.kind === 'sleep' && seconds != null && base != null && seconds >= base + 880 && seconds <= base + 900;
+    }, '旁注应大约再多 15 分钟');
+    await long.screenshot({ path: path.join(dir, 'note-extended.png'), animations: 'disabled' });
+    note(`extended ${countdown.text} -> ${extended.text}`);
+
+    await expand(long);
+    await openMore(long);
+    await named(long, 'Cancel sleep').click();
+    await long.getByText('Sleep cancelled', { exact: true }).waitFor({ state: 'visible', timeout: 8_000 });
+    await poll(() => feedback(long).innerText(), value => value.trim() === 'Sleep cancelled. Playback is unchanged.', '取消应有短说明');
+    await feedback(long).evaluate(node => node.scrollIntoView({ block: 'nearest' }));
+    await long.screenshot({ path: path.join(dir, 'pill-cancelled.png'), animations: 'disabled' });
+    const cancelledSample = await sample(long);
+    if (cancelledSample.paused || cancelledSample.volume !== startedAt.volume) throw new Error('取消不应改播放或音量');
+    await collapse(long);
+    const restored = await poll(() => readNote(long), value => value?.kind === 'volume' && value.kind !== 'sleep', '取消后旁注应回到音量');
+    await long.screenshot({ path: path.join(dir, 'note-restored.png'), animations: 'disabled' });
+    if (long.isClosed() || other.isClosed()) throw new Error('取消不应关掉标签');
+    note(`restored note ${restored.text}`);
+
+    await settings.bringToFront();
+    await settings.goto(`chrome-extension://${extensionId}/options.html#playback`, { waitUntil: 'domcontentloaded' });
+    await settings.getByRole('group', { name: 'Shortcut sleep length' }).getByRole('button', { name: '15 min', exact: true }).click();
+    await poll(stored, value => value.sleepDefaultMinutes === 15, '默认时长应改成 15 分钟');
+    await long.bringToFront();
+    await expand(long);
+    await openMore(long);
+    await named(long, startLabel).click();
+    await long.getByText('Sleep 15 min', { exact: true }).waitFor({ state: 'visible', timeout: 8_000 });
+    await collapse(long);
+    const restarted = await poll(() => readNote(long), value => value?.kind === 'sleep' && clockOf(value.text) > 840 && clockOf(value.text) <= 900, '改成 15 分钟后应从现在起按 15 分钟开始');
+    await long.screenshot({ path: path.join(dir, 'note-15.png'), animations: 'disabled' });
+    note(`restarted ${restarted.text}`);
+    await expand(long);
+    await openMore(long);
+    await named(long, 'Cancel sleep').click();
+    await poll(() => feedback(long).innerText(), value => value.trim() === 'Sleep cancelled. Playback is unchanged.', '15 分钟这次也应能取消');
+    await collapse(long);
+    await poll(() => readNote(long), value => value?.kind === 'volume', '第二次取消后旁注回到音量');
+
+    silent = await context.newPage();
+    await silent.goto(`${origin}/silent`, { waitUntil: 'domcontentloaded' });
+    await silent.waitForFunction(() => document.querySelector('ottertap-controller'), null, { timeout: 15_000 });
+    if (await silent.getByRole('button', { name: /volume pill/i }).count() !== 0) throw new Error('没有媒体时不应出现音量药丸');
+    if (await silent.getByRole('button', { name: startLabel, exact: true }).count() !== 0) throw new Error('没有媒体时不应能从药丸开始');
+    await silent.screenshot({ path: path.join(dir, 'silent-page.png'), animations: 'disabled' });
+    popup = await openActionPopup(context, silent, { empty: true });
+    const empty = await poll(() => popup.evaluate(sleepTimerView), value => value.present && value.disabled && value.status === 'No media to pause on this page.' && !value.running, '没有媒体时面板仍用原来的短说明');
+    await popup.click('Sleep timer');
+    const explained = await poll(() => popup.evaluate(sleepTimerView), value => value.explain === 'No media to pause on this page.' && value.presets.length === 0 && !value.custom, '没有媒体时面板不给档位');
+    await poll(() => popup.evaluate(`(() => { const node = document.querySelector('[data-slot="popover-content"]'); return !!node && node.getAnimations().every(item => item.playState !== 'running'); })()`), value => value === true, '无媒体说明应已展开完');
+    await popup.screenshot(path.join(dir, 'silent-popup.png'));
+    await popup.close();
+    popup = null;
+    note(`silent ${empty.status}; explain ${explained.explain}`);
+
+    await settings.bringToFront();
+    await settings.goto(`chrome-extension://${extensionId}/options.html#playback`, { waitUntil: 'domcontentloaded' });
+    await settings.getByRole('group', { name: 'Shortcut sleep length' }).getByRole('button', { name: '30 min', exact: true }).click();
+    await settings.goto(`chrome-extension://${extensionId}/options.html#floating`, { waitUntil: 'domcontentloaded' });
+    const finish = settings.getByRole('switch', { name: 'Countdown while sleeping', exact: true });
+    if (await finish.getAttribute('aria-checked') !== 'true') throw new Error('旁注开关应仍开着');
+    await finish.click();
+    const done = await poll(stored, value => value.floatingSleepNote === false && value.sleepDefaultMinutes === 30 && JSON.stringify(value.sitePrefs ?? {}) === '{}' && JSON.stringify(value.floatingPosition ?? null) === beforePosition, '结束时应关掉旁注、时长回到 30，且不改贴边和站点记忆');
+    const raw = await worker.evaluate(async () => JSON.stringify({
+      local: await chrome.storage.local.get(null),
+      session: await chrome.storage.session.get(null),
+    }));
+    if (raw.includes('sleepAt')) throw new Error('倒计时写进了扩展存储');
+    const unknown = await unknownStorageKeys(worker);
+    if (unknown.length) throw new Error(`出现了新的存储键：${unknown.join(', ')}`);
+    const state = {
+      ok: true,
+      started30: panel.text,
+      countdown: countdown.text,
+      extended: extended.text,
+      addedSeconds: (clockOf(extended.text) ?? 0) - (clockOf(countdown.text) ?? 0),
+      restored: restored.text,
+      restarted15: restarted.text,
+      presets: menu.presets,
+      silent: explained.explain,
+      otherTabPlaying: !otherPlaying.paused,
+      sitePrefs: done.sitePrefs ?? {},
+      floatingPosition: done.floatingPosition,
+      unknownStorageKeys: unknown,
+      permissions,
+    };
+    await writeFile(path.join(dir, 'state.json'), `${JSON.stringify(state, null, 2)}\n`);
+    return state;
+  } finally {
+    await restore().catch(() => {});
+    await popup?.close().catch(() => {});
+    await settings?.close().catch(() => {});
+    await other?.close().catch(() => {});
+    await silent?.close().catch(() => {});
+    await long?.close().catch(() => {});
   }
 }
 

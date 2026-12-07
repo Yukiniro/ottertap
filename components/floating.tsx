@@ -20,7 +20,7 @@ import { createFloatingWhilePlayingGate, floatingWhilePlayingHideMs, stepFloatin
 import { formatRate, nextRate, sameRate } from '../lib/rate';
 import { hideFloating, isFloatingHidden } from '../lib/settings';
 import { actualSkipSeconds } from '../lib/skip';
-import { sleepRemainingSeconds } from '../lib/sleep-timer';
+import { sleepRemainingSeconds, type SleepTimerClient } from '../lib/sleep-timer';
 import type { ChannelMode, FloatingPosition, MediaClient, MediaState } from '../lib/types';
 import { formatTime } from '../lib/utils';
 import { useSettingsAtoms } from './theme';
@@ -59,8 +59,8 @@ function FloatingMore({ children }: { children: ReactNode }) {
   );
 }
 
-/** `hideOnSite` offers 「本站隐藏浮动」. Leave it off where the settings are not the user's real ones, such as demos. */
-export function FloatingController({ client, openPanel, hideOnSite }: { client: MediaClient; openPanel?: (mediaId: string) => Promise<boolean>; hideOnSite?: boolean }) {
+/** `hideOnSite` offers 「本站隐藏浮动」. Leave it off where the settings are not the user's real ones, such as demos. `sleep` is the existing tab timer; demos omit it. */
+export function FloatingController({ client, sleep, openPanel, hideOnSite }: { client: MediaClient; sleep?: SleepTimerClient; openPanel?: (mediaId: string) => Promise<boolean>; hideOnSite?: boolean }) {
   const {
     coarseStepAtom,
     floatingAtom,
@@ -75,6 +75,7 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
     rateStepAtom,
     skipSecondsAtom,
     skipWithRateAtom,
+    sleepDefaultMinutesAtom,
     volumeStepAtom,
     wheelDirectionAtom,
     writeSettingsAtom
@@ -90,12 +91,13 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
   const rateStep = useAtomValue(rateStepAtom);
   const skipSeconds = useAtomValue(skipSecondsAtom);
   const skipWithRate = useAtomValue(skipWithRateAtom);
+  const sleepDefaultMinutes = useAtomValue(sleepDefaultMinutesAtom);
   const volumeStep = useAtomValue(volumeStepAtom);
   const coarseStep = useAtomValue(coarseStepAtom);
   const fineWheel = useAtomValue(fineWheelAtom);
   const wheelDirection = useAtomValue(wheelDirectionAtom);
   const write = useSetAtom(writeSettingsAtom);
-  const { page, selected, select, command, error } = useMedia(client, { pauseWhenEmpty: true });
+  const { page, selected, select, command, refresh, error } = useMedia(client, { pauseWhenEmpty: true });
   const now = useNow(floatingSleepNote && typeof page.sleepAt === 'number');
   const [expanded, setExpanded] = useState(false);
   const [panelHint, setPanelHint] = useState(false);
@@ -108,6 +110,10 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
   const [dragPoint, setDragPoint] = useState<{ x: number; y: number } | null>(null);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [sleepPending, setSleepPending] = useState(false);
+  const [sleepNotice, setSleepNotice] = useState<'' | 'cancelled' | 'extended'>('');
+  const [sleepError, setSleepError] = useState('');
+  const sleepBusy = useRef(false);
   const container = useRef<HTMLElement>(null);
   const drag = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null);
   const dragged = useRef(false);
@@ -206,6 +212,11 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
   useEffect(() => {
     if (hiddenHere) setExpanded(false);
   }, [hiddenHere]);
+  useEffect(() => {
+    if (expanded) return;
+    setSleepNotice('');
+    setSleepError('');
+  }, [expanded]);
 
   if (loading || !floating || hiddenHere || !page.enabled || !selected || (floatingWhilePlaying && !playback.visible)) return null;
   const position = moved ?? floatingPosition;
@@ -286,6 +297,34 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
   const hideHere = async () => {
     if (await write({ floatingHiddenSites: hideFloating(floatingHiddenSites, page.host) })) window.dispatchEvent(new CustomEvent(actionHintEvent, { detail: i18n.t('floatingHiddenHint') }));
   };
+  const noMediaCopy = i18n.t('sleepTimerNoMedia');
+  const sleepRunning = sleepRemainingSeconds(page.sleepAt, now) > 0;
+  const sleepBlocked = !sleepRunning && sleepError === noMediaCopy;
+  const runSleep = async (kind: 'start' | 'cancel' | 'extend') => {
+    if (!sleep || sleepBusy.current) return;
+    sleepBusy.current = true;
+    setSleepPending(true);
+    setSleepError('');
+    try {
+      if (kind === 'start') {
+        await sleep.start(sleepDefaultMinutes);
+        setSleepNotice('');
+      } else if (kind === 'cancel') {
+        await sleep.cancel();
+        setSleepNotice('cancelled');
+      } else {
+        await sleep.extend();
+        setSleepNotice('extended');
+      }
+      await refresh();
+    } catch (err) {
+      setSleepNotice('');
+      setSleepError(err instanceof Error ? err.message : i18n.t('actionFailed'));
+    } finally {
+      sleepBusy.current = false;
+      setSleepPending(false);
+    }
+  };
   return <aside ref={container} className="fixed z-2147483647 size-12 transition-[left,top] duration-150 ease-out data-dragging:transition-none" aria-label={i18n.t('floatingController')} data-side={position.side} data-revealed={revealed} data-dragging={dragPoint ? '' : undefined} style={{ left: point.x, top: point.y }} onPointerEnter={() => { window.clearTimeout(hideTimer.current); setHovered(true); }} onPointerLeave={() => { window.clearTimeout(hideTimer.current); hideTimer.current = window.setTimeout(() => setHovered(false), 300); }} onWheelCapture={event => { hotkeys.wheel(event); }}>
     <Popover open={expanded} onOpenChange={setExpanded}>
       <PopoverTrigger render={<Button variant="outline" size="icon" />} className="size-12 cursor-grab touch-none rounded-full bg-background text-primary shadow-[0_2px_8px_rgb(0_0_0/.12)] hover:border-primary hover:bg-background active:cursor-grabbing aria-expanded:border-primary aria-expanded:bg-background dark:bg-background dark:hover:bg-background" aria-label={expanded ? i18n.t('collapsePill') : i18n.t('openPill')} title={i18n.t('pillTitle', { title: selected.title })} onFocus={event => setFocused(event.currentTarget.matches(':focus-visible'))} onBlur={() => setFocused(false)} onClick={event => {
@@ -364,6 +403,16 @@ export function FloatingController({ client, openPanel, hideOnSite }: { client: 
               <Button type="button" variant="ghost" size="sm" className="h-6 min-w-0 whitespace-nowrap px-0.5 text-[11px] text-muted-foreground" aria-label={i18n.t('jumpToMark')} title={canMark ? i18n.t('jumpToMark') : i18n.t('markUnavailable')} aria-describedby="floating-mark-status" disabled={!canMark || progressMark == null} onClick={() => { if (!canMark || progressMark == null) return; void command({ type: 'mark', action: 'jump' }); }}>{i18n.t('jumpToMark')}</Button>
             </div>
             <p id="floating-mark-status" aria-live="polite" className={canMark ? 'sr-only' : 'px-1 text-center text-[11px] leading-4 text-muted-foreground'}>{!canMark ? i18n.t('markUnavailable') : progressMark == null ? '' : i18n.t('markAt', { time: formatTime(progressMark) })}</p>
+            {sleep ? <div className="flex flex-col gap-0.5 border-t border-border/70 pt-1">
+              {sleepRunning ? <>
+                <Button type="button" variant="ghost" size="sm" className="h-auto min-h-7 w-full justify-start px-1.5 py-1 text-left text-xs leading-4 whitespace-normal text-muted-foreground" disabled={sleepPending} aria-label={i18n.t('sleepTimerCancel')} onClick={() => void runSleep('cancel')}>{i18n.t('sleepTimerCancel')}</Button>
+                <Button type="button" variant="ghost" size="sm" className="h-auto min-h-7 w-full justify-start px-1.5 py-1 text-left text-xs leading-4 whitespace-normal text-muted-foreground" disabled={sleepPending} aria-label={i18n.t('sleepTimerExtend')} onClick={() => void runSleep('extend')}>{i18n.t('sleepTimerExtend')}</Button>
+              </> : <Button type="button" variant="ghost" size="sm" className="h-auto min-h-7 w-full justify-start px-1.5 py-1 text-left text-xs leading-4 whitespace-normal text-muted-foreground" disabled={sleepPending || sleepBlocked} aria-label={i18n.t('cmdSleepStart')} aria-describedby={sleepBlocked ? 'floating-sleep-hint' : undefined} onClick={() => void runSleep('start')}>{i18n.t('cmdSleepStart')}</Button>}
+              {sleepNotice === 'cancelled' ? <p id="floating-sleep-feedback" role="status" className="px-1 text-center text-[11px] leading-4 text-muted-foreground">{i18n.t('sleepTimerCancelled')}</p> : null}
+              {sleepNotice === 'extended' ? <p id="floating-sleep-feedback" role="status" className="px-1 text-center text-[11px] leading-4 text-muted-foreground">{i18n.t('sleepTimerExtended')}</p> : null}
+              {sleepBlocked ? <p id="floating-sleep-hint" className="px-1 text-center text-[11px] leading-4 text-muted-foreground">{noMediaCopy}</p> : null}
+              {sleepError && !sleepBlocked ? <p role="alert" className="px-1 text-center text-[11px] leading-4 text-destructive">{sleepError}</p> : null}
+            </div> : null}
           </FloatingMore>
           {(openPanel || hideOnSite) && <div className="shrink-0 border-t border-border/70 px-1.5 py-1.5">
             <div className="flex items-center justify-end gap-0.5">

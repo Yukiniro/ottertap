@@ -4,7 +4,7 @@
 
 倒计时挂在这个标签顶层框架的内容脚本里，关掉弹出面板不取消。到点时后台按当前选中找目标，所以换了选中只改「到期要停谁」，不会立刻停掉原来那一条。只停这一条：不淡出、不关标签、不清进度、不写记住此站点，也不碰别的标签。不写扩展存储，权限仍只有 `storage`。整页刷新或关标签后倒计时随页面一起消失。
 
-页内快捷键和浮动旁注倒计时都不在这一项里。取消和再续 +15 见 [sleep-timer-cancel.md](sleep-timer-cancel.md)。开始、取消、到期和临近的页内提示见 [sleep-timer-hints.md](sleep-timer-hints.md)。
+页内快捷键和浮动旁注倒计时都不在这一项里。取消和再续 +15 见 [sleep-timer-cancel.md](sleep-timer-cancel.md)。音量药丸里的开始、取消和续时见 [floating-sleep.md](floating-sleep.md)。开始、取消、到期和临近的页内提示见 [sleep-timer-hints.md](sleep-timer-hints.md)。
 
 ## Sub-features
 

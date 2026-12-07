@@ -16,7 +16,7 @@ import { maxEffectiveVolume, shouldReportVolume, volumeReportIntervalMs } from '
 import { allowsAutoPip, isSiteEnabled, isResumeExcluded, normalizeHoldRate, normalizeSkipSeconds, normalizeVolumeStep } from '../lib/settings';
 import { normalizeKeybinds } from '../lib/keybinds';
 import { extensionStore } from '../lib/extension-store';
-import { createExtensionClient } from '../lib/extension-client';
+import { createExtensionClient, createSleepTimerClient } from '../lib/extension-client';
 import { defaultSettings, type Settings } from '../lib/types';
 import { bareHoverStage, hoverFullscreenActive } from '../lib/fullscreen-wheel';
 import { createHoverWheelGesture } from '../lib/hover-wheel';
@@ -410,7 +410,8 @@ export default defineContentScript({
         container.className = 'ottertap-root';
         container.lang = i18n.t('locale');
         const root = createRoot(container);
-        root.render(<ThemeProvider store={extensionStore} target={container}><FloatingController client={client} openPanel={openPanel} hideOnSite /><RateHint /><RateLockNotice /></ThemeProvider>);
+        const sleep = createSleepTimerClient();
+        root.render(<ThemeProvider store={extensionStore} target={container}><FloatingController client={client} sleep={sleep} openPanel={openPanel} hideOnSite /><RateHint /><RateLockNotice /></ThemeProvider>);
         return root;
       },
       onRemove(root) { root?.unmount(); }
