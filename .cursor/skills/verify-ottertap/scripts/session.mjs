@@ -21,7 +21,7 @@ const stateRoot = '/tmp/ottertap-verify';
 const host = 'media.ottertap.test';
 const origin = `https://${host}`;
 const fixturePath = '/video';
-const supportedFeatures = ['popup-playback', 'wheel-volume', 'skip-step', 'skip-with-rate', 'volume-step', 'fine-wheel', 'coarse-step', 'rate-step', 'extension-pip', 'default-rate', 'hold-boost', 'hold-skip-combo', 'frame-step', 'hotkey-remap', 'floating-speed', 'floating-channel', 'floating-mirror', 'floating-mark', 'floating-sleep', 'floating-playback', 'floating-entry-note', 'floating-open-panel', 'floating-while-playing', 'floating-hidden-sites', 'wheel-direction', 'fullscreen-wheel', 'sidebar-ignore', 'settings-memory-filter', 'settings-sites-filter', 'settings-floating-hidden-filter', 'settings-current-site', 'settings-clear-remembered', 'horizontal-mirror', 'progress-mark', 'mute-other-tabs', 'mute-others-undo', 'listen-current', 'quiet-hotkeys', 'auto-mute-others', 'mirror-mark-commands', 'mirror-mark-feedback', 'auto-follow-playing', 'selection-highlight', 'prev-next-media', 'panel-media-list', 'float-prev-next', 'float-pip', 'page-pip', 'pip-feedback', 'pip-active', 'pip-away-tab', 'pip-auto-hide', 'pip-auto-scroll', 'pip-auto-exit', 'pip-auto-excluded-sites', 'pip-auto-feedback', 'resume-save', 'sleep-timer', 'sleep-timer-cancel', 'sleep-timer-hints', 'sleep-hotkeys', 'remaining-at-rate', 'floating-sleep-note', 'quiet-feedback', 'channel-hotkeys'];
+const supportedFeatures = ['popup-playback', 'wheel-volume', 'skip-step', 'skip-with-rate', 'volume-step', 'fine-wheel', 'coarse-step', 'rate-step', 'extension-pip', 'default-rate', 'hold-boost', 'hold-skip-combo', 'frame-step', 'hotkey-remap', 'floating-speed', 'floating-channel', 'floating-mirror', 'floating-mark', 'floating-resume', 'floating-sleep', 'floating-playback', 'floating-entry-note', 'floating-open-panel', 'floating-while-playing', 'floating-hidden-sites', 'wheel-direction', 'fullscreen-wheel', 'sidebar-ignore', 'settings-memory-filter', 'settings-sites-filter', 'settings-floating-hidden-filter', 'settings-current-site', 'settings-clear-remembered', 'horizontal-mirror', 'progress-mark', 'mute-other-tabs', 'mute-others-undo', 'listen-current', 'quiet-hotkeys', 'auto-mute-others', 'mirror-mark-commands', 'mirror-mark-feedback', 'auto-follow-playing', 'selection-highlight', 'prev-next-media', 'panel-media-list', 'float-prev-next', 'float-pip', 'page-pip', 'pip-feedback', 'pip-active', 'pip-away-tab', 'pip-auto-hide', 'pip-auto-scroll', 'pip-auto-exit', 'pip-auto-excluded-sites', 'pip-auto-feedback', 'resume-save', 'sleep-timer', 'sleep-timer-cancel', 'sleep-timer-hints', 'sleep-hotkeys', 'remaining-at-rate', 'floating-sleep-note', 'quiet-feedback', 'channel-hotkeys'];
 
 const id = sessionId();
 const stateDir = path.join(stateRoot, id);
@@ -3256,7 +3256,7 @@ async function serve() {
           const lines = [];
           const note = line => { lines.push(`${new Date().toISOString()} ${line}`); console.log(line); };
           try {
-            const drivers = { 'popup-playback': drivePopupPlayback, 'wheel-volume': driveWheelVolume, 'skip-step': driveSkipStep, 'skip-with-rate': driveSkipWithRate, 'volume-step': driveVolumeStep, 'fine-wheel': driveFineWheel, 'coarse-step': driveCoarseStep, 'rate-step': driveRateStep, 'extension-pip': driveExtensionPip, 'default-rate': driveDefaultRate, 'hold-boost': driveHoldBoost, 'hold-skip-combo': driveHoldSkipCombo, 'frame-step': driveFrameStep, 'hotkey-remap': driveHotkeyRemap, 'floating-speed': driveFloatingSpeed, 'floating-channel': driveFloatingChannel, 'floating-mirror': driveFloatingMirror, 'floating-mark': driveFloatingMark, 'floating-sleep': driveFloatingSleep, 'floating-playback': driveFloatingPlayback, 'floating-entry-note': driveFloatingEntryNote, 'floating-open-panel': driveFloatingOpenPanel, 'floating-while-playing': driveFloatingWhilePlaying, 'floating-hidden-sites': driveFloatingHiddenSites, 'wheel-direction': driveWheelDirection, 'fullscreen-wheel': driveFullscreenWheel, 'sidebar-ignore': driveSidebarIgnore, 'settings-memory-filter': driveSettingsMemoryFilter, 'settings-sites-filter': driveSettingsSitesFilter, 'settings-floating-hidden-filter': driveSettingsFloatingHiddenFilter, 'settings-current-site': driveSettingsCurrentSite, 'settings-clear-remembered': driveSettingsClearRemembered, 'horizontal-mirror': driveHorizontalMirror, 'progress-mark': driveProgressMark, 'mute-other-tabs': driveMuteOtherTabs, 'mute-others-undo': driveMuteOthersUndo, 'listen-current': driveListenCurrent, 'quiet-hotkeys': driveQuietHotkeys, 'auto-mute-others': driveAutoMuteOthers, 'mirror-mark-commands': driveMirrorMarkCommands, 'mirror-mark-feedback': driveMirrorMarkFeedback, 'auto-follow-playing': driveAutoFollowPlaying, 'selection-highlight': driveSelectionHighlight, 'prev-next-media': drivePrevNextMedia, 'panel-media-list': drivePanelMediaList, 'float-prev-next': driveFloatPrevNext, 'float-pip': driveFloatPip, 'page-pip': drivePagePip, 'pip-feedback': drivePipFeedback, 'pip-active': drivePipActive, 'pip-away-tab': drivePipAwayTab, 'pip-auto-hide': drivePipAutoHide, 'pip-auto-scroll': drivePipAutoScroll, 'pip-auto-exit': drivePipAutoExit, 'pip-auto-excluded-sites': drivePipAutoExcludedSites, 'pip-auto-feedback': drivePipAutoFeedback, 'resume-save': driveResumeSave, 'sleep-timer': driveSleepTimer, 'sleep-timer-cancel': driveSleepTimerCancel, 'sleep-timer-hints': driveSleepTimerHints, 'sleep-hotkeys': driveSleepHotkeys, 'remaining-at-rate': driveRemainingAtRate, 'floating-sleep-note': driveFloatingSleepNote, 'quiet-feedback': driveQuietFeedback, 'channel-hotkeys': driveChannelHotkeys };
+            const drivers = { 'popup-playback': drivePopupPlayback, 'wheel-volume': driveWheelVolume, 'skip-step': driveSkipStep, 'skip-with-rate': driveSkipWithRate, 'volume-step': driveVolumeStep, 'fine-wheel': driveFineWheel, 'coarse-step': driveCoarseStep, 'rate-step': driveRateStep, 'extension-pip': driveExtensionPip, 'default-rate': driveDefaultRate, 'hold-boost': driveHoldBoost, 'hold-skip-combo': driveHoldSkipCombo, 'frame-step': driveFrameStep, 'hotkey-remap': driveHotkeyRemap, 'floating-speed': driveFloatingSpeed, 'floating-channel': driveFloatingChannel, 'floating-mirror': driveFloatingMirror, 'floating-mark': driveFloatingMark, 'floating-resume': driveFloatingResume, 'floating-sleep': driveFloatingSleep, 'floating-playback': driveFloatingPlayback, 'floating-entry-note': driveFloatingEntryNote, 'floating-open-panel': driveFloatingOpenPanel, 'floating-while-playing': driveFloatingWhilePlaying, 'floating-hidden-sites': driveFloatingHiddenSites, 'wheel-direction': driveWheelDirection, 'fullscreen-wheel': driveFullscreenWheel, 'sidebar-ignore': driveSidebarIgnore, 'settings-memory-filter': driveSettingsMemoryFilter, 'settings-sites-filter': driveSettingsSitesFilter, 'settings-floating-hidden-filter': driveSettingsFloatingHiddenFilter, 'settings-current-site': driveSettingsCurrentSite, 'settings-clear-remembered': driveSettingsClearRemembered, 'horizontal-mirror': driveHorizontalMirror, 'progress-mark': driveProgressMark, 'mute-other-tabs': driveMuteOtherTabs, 'mute-others-undo': driveMuteOthersUndo, 'listen-current': driveListenCurrent, 'quiet-hotkeys': driveQuietHotkeys, 'auto-mute-others': driveAutoMuteOthers, 'mirror-mark-commands': driveMirrorMarkCommands, 'mirror-mark-feedback': driveMirrorMarkFeedback, 'auto-follow-playing': driveAutoFollowPlaying, 'selection-highlight': driveSelectionHighlight, 'prev-next-media': drivePrevNextMedia, 'panel-media-list': drivePanelMediaList, 'float-prev-next': driveFloatPrevNext, 'float-pip': driveFloatPip, 'page-pip': drivePagePip, 'pip-feedback': drivePipFeedback, 'pip-active': drivePipActive, 'pip-away-tab': drivePipAwayTab, 'pip-auto-hide': drivePipAutoHide, 'pip-auto-scroll': drivePipAutoScroll, 'pip-auto-exit': drivePipAutoExit, 'pip-auto-excluded-sites': drivePipAutoExcludedSites, 'pip-auto-feedback': drivePipAutoFeedback, 'resume-save': driveResumeSave, 'sleep-timer': driveSleepTimer, 'sleep-timer-cancel': driveSleepTimerCancel, 'sleep-timer-hints': driveSleepTimerHints, 'sleep-hotkeys': driveSleepHotkeys, 'remaining-at-rate': driveRemainingAtRate, 'floating-sleep-note': driveFloatingSleepNote, 'quiet-feedback': driveQuietFeedback, 'channel-hotkeys': driveChannelHotkeys };
             const state = await drivers[feature](context, dir, note);
             await writeFile(path.join(dir, 'transcript.txt'), `${lines.join('\n')}\n`);
             send(200, { ok: true, feature, evidenceDir: dir, state });
@@ -7826,7 +7826,15 @@ async function driveFloatingMark(context, dir, note) {
     if (emptySet.disabled || emptySet.set || !emptyJump.disabled) throw new Error(`未设标记时只能设，不能跳：${JSON.stringify({ emptySet, emptyJump })}`);
     if (await statusText(page) !== '') throw new Error('未设标记时不应有状态文案');
     if (await dialog(page).getByRole('button', { name: 'Clear mark', exact: true }).count() !== 0) throw new Error('展开后也不应出现清除标记');
-    if (await dialog(page).getByRole('button', { name: 'Jump to the resume point', exact: true }).count() !== 0) throw new Error('展开后也不应出现跳到接着看');
+    const resumeOnLong = await worker.evaluate(async () => Object.values(await chrome.storage.local.get(null)).some(value => !!value && typeof value === 'object' && value.page === 'https://media.ottertap.test/long'));
+    const resumeJumpCount = await dialog(page).getByRole('button', { name: 'Jump to the resume point', exact: true }).count();
+    const resumeClearCount = await dialog(page).getByRole('button', { name: 'Clear the resume point', exact: true }).count();
+    if (resumeOnLong) {
+      if (resumeJumpCount !== 1 || resumeClearCount !== 1) throw new Error(`这一页有接着看进度，药丸里应同时出现跳到接着看和清除接着看：${resumeJumpCount}/${resumeClearCount}`);
+      const markName = await jumpMark(page).getAttribute('aria-label');
+      const resumeName = await dialog(page).getByRole('button', { name: 'Jump to the resume point', exact: true }).getAttribute('aria-label');
+      if (!markName || markName === resumeName) throw new Error('跳到标记和跳到接着看的名称撞了');
+    } else if (resumeJumpCount !== 0 || resumeClearCount !== 0) throw new Error('没有接着看进度时不应出现跳到接着看');
     const stereoClipped = await dialog(page).evaluate(dialogNode => {
       const radio = dialogNode.querySelector('[role="radio"][aria-label="Stereo"]');
       const column = [...dialogNode.querySelectorAll('div')].find(node => getComputedStyle(node).overflowY === 'hidden' && node.querySelector('#floating-more-panel'));
@@ -7998,6 +8006,229 @@ async function driveFloatingMark(context, dir, note) {
     await fresh?.close().catch(() => {});
     await feed?.close().catch(() => {});
     await blocked?.close().catch(() => {});
+  }
+}
+
+async function driveFloatingResume(context, dir, note) {
+  await rm(dir, { recursive: true, force: true });
+  await mkdir(dir, { recursive: true });
+  const worker = await serviceWorker(context);
+  const prefix = 'ottertap-resume-v1:';
+  const longPage = `${origin}/long`;
+  const permissions = await worker.evaluate(() => chrome.runtime.getManifest().permissions ?? []);
+  if (JSON.stringify(permissions) !== JSON.stringify(['storage'])) throw new Error(`权限应仍只有 storage：${JSON.stringify(permissions)}`);
+  const settingsText = () => worker.evaluate(async () => JSON.stringify((await chrome.storage.local.get('ottertap-settings-v1'))['ottertap-settings-v1'] ?? null));
+  const stored = () => worker.evaluate(async () => (await chrome.storage.local.get('ottertap-settings-v1'))['ottertap-settings-v1'] ?? {});
+  const positionOf = value => JSON.stringify(value?.floatingPosition ?? null);
+  const ledger = () => worker.evaluate(async prefix => Object.entries(await chrome.storage.local.get(null)).filter(([key]) => key.startsWith(prefix)).map(([key, value]) => ({ key, ...value })), prefix);
+  const clearLedger = () => worker.evaluate(async prefix => {
+    const keys = Object.keys(await chrome.storage.local.get(null)).filter(key => key.startsWith(prefix));
+    if (keys.length) await chrome.storage.local.remove(keys);
+  }, prefix);
+  const clock = seconds => {
+    const time = Math.max(0, Math.floor(seconds));
+    return `${String(Math.floor(time / 60) % 60).padStart(2, '0')}:${String(time % 60).padStart(2, '0')}`;
+  };
+  const dialog = page => page.getByRole('dialog', { name: 'Volume pill' });
+  const trigger = page => page.getByRole('button', { name: /volume pill/i });
+  const pillButton = (page, name) => page.locator('ottertap-controller').locator(`button[aria-label="${name}"]`);
+  const moreButton = page => pillButton(page, 'More');
+  const named = (page, name) => pillButton(page, name);
+  const hint = (page, label) => page.getByRole('status').filter({ hasText: label }).first();
+  const near = (expected, slack = 0.6) => value => Math.abs(value - expected) < slack;
+  const timeOf = page => page.locator('#media').evaluate(element => element.currentTime);
+  const statusText = async page => (await dialog(page).locator('#floating-mark-status').innerText()).trim();
+  const expand = async page => {
+    const box = await trigger(page).boundingBox();
+    if (!box) throw new Error('浮动入口没有位置');
+    await page.mouse.move(box.x + Math.min(8, box.width / 4), box.y + box.height / 2);
+    await trigger(page).click();
+    await dialog(page).waitFor({ state: 'visible', timeout: 5_000 });
+  };
+  const pillOpen = page => dialog(page).isVisible();
+  const ensureExpanded = async page => {
+    if (await pillOpen(page)) return;
+    await expand(page);
+  };
+  const openMore = async page => {
+    await ensureExpanded(page);
+    const button = moreButton(page);
+    if (await button.getAttribute('aria-expanded') !== 'true') await button.click();
+    await named(page, 'Set mark').evaluate(node => node.scrollIntoView({ block: 'nearest' }));
+    await named(page, 'Set mark').waitFor({ state: 'visible', timeout: 5_000 });
+  };
+  const closeMore = async page => {
+    if (!(await pillOpen(page))) return;
+    const button = moreButton(page);
+    if (await button.count() === 0) return;
+    if (await button.getAttribute('aria-expanded') === 'true') await button.click();
+  };
+  const visibleCount = (page, name) => named(page, name).evaluateAll(nodes => nodes.filter(node => node.closest('[hidden]') == null).length);
+  const resumeCount = page => visibleCount(page, 'Jump to the resume point');
+  const clearCount = page => visibleCount(page, 'Clear the resume point');
+  const ready = async page => {
+    await trigger(page).waitFor({ state: 'visible', timeout: 15_000 });
+    await page.locator('#media').evaluate(async element => {
+      if (element.readyState < 1) await new Promise(resolve => element.addEventListener('loadedmetadata', resolve, { once: true }));
+    });
+  };
+  const saveAt = async (page, seconds) => {
+    await page.bringToFront();
+    await page.locator('body').click({ position: { x: 8, y: 8 } });
+    await page.locator('#media').evaluate(async (element, seconds) => {
+      if (element.readyState < 1) await new Promise(resolve => element.addEventListener('loadedmetadata', resolve, { once: true }));
+      try { await element.play(); }
+      catch { element.muted = true; await element.play(); }
+      element.currentTime = seconds;
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('seek timeout')), 4_000);
+        const finish = () => {
+          if (Math.abs(element.currentTime - seconds) > 0.5) return;
+          clearTimeout(timer);
+          element.removeEventListener('seeked', finish);
+          resolve(undefined);
+        };
+        element.addEventListener('seeked', finish);
+        finish();
+      });
+      element.pause();
+    }, seconds);
+    await poll(() => page.locator('#media').evaluate(element => element.paused), value => value === true, '应已暂停以便写入接着看');
+  };
+  let short;
+  let page;
+  let fresh;
+  try {
+    await clearLedger();
+    const beforeSettings = await settingsText();
+    const before = await stored();
+    const beforePosition = positionOf(before);
+    if (before.resumeJump === false) throw new Error('自动跳回出厂应是开');
+    if (JSON.stringify(before.sitePrefs ?? {}) !== '{}') throw new Error(`旅程开始时 sitePrefs 应为空：${JSON.stringify(before.sitePrefs)}`);
+
+    short = await context.newPage();
+    await short.goto(`${origin}/video`, { waitUntil: 'domcontentloaded' });
+    await ready(short);
+    await expand(short);
+    const shortPlayback = dialog(short).getByRole('group', { name: 'Playback', exact: true });
+    if (await shortPlayback.getByRole('button', { name: 'Jump to the resume point', exact: true }).count() !== 0) throw new Error('短片的播放组不应出现跳到接着看');
+    await openMore(short);
+    if (await resumeCount(short) !== 0 || await clearCount(short) !== 0) throw new Error('短片没有接着看进度，不应占位');
+    await short.screenshot({ path: path.join(dir, 'pill-empty.png'), animations: 'disabled' });
+    note('short video has no resume controls');
+    await short.close();
+    short = null;
+
+    page = await context.newPage();
+    await page.goto(longPage, { waitUntil: 'domcontentloaded' });
+    await ready(page);
+    await expand(page);
+    if (await moreButton(page).getAttribute('aria-expanded') !== 'false') throw new Error('更多默认应收起');
+    if (await resumeCount(page) !== 0) throw new Error('收起更多时不应看见跳到接着看');
+    await openMore(page);
+    if ((await ledger()).some(entry => entry.page === longPage)) throw new Error('还没暂停就写了账本');
+    if (await resumeCount(page) !== 0 || await clearCount(page) !== 0) throw new Error('长视频还没有进度时不应占位');
+    const playback = dialog(page).getByRole('group', { name: 'Playback', exact: true });
+    if (await playback.getByRole('button', { name: 'Jump to the resume point', exact: true }).count() !== 0) throw new Error('跳到接着看不应出现在播放那一组');
+    await page.screenshot({ path: path.join(dir, 'pill-before.png'), animations: 'disabled' });
+    note('long video before save has no resume controls');
+    await closeMore(page);
+
+    await saveAt(page, 80);
+    const saved = await poll(ledger, list => list.some(entry => entry.page === longPage && entry.media === 'dur:120' && entry.time >= 79 && entry.time <= 81), '暂停应记下约 80 秒');
+    const entry = saved.find(item => item.page === longPage);
+    const storedClock = clock(entry.time);
+    const target = Math.max(0, entry.time - 3);
+    const targetClock = clock(target);
+    await page.locator('#media').evaluate(element => { element.currentTime = 20; });
+    const markedAt = await poll(() => timeOf(page), near(20, 0.4), '应先拨到约 20 秒');
+    await openMore(page);
+    await poll(() => resumeCount(page), count => count === 1, '有进度后应出现跳到接着看');
+    if (await clearCount(page) !== 1) throw new Error('有进度后应出现清除接着看');
+    const jumpResume = named(page, 'Jump to the resume point');
+    const clearResume = named(page, 'Clear the resume point');
+    await jumpResume.evaluate(node => node.parentElement?.scrollIntoView({ block: 'nearest' }));
+    const jumpTitle = await jumpResume.getAttribute('title');
+    if (jumpTitle !== `Jump to the resume point · ${storedClock}`) throw new Error(`跳转标题应带所存时刻：${jumpTitle}`);
+    const jumpDisabled = await jumpResume.evaluate(node => node.disabled === true || node.getAttribute('aria-disabled') === 'true');
+    if (jumpDisabled) throw new Error('可跳转时长视频上，跳到接着看不应禁用');
+    const markName = await named(page, 'Jump to mark').getAttribute('aria-label');
+    const resumeName = await jumpResume.getAttribute('aria-label');
+    if (!markName || markName === resumeName) throw new Error('跳到标记和跳到接着看的名称撞了');
+    if (await dialog(page).getByRole('button', { name: 'Clear mark', exact: true }).count() !== 0) throw new Error('药丸里不应出现清除标记');
+    const clipped = locator => locator.evaluate(node => {
+      const box = node.getBoundingClientRect();
+      const panel = node.closest('#floating-more-panel')?.getBoundingClientRect();
+      if (!panel || box.height === 0) return true;
+      return box.bottom > panel.bottom + 1 || box.top < panel.top - 1;
+    });
+    if (await clipped(jumpResume) || await clipped(clearResume)) throw new Error('跳到接着看或清除接着看被更多浮层裁掉了');
+    await page.screenshot({ path: path.join(dir, 'pill-ready.png'), animations: 'disabled' });
+    note(`saved ${storedClock} title=${jumpTitle}`);
+
+    await named(page, 'Set mark').click();
+    await hint(page, 'Marked').waitFor({ state: 'visible', timeout: 5_000 });
+    const markLabel = `Mark at ${clock(markedAt)}`;
+    await poll(() => statusText(page), value => value === markLabel, '标记应停在拨到的时刻');
+    await jumpResume.click();
+    await hint(page, `Resuming from ${targetClock}`).waitFor({ state: 'visible', timeout: 5_000 });
+    await page.screenshot({ path: path.join(dir, 'pill-jumped.png'), animations: 'disabled' });
+    const resumedAt = await poll(() => timeOf(page), near(target), '跳到接着看应落到所存时刻减三秒');
+    if (await statusText(page) !== markLabel) throw new Error('跳到接着看不应改掉标记');
+    if (Math.abs(resumedAt - markedAt) < 10) throw new Error('跳到接着看落到了标记附近');
+    if (await resumeCount(page) !== 1) throw new Error('跳回不清进度，入口应还在');
+    note(`resume jump=${resumedAt} hint=${targetClock}`);
+
+    await hint(page, `Resuming from ${targetClock}`).waitFor({ state: 'hidden', timeout: 3_000 });
+    await named(page, 'Jump to mark').click();
+    await hint(page, 'Back to mark').waitFor({ state: 'visible', timeout: 5_000 });
+    await page.screenshot({ path: path.join(dir, 'pill-mark.png'), animations: 'disabled' });
+    const backToMark = await poll(() => timeOf(page), near(markedAt, 0.4), '跳到标记应回到标记，而不是接着看');
+    if (Math.abs(backToMark - target) < 10) throw new Error('跳到标记落到了接着看附近');
+    note(`mark jump=${backToMark}`);
+
+    await hint(page, 'Back to mark').waitFor({ state: 'hidden', timeout: 3_000 });
+    await clearResume.click();
+    await poll(() => resumeCount(page), count => count === 0, '清除后跳到接着看应消失');
+    if (await clearCount(page) !== 0) throw new Error('清除后清除接着看应消失');
+    await page.waitForTimeout(400);
+    if (await page.getByRole('status').filter({ hasText: 'Resuming from' }).count() !== 0) throw new Error('清除接着看不应出现从某时刻继续');
+    if (await statusText(page) !== markLabel) throw new Error('清除接着看不应清掉标记');
+    const cleared = await poll(ledger, list => !list.some(entry => entry.page === longPage), '清除后账本里不应再有这一条');
+    await page.screenshot({ path: path.join(dir, 'pill-cleared.png'), animations: 'disabled' });
+    note(`cleared left ${cleared.length}`);
+
+    await page.close();
+    page = null;
+    fresh = await context.newPage();
+    await fresh.goto(longPage, { waitUntil: 'domcontentloaded' });
+    await ready(fresh);
+    await fresh.waitForTimeout(1_500);
+    const reopenedAt = await timeOf(fresh);
+    if (reopenedAt > 5) throw new Error(`清除后重开不应自动跳回：${reopenedAt}`);
+    if (await fresh.getByRole('status').filter({ hasText: 'Resuming from' }).count() !== 0) throw new Error('清除后重开不应出现从某时刻继续');
+    await expand(fresh);
+    await openMore(fresh);
+    if (await resumeCount(fresh) !== 0 || await clearCount(fresh) !== 0) throw new Error('清除后重开不应再出现接着看入口');
+    await fresh.screenshot({ path: path.join(dir, 'pill-reopened.png'), animations: 'disabled' });
+    note(`reopened at ${reopenedAt}`);
+
+    const afterSettings = await settingsText();
+    if (afterSettings !== beforeSettings) throw new Error(`接着看入口改写了设置：before=${beforeSettings} after=${afterSettings}`);
+    const end = await stored();
+    if (end.resumeJump === false) throw new Error('不应关掉自动跳回');
+    if (JSON.stringify(end.sitePrefs ?? {}) !== '{}') throw new Error(`写入了 sitePrefs：${JSON.stringify(end.sitePrefs)}`);
+    if (positionOf(end) !== beforePosition) throw new Error(`floatingPosition 变了：${beforePosition} -> ${positionOf(end)}`);
+    const unknown = await unknownStorageKeys(worker);
+    if (unknown.length) throw new Error(`出现了新的存储键：${unknown.join(', ')}`);
+    const state = { ok: true, stored: storedClock, target: targetClock, resumedAt, backToMark, reopenedAt, resumeJump: end.resumeJump !== false, sitePrefs: {}, floatingPosition: beforePosition, permissions };
+    await writeFile(path.join(dir, 'state.json'), `${JSON.stringify(state, null, 2)}\n`);
+    return state;
+  } finally {
+    await clearLedger().catch(() => {});
+    await short?.close().catch(() => {});
+    await page?.close().catch(() => {});
+    await fresh?.close().catch(() => {});
   }
 }
 

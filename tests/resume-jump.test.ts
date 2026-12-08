@@ -247,7 +247,7 @@ test('后台：排除名单认框架自己的域名——框架里存不进、�
 });
 
 
-test('后台：排除站不写进度；弹出面板的读取带上接着看，站内浮动不带，排除站不带；跳回成功发页内提示', async () => {
+test('后台：排除站不写进度；弹出面板和音量药丸的读取带上接着看，排除站不带；跳回成功发页内提示', async () => {
   await fakeBrowser.windows.create({ focused: true });
   const tab = await fakeBrowser.tabs.create({ url: `${page}#t=1`, active: true });
   const sendMessage = mock.method(fakeBrowser.tabs, 'sendMessage', async (_tabId: number, message: object) => {
@@ -283,7 +283,7 @@ test('后台：排除站不写进度；弹出面板的读取带上接着看，�
     const fromPopup = await read(popupSender);
     assert.equal(fromPopup.media?.[0]?.resume, 75, '弹出面板读到接着看进度');
     const fromPage = await ask({ type: 'read' }, top) as { media?: Array<{ resume?: number }> };
-    assert.equal(fromPage.media?.[0]?.resume, undefined, '站内浮动不读账本');
+    assert.equal(fromPage.media?.[0]?.resume, 75, '音量药丸读到接着看进度');
 
     const jump = await ask({ type: 'command', tabId: tab.id, id: '0:1', command: { type: 'resume', action: 'jump' } }, popupSender);
     assert.deepEqual(jump, { ok: true });
@@ -296,6 +296,8 @@ test('后台：排除站不写进度；弹出面板的读取带上接着看，�
     assert.equal((await ledger())?.time, 75, '排除站不写新进度');
     const excluded = await read(popupSender);
     assert.equal(excluded.media?.[0]?.resume, undefined, '排除站面板不显示接着看');
+    const excludedPage = await ask({ type: 'read' }, top) as { media?: Array<{ resume?: number }> };
+    assert.equal(excludedPage.media?.[0]?.resume, undefined, '排除站的音量药丸不显示接着看');
     const clear = await ask({ type: 'command', tabId: tab.id, id: '0:1', command: { type: 'resume', action: 'clear' } }, popupSender);
     assert.deepEqual(clear, { ok: true });
   } finally {

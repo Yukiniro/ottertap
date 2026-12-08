@@ -245,6 +245,7 @@ export function FloatingController({ client, sleep, openPanel, hideOnSite }: { c
   const canSeek = seekMax > seekMin;
   const canMark = canStepFrames(selected);
   const progressMark = canMark && typeof selected.mark === 'number' && Number.isFinite(selected.mark) ? selected.mark : null;
+  const resumeTime = typeof selected.resume === 'number' && Number.isFinite(selected.resume) ? selected.resume : null;
   const activePreset = ratePresets.find(speed => sameRate(speed, playbackRate));
   const slowerRate = nextRate(playbackRate, -1, null, rateStep);
   const fasterRate = nextRate(playbackRate, 1, null, rateStep);
@@ -403,6 +404,10 @@ export function FloatingController({ client, sleep, openPanel, hideOnSite }: { c
               <Button type="button" variant="ghost" size="sm" className="h-6 min-w-0 whitespace-nowrap px-0.5 text-[11px] text-muted-foreground" aria-label={i18n.t('jumpToMark')} title={canMark ? i18n.t('jumpToMark') : i18n.t('markUnavailable')} aria-describedby="floating-mark-status" disabled={!canMark || progressMark == null} onClick={() => { if (!canMark || progressMark == null) return; void command({ type: 'mark', action: 'jump' }); }}>{i18n.t('jumpToMark')}</Button>
             </div>
             <p id="floating-mark-status" aria-live="polite" className={canMark ? 'sr-only' : 'px-1 text-center text-[11px] leading-4 text-muted-foreground'}>{!canMark ? i18n.t('markUnavailable') : progressMark == null ? '' : i18n.t('markAt', { time: formatTime(progressMark) })}</p>
+            {resumeTime != null && <div className="grid grid-cols-2 gap-0.5 border-t border-border/70 pt-1">
+              <Button type="button" variant="ghost" size="sm" className="h-auto min-h-7 whitespace-normal px-1 py-1 text-[11px] leading-4 text-muted-foreground" aria-label={i18n.t('jumpToResume')} title={`${i18n.t('jumpToResume')} · ${formatTime(resumeTime)}`} disabled={!canSeek} onClick={() => { if (!canSeek) return; void command({ type: 'resume', action: 'jump' }); }}>{i18n.t('jumpToResume')}</Button>
+              <Button type="button" variant="ghost" size="sm" className="h-auto min-h-7 whitespace-normal px-1 py-1 text-[11px] leading-4 text-muted-foreground" aria-label={i18n.t('clearResume')} title={i18n.t('clearResume')} onClick={() => void command({ type: 'resume', action: 'clear' })}>{i18n.t('clearResume')}</Button>
+            </div>}
             {sleep ? <div className="flex flex-col gap-0.5 border-t border-border/70 pt-1">
               {sleepRunning ? <>
                 <Button type="button" variant="ghost" size="sm" className="h-auto min-h-7 w-full justify-start px-1.5 py-1 text-left text-xs leading-4 whitespace-normal text-muted-foreground" disabled={sleepPending} aria-label={i18n.t('sleepTimerCancel')} onClick={() => void runSleep('cancel')}>{i18n.t('sleepTimerCancel')}</Button>
