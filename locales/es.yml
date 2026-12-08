@@ -28,6 +28,7 @@ channelTakenOver: "Esta página ya controla este medio, así que no se pueden ca
 cmdMute: "Silenciar o activar el sonido"
 cmdPictureInPicture: "Entrar o salir de imagen en imagen"
 cmdMirror: "Reflejar el vídeo o restaurarlo"
+cmdChannelNext: "Cambiar al siguiente modo de canal"
 cmdMarkSet: "Poner una marca de progreso"
 cmdMarkJump: "Saltar a la marca de progreso"
 cmdMediaPrev: "Elegir el medio anterior"

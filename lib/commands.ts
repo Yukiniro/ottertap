@@ -20,7 +20,8 @@ export const extensionCommands = [
   { name: 'sleep-start', message: 'cmdSleepStart', action: { type: 'sleep', action: 'start' } },
   { name: 'sleep-cancel', message: 'cmdSleepCancel', action: { type: 'sleep', action: 'cancel' } },
   { name: 'listen-current', message: 'cmdListenCurrent', action: { type: 'listenCurrent' } },
-  { name: 'undo-mute-others', message: 'cmdUndoMuteOthers', action: { type: 'undoMuteOthers' } }
+  { name: 'undo-mute-others', message: 'cmdUndoMuteOthers', action: { type: 'undoMuteOthers' } },
+  { name: 'channel-next', message: 'cmdChannelNext', action: { type: 'channel' } }
 ] as const satisfies ReadonlyArray<{ name: string; message: string; suggestedKey?: { default: string; mac: string }; action: HotkeyAction }>;
 
 export type ExtensionCommandName = (typeof extensionCommands)[number]['name'];

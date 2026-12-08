@@ -27,6 +27,13 @@ const channelWeights: Record<ChannelMode, readonly (readonly number[])[]> = {
 export const channelModes = Object.keys(channelWeights) as ChannelMode[];
 export const isChannelMode = (value: unknown): value is ChannelMode => channelModes.includes(value as ChannelMode);
 
+/** One step around stereo → mono → left → right → stereo. An unknown mode starts at mono. */
+export function nextChannelMode(mode: string | undefined): ChannelMode {
+  const index = channelModes.indexOf(mode as ChannelMode);
+  const from = index < 0 ? 0 : index;
+  return channelModes[(from + 1) % channelModes.length] ?? 'mono';
+}
+
 // Peaks above about -1 dB are held under full scale. A few milliseconds of attack
 // catches the clip; the release is long enough not to ride individual bass cycles.
 const limiterThreshold = -1;

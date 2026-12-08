@@ -21,7 +21,7 @@ const stateRoot = '/tmp/ottertap-verify';
 const host = 'media.ottertap.test';
 const origin = `https://${host}`;
 const fixturePath = '/video';
-const supportedFeatures = ['popup-playback', 'wheel-volume', 'skip-step', 'skip-with-rate', 'volume-step', 'fine-wheel', 'coarse-step', 'rate-step', 'extension-pip', 'default-rate', 'hold-boost', 'hold-skip-combo', 'frame-step', 'hotkey-remap', 'floating-speed', 'floating-channel', 'floating-mirror', 'floating-mark', 'floating-sleep', 'floating-playback', 'floating-entry-note', 'floating-open-panel', 'floating-while-playing', 'floating-hidden-sites', 'wheel-direction', 'fullscreen-wheel', 'sidebar-ignore', 'settings-memory-filter', 'settings-sites-filter', 'settings-floating-hidden-filter', 'settings-current-site', 'settings-clear-remembered', 'horizontal-mirror', 'progress-mark', 'mute-other-tabs', 'mute-others-undo', 'listen-current', 'quiet-hotkeys', 'auto-mute-others', 'mirror-mark-commands', 'mirror-mark-feedback', 'auto-follow-playing', 'selection-highlight', 'prev-next-media', 'panel-media-list', 'float-prev-next', 'float-pip', 'page-pip', 'pip-feedback', 'pip-active', 'pip-away-tab', 'pip-auto-hide', 'pip-auto-scroll', 'pip-auto-exit', 'pip-auto-excluded-sites', 'pip-auto-feedback', 'resume-save', 'sleep-timer', 'sleep-timer-cancel', 'sleep-timer-hints', 'sleep-hotkeys', 'remaining-at-rate', 'floating-sleep-note', 'quiet-feedback'];
+const supportedFeatures = ['popup-playback', 'wheel-volume', 'skip-step', 'skip-with-rate', 'volume-step', 'fine-wheel', 'coarse-step', 'rate-step', 'extension-pip', 'default-rate', 'hold-boost', 'hold-skip-combo', 'frame-step', 'hotkey-remap', 'floating-speed', 'floating-channel', 'floating-mirror', 'floating-mark', 'floating-sleep', 'floating-playback', 'floating-entry-note', 'floating-open-panel', 'floating-while-playing', 'floating-hidden-sites', 'wheel-direction', 'fullscreen-wheel', 'sidebar-ignore', 'settings-memory-filter', 'settings-sites-filter', 'settings-floating-hidden-filter', 'settings-current-site', 'settings-clear-remembered', 'horizontal-mirror', 'progress-mark', 'mute-other-tabs', 'mute-others-undo', 'listen-current', 'quiet-hotkeys', 'auto-mute-others', 'mirror-mark-commands', 'mirror-mark-feedback', 'auto-follow-playing', 'selection-highlight', 'prev-next-media', 'panel-media-list', 'float-prev-next', 'float-pip', 'page-pip', 'pip-feedback', 'pip-active', 'pip-away-tab', 'pip-auto-hide', 'pip-auto-scroll', 'pip-auto-exit', 'pip-auto-excluded-sites', 'pip-auto-feedback', 'resume-save', 'sleep-timer', 'sleep-timer-cancel', 'sleep-timer-hints', 'sleep-hotkeys', 'remaining-at-rate', 'floating-sleep-note', 'quiet-feedback', 'channel-hotkeys'];
 
 const id = sessionId();
 const stateDir = path.join(stateRoot, id);
@@ -3256,7 +3256,7 @@ async function serve() {
           const lines = [];
           const note = line => { lines.push(`${new Date().toISOString()} ${line}`); console.log(line); };
           try {
-            const drivers = { 'popup-playback': drivePopupPlayback, 'wheel-volume': driveWheelVolume, 'skip-step': driveSkipStep, 'skip-with-rate': driveSkipWithRate, 'volume-step': driveVolumeStep, 'fine-wheel': driveFineWheel, 'coarse-step': driveCoarseStep, 'rate-step': driveRateStep, 'extension-pip': driveExtensionPip, 'default-rate': driveDefaultRate, 'hold-boost': driveHoldBoost, 'hold-skip-combo': driveHoldSkipCombo, 'frame-step': driveFrameStep, 'hotkey-remap': driveHotkeyRemap, 'floating-speed': driveFloatingSpeed, 'floating-channel': driveFloatingChannel, 'floating-mirror': driveFloatingMirror, 'floating-mark': driveFloatingMark, 'floating-sleep': driveFloatingSleep, 'floating-playback': driveFloatingPlayback, 'floating-entry-note': driveFloatingEntryNote, 'floating-open-panel': driveFloatingOpenPanel, 'floating-while-playing': driveFloatingWhilePlaying, 'floating-hidden-sites': driveFloatingHiddenSites, 'wheel-direction': driveWheelDirection, 'fullscreen-wheel': driveFullscreenWheel, 'sidebar-ignore': driveSidebarIgnore, 'settings-memory-filter': driveSettingsMemoryFilter, 'settings-sites-filter': driveSettingsSitesFilter, 'settings-floating-hidden-filter': driveSettingsFloatingHiddenFilter, 'settings-current-site': driveSettingsCurrentSite, 'settings-clear-remembered': driveSettingsClearRemembered, 'horizontal-mirror': driveHorizontalMirror, 'progress-mark': driveProgressMark, 'mute-other-tabs': driveMuteOtherTabs, 'mute-others-undo': driveMuteOthersUndo, 'listen-current': driveListenCurrent, 'quiet-hotkeys': driveQuietHotkeys, 'auto-mute-others': driveAutoMuteOthers, 'mirror-mark-commands': driveMirrorMarkCommands, 'mirror-mark-feedback': driveMirrorMarkFeedback, 'auto-follow-playing': driveAutoFollowPlaying, 'selection-highlight': driveSelectionHighlight, 'prev-next-media': drivePrevNextMedia, 'panel-media-list': drivePanelMediaList, 'float-prev-next': driveFloatPrevNext, 'float-pip': driveFloatPip, 'page-pip': drivePagePip, 'pip-feedback': drivePipFeedback, 'pip-active': drivePipActive, 'pip-away-tab': drivePipAwayTab, 'pip-auto-hide': drivePipAutoHide, 'pip-auto-scroll': drivePipAutoScroll, 'pip-auto-exit': drivePipAutoExit, 'pip-auto-excluded-sites': drivePipAutoExcludedSites, 'pip-auto-feedback': drivePipAutoFeedback, 'resume-save': driveResumeSave, 'sleep-timer': driveSleepTimer, 'sleep-timer-cancel': driveSleepTimerCancel, 'sleep-timer-hints': driveSleepTimerHints, 'sleep-hotkeys': driveSleepHotkeys, 'remaining-at-rate': driveRemainingAtRate, 'floating-sleep-note': driveFloatingSleepNote, 'quiet-feedback': driveQuietFeedback };
+            const drivers = { 'popup-playback': drivePopupPlayback, 'wheel-volume': driveWheelVolume, 'skip-step': driveSkipStep, 'skip-with-rate': driveSkipWithRate, 'volume-step': driveVolumeStep, 'fine-wheel': driveFineWheel, 'coarse-step': driveCoarseStep, 'rate-step': driveRateStep, 'extension-pip': driveExtensionPip, 'default-rate': driveDefaultRate, 'hold-boost': driveHoldBoost, 'hold-skip-combo': driveHoldSkipCombo, 'frame-step': driveFrameStep, 'hotkey-remap': driveHotkeyRemap, 'floating-speed': driveFloatingSpeed, 'floating-channel': driveFloatingChannel, 'floating-mirror': driveFloatingMirror, 'floating-mark': driveFloatingMark, 'floating-sleep': driveFloatingSleep, 'floating-playback': driveFloatingPlayback, 'floating-entry-note': driveFloatingEntryNote, 'floating-open-panel': driveFloatingOpenPanel, 'floating-while-playing': driveFloatingWhilePlaying, 'floating-hidden-sites': driveFloatingHiddenSites, 'wheel-direction': driveWheelDirection, 'fullscreen-wheel': driveFullscreenWheel, 'sidebar-ignore': driveSidebarIgnore, 'settings-memory-filter': driveSettingsMemoryFilter, 'settings-sites-filter': driveSettingsSitesFilter, 'settings-floating-hidden-filter': driveSettingsFloatingHiddenFilter, 'settings-current-site': driveSettingsCurrentSite, 'settings-clear-remembered': driveSettingsClearRemembered, 'horizontal-mirror': driveHorizontalMirror, 'progress-mark': driveProgressMark, 'mute-other-tabs': driveMuteOtherTabs, 'mute-others-undo': driveMuteOthersUndo, 'listen-current': driveListenCurrent, 'quiet-hotkeys': driveQuietHotkeys, 'auto-mute-others': driveAutoMuteOthers, 'mirror-mark-commands': driveMirrorMarkCommands, 'mirror-mark-feedback': driveMirrorMarkFeedback, 'auto-follow-playing': driveAutoFollowPlaying, 'selection-highlight': driveSelectionHighlight, 'prev-next-media': drivePrevNextMedia, 'panel-media-list': drivePanelMediaList, 'float-prev-next': driveFloatPrevNext, 'float-pip': driveFloatPip, 'page-pip': drivePagePip, 'pip-feedback': drivePipFeedback, 'pip-active': drivePipActive, 'pip-away-tab': drivePipAwayTab, 'pip-auto-hide': drivePipAutoHide, 'pip-auto-scroll': drivePipAutoScroll, 'pip-auto-exit': drivePipAutoExit, 'pip-auto-excluded-sites': drivePipAutoExcludedSites, 'pip-auto-feedback': drivePipAutoFeedback, 'resume-save': driveResumeSave, 'sleep-timer': driveSleepTimer, 'sleep-timer-cancel': driveSleepTimerCancel, 'sleep-timer-hints': driveSleepTimerHints, 'sleep-hotkeys': driveSleepHotkeys, 'remaining-at-rate': driveRemainingAtRate, 'floating-sleep-note': driveFloatingSleepNote, 'quiet-feedback': driveQuietFeedback, 'channel-hotkeys': driveChannelHotkeys };
             const state = await drivers[feature](context, dir, note);
             await writeFile(path.join(dir, 'transcript.txt'), `${lines.join('\n')}\n`);
             send(200, { ok: true, feature, evidenceDir: dir, state });
@@ -12841,6 +12841,283 @@ async function driveQuietFeedback(context, dir, note) {
     await away?.close().catch(() => {});
     await musicPage?.close().catch(() => {});
     await video?.close().catch(() => {});
+    await settings?.close().catch(() => {});
+  }
+}
+
+async function driveChannelHotkeys(context, dir, note) {
+  await rm(dir, { recursive: true, force: true });
+  await mkdir(dir, { recursive: true });
+  const worker = await serviceWorker(context);
+  const extensionId = new URL(worker.url()).host;
+  const stored = () => worker.evaluate(async () => (await chrome.storage.local.get('ottertap-settings-v1'))['ottertap-settings-v1'] ?? {});
+  const label = 'Switch to the next channel mode';
+  const reason = 'This media is from another site, so its channels cannot be changed.';
+  const cycle = [
+    { mode: 'mono', text: 'Channels: Mono' },
+    { mode: 'left', text: 'Channels: Left channel only' },
+    { mode: 'right', text: 'Channels: Right channel only' },
+    { mode: 'stereo', text: 'Channels: Stereo' },
+  ];
+  const channelCommand = () => worker.evaluate(async () => {
+    const listed = await chrome.commands.getAll();
+    const item = listed.find(command => command.name === 'channel-next');
+    return { shortcut: item?.shortcut ?? null, description: item?.description ?? '' };
+  });
+  const registered = await worker.evaluate(async () => {
+    const manifest = chrome.runtime.getManifest();
+    const commands = manifest.commands ?? {};
+    const listed = await chrome.commands.getAll();
+    return {
+      permissions: manifest.permissions ?? [],
+      suggested: Object.entries(commands).filter(([, command]) => command.suggested_key).map(([name]) => name),
+      command: commands['channel-next'] ?? null,
+      listed: listed.find(item => item.name === 'channel-next') ?? null,
+    };
+  });
+  if (JSON.stringify(registered.permissions) !== JSON.stringify(['storage'])) throw new Error(`权限应仍只有 storage：${JSON.stringify(registered.permissions)}`);
+  if (!registered.command || registered.command.suggested_key) throw new Error(`channel-next 不应占用建议键：${JSON.stringify(registered.command)}`);
+  if (registered.suggested.length !== 4 || !['play-pause', 'skip-back', 'skip-forward', 'mute'].every(name => registered.suggested.includes(name))) {
+    throw new Error(`建议键应仍是原来四个：${JSON.stringify(registered.suggested)}`);
+  }
+  if (!registered.listed || registered.listed.shortcut !== '' || registered.listed.description !== label) {
+    throw new Error(`扩展命令未按未绑定登记：${JSON.stringify(registered.listed)}`);
+  }
+  note(`commands channel-next shortcut=${JSON.stringify(registered.listed.shortcut)}`);
+
+  const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const keyButton = (page, action) => page.getByRole('button', { name: new RegExp(`^Change the key for ${escape(action)}\\. Now `) });
+  const recording = page => page.getByRole('button', { name: 'Press a key', exact: true });
+  const statuses = page => page.evaluate(() => {
+    const root = document.querySelector('ottertap-controller')?.shadowRoot;
+    return [...(root?.querySelectorAll('[role="status"]') ?? [])].map(node => (node.textContent || '').trim()).filter(Boolean);
+  });
+  const toast = async (page, text, shot) => {
+    const node = page.getByText(text, { exact: true });
+    await node.waitFor({ state: 'visible', timeout: 8_000 });
+    const pass = await node.evaluate(element => element.className.includes('pointer-events-none') && element.getAttribute('role') === 'status');
+    if (!pass) throw new Error(`${text} 不是不挡点击的状态字样`);
+    if (shot) await page.screenshot({ path: path.join(dir, shot), animations: 'disabled' });
+    await node.waitFor({ state: 'hidden', timeout: 3_000 });
+  };
+  const channelButton = `(() => {
+    const button = [...document.querySelectorAll('button')].find(item => (item.getAttribute('aria-label') || '').startsWith('Channels: '));
+    if (!button) return null;
+    return { label: button.getAttribute('aria-label'), disabled: button.disabled === true, hint: (document.getElementById('channel-hint')?.textContent || '').trim() };
+  })()`;
+  let settings;
+  let fixture;
+  let cross;
+  let popup = null;
+  let step = 0;
+  const focusFixture = async () => {
+    await fixture.bringToFront();
+    await fixture.mouse.click(12, 12);
+  };
+  try {
+    settings = await context.newPage();
+    await settings.goto(`chrome-extension://${extensionId}/options.html#shortcuts`, { waitUntil: 'domcontentloaded' });
+    const section = settings.locator('#shortcuts');
+    await section.getByRole('heading', { name: 'Keyboard shortcuts' }).waitFor({ state: 'visible', timeout: 15_000 });
+    const extensionList = section.getByRole('heading', { name: 'Extension shortcuts', exact: true }).locator('xpath=following-sibling::dl[1]');
+    const extensionRow = extensionList.getByText(label, { exact: true }).locator('xpath=ancestor::div[contains(@class,"py-3")][1]');
+    await extensionRow.waitFor({ state: 'visible' });
+    if ((await extensionRow.locator('dt').innerText()).trim() !== 'Not set') throw new Error('扩展命令声道应显示 Not set');
+    const button = keyButton(settings, label);
+    await button.waitFor({ state: 'visible' });
+    if ((await button.innerText()).trim() !== 'Not set') throw new Error(`页内声道默认应是 Not set：${await button.innerText()}`);
+    const reset = () => settings.getByRole('button', { name: 'Restore default keys', exact: true });
+    if (!await reset().isDisabled()) throw new Error('默认键位时「Restore default keys」应禁用');
+    if (await settings.locator('#keybind-error').count()) throw new Error('未改键时不应有占用提示');
+    const singleKey = settings.getByRole('switch', { name: 'Single-key mode' });
+    if (await singleKey.getAttribute('aria-checked') !== 'false') throw new Error('单键模式应保持关闭');
+    await section.screenshot({ path: path.join(dir, 'settings-unbound.png'), animations: 'disabled' });
+    note('settings lists the channel action as Not set');
+
+    await button.click();
+    await recording(settings).waitFor({ state: 'visible' });
+    await settings.keyboard.press('Comma');
+    const conflict = (await settings.locator('#keybind-error').innerText()).trim();
+    const conflictCopy = ', is already used for “Pause, then previous frame”. Press another key, or change that one first.';
+    if (conflict !== conflictCopy) throw new Error(`撞键提示不对：${conflict}`);
+    if ((await stored()).keybinds?.channelNext) throw new Error('撞键时不应保存声道键');
+    if (!await recording(settings).isVisible()) throw new Error('撞键后应继续等待新键');
+    await section.screenshot({ path: path.join(dir, 'settings-conflict.png'), animations: 'disabled' });
+    note(`conflict tip: ${conflict}`);
+    await settings.keyboard.press('KeyC');
+    await poll(stored, value => value.keybinds?.channelNext === 'c' && value.singleKey !== true && value.keybinds?.toggle === 'k', '应保存 Switch to the next channel mode = c，且单键模式仍关');
+    if (await settings.locator('#keybind-error').isVisible()) throw new Error('C 没人占用，不应报占用');
+    await keyButton(settings, 'Mirror horizontally').click();
+    await settings.keyboard.press('KeyC');
+    const taken = (await settings.locator('#keybind-error').innerText()).trim();
+    const takenCopy = `C is already used for “${label}”. Press another key, or change that one first.`;
+    if (taken !== takenCopy) throw new Error(`空键不应占位，C 的占用提示不对：${taken}`);
+    if ((await stored()).keybinds?.mirror) throw new Error('水平镜像不应保存成已被声道占用的 C');
+    await section.screenshot({ path: path.join(dir, 'settings-bound.png'), animations: 'disabled' });
+    await settings.keyboard.press('Escape');
+    await recording(settings).waitFor({ state: 'hidden' });
+    const commandAfter = await channelCommand();
+    if (commandAfter.shortcut !== '' || commandAfter.description !== label) throw new Error(`页内改键不应改掉扩展命令：${JSON.stringify(commandAfter)}`);
+    note('page key is c; extension command stays unbound');
+
+    fixture = await context.newPage();
+    await fixture.goto(`${origin}/stereo`, { waitUntil: 'domcontentloaded' });
+    await fixture.getByRole('button', { name: /volume pill/i }).waitFor({ state: 'visible', timeout: 15_000 });
+    await focusFixture();
+    await fixture.locator('#media').evaluate(async element => {
+      if (element.readyState < 1) {
+        await Promise.race([
+          new Promise(resolve => element.addEventListener('loadedmetadata', resolve, { once: true })),
+          new Promise(resolve => setTimeout(resolve, 2_000)),
+        ]);
+      }
+      try {
+        element.muted = true;
+        await element.play();
+        element.muted = false;
+      } catch { /* a paused element can still change channels */ }
+    });
+    const paused = () => fixture.locator('#media').evaluate(element => element.paused);
+    const pausedBefore = await paused();
+    await focusFixture();
+    await fixture.keyboard.press('KeyK');
+    await fixture.waitForTimeout(400);
+    if (await paused() !== pausedBefore) throw new Error('单键模式关闭时 K 不应播放或暂停');
+    const advance = async shot => {
+      const next = cycle[step];
+      if (!next) throw new Error('声道循环已经走完');
+      const fullscreenNow = await fixture.evaluate(() => document.fullscreenElement != null);
+      if (fullscreenNow) await fixture.bringToFront();
+      else await focusFixture();
+      await fixture.keyboard.press('KeyC');
+      await toast(fixture, next.text, shot);
+      step += 1;
+      note(`channel ${next.mode}`);
+      return next;
+    };
+    await advance('fixture-mono.png');
+    const documentFullscreen = await fixture.evaluate(async () => {
+      const root = document.documentElement;
+      if (typeof root.requestFullscreen !== 'function') return false;
+      try {
+        await root.requestFullscreen();
+        return document.fullscreenElement === root;
+      } catch { return false; }
+    });
+    if (documentFullscreen) {
+      await advance('fixture-fullscreen.png');
+      await fixture.evaluate(async () => { if (document.fullscreenElement) await document.exitFullscreen(); });
+      note('fullscreen used the same page key');
+    } else note('document fullscreen unavailable; the page key already ran without the panel');
+    while (step < cycle.length) await advance();
+    if (cycle[step - 1]?.mode !== 'stereo') throw new Error(`循环应回到立体声，停在 ${cycle[step - 1]?.mode}`);
+    popup = await openActionPopup(context, fixture);
+    const panel = await poll(() => popup.evaluate(channelButton), value => value?.label === 'Channels: Stereo' && value.disabled === false, '弹出面板应回到立体声且可点');
+    await popup.close();
+    popup = null;
+    note(`popup ${panel.label}`);
+
+    await fixture.evaluate(() => {
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.setAttribute('aria-label', 'Fixture note');
+      input.style.position = 'fixed';
+      input.style.left = '16px';
+      input.style.top = '16px';
+      document.body.append(input);
+    });
+    await fixture.waitForTimeout(1300);
+    const field = fixture.getByRole('textbox', { name: 'Fixture note' });
+    await field.focus();
+    await fixture.keyboard.type('hi');
+    await fixture.keyboard.press('KeyC');
+    await fixture.waitForTimeout(500);
+    if ((await field.inputValue()) !== 'hic') throw new Error(`输入框应收到 C：${await field.inputValue()}`);
+    const typedNotes = (await statuses(fixture)).filter(text => text.startsWith('Channels:') || text === reason);
+    if (typedNotes.length) throw new Error(`输入框聚焦时不应出现声道说明：${JSON.stringify(typedNotes)}`);
+    await fixture.screenshot({ path: path.join(dir, 'fixture-typing.png'), animations: 'disabled' });
+    await fixture.evaluate(() => document.querySelector('[aria-label="Fixture note"]')?.remove());
+    note('typing ignores the channel key');
+
+    cross = await context.newPage();
+    await cross.goto(`${origin}/cross`, { waitUntil: 'domcontentloaded' });
+    await cross.getByRole('button', { name: /volume pill/i }).waitFor({ state: 'visible', timeout: 15_000 });
+    await poll(() => cross.locator('#media').evaluate(element => element.currentSrc), value => String(value).includes('cdn.ottertap.test'), '跨域夹具应载入 cdn 上的音色');
+    await cross.bringToFront();
+    await cross.mouse.click(12, 12);
+    await cross.keyboard.press('KeyC');
+    const refused = cross.getByText(reason, { exact: true });
+    await refused.waitFor({ state: 'visible', timeout: 8_000 });
+    const during = await statuses(cross);
+    if (during.some(text => text.startsWith('Channels:'))) throw new Error(`跨域时不应出现成功字样：${JSON.stringify(during)}`);
+    await cross.screenshot({ path: path.join(dir, 'fixture-cross.png'), animations: 'disabled' });
+    await refused.waitFor({ state: 'hidden', timeout: 3_000 });
+    popup = await openActionPopup(context, cross);
+    const blocked = await poll(() => popup.evaluate(channelButton), value => value?.label === 'Channels: Stereo' && value.disabled === true && value.hint === reason, '弹出面板应禁用声道并给出同一句说明');
+    await popup.close();
+    popup = null;
+    note(`cross panel=${blocked.label}`);
+
+    await settings.bringToFront();
+    await settings.goto(`chrome-extension://${extensionId}/options.html#backup`, { waitUntil: 'domcontentloaded' });
+    const [download] = await Promise.all([settings.waitForEvent('download'), settings.getByRole('button', { name: 'Export settings', exact: true }).click()]);
+    const exportPath = path.join(dir, 'export.json');
+    await download.saveAs(exportPath);
+    const exported = JSON.parse(await readFile(exportPath, 'utf8'));
+    if (exported.settings?.keybinds?.channelNext !== 'c' || exported.settings?.keybinds?.toggle !== 'k') {
+      throw new Error(`导出应带上声道键且不改已有键：${JSON.stringify(exported.settings?.keybinds)}`);
+    }
+    await settings.goto(`chrome-extension://${extensionId}/options.html#shortcuts`, { waitUntil: 'domcontentloaded' });
+    await reset().click();
+    await poll(stored, value => value.keybinds?.channelNext === '' && value.keybinds?.toggle === 'k', '恢复默认后声道键应回到未绑定');
+    await focusFixture();
+    await fixture.keyboard.press('KeyC');
+    await fixture.waitForTimeout(500);
+    const afterReset = (await statuses(fixture)).filter(text => text.startsWith('Channels:') || text === reason);
+    if (afterReset.length) throw new Error(`恢复默认后 C 不应切换声道：${JSON.stringify(afterReset)}`);
+    await settings.bringToFront();
+    await settings.goto(`chrome-extension://${extensionId}/options.html#backup`, { waitUntil: 'domcontentloaded' });
+    await settings.locator('#backup input[type="file"]').setInputFiles(exportPath);
+    await settings.getByRole('button', { name: 'Replace settings', exact: true }).click();
+    await poll(stored, value => value.keybinds?.channelNext === 'c' && value.keybinds?.toggle === 'k', '导入应把声道键带回来，且不改已有键');
+    await focusFixture();
+    await fixture.keyboard.press('KeyC');
+    await toast(fixture, 'Channels: Mono');
+    note('imported key cycles again');
+    await settings.bringToFront();
+    await settings.goto(`chrome-extension://${extensionId}/options.html#shortcuts`, { waitUntil: 'domcontentloaded' });
+    await reset().click();
+    await poll(stored, value => value.keybinds?.channelNext === '' && value.keybinds?.toggle === 'k' && value.keybinds?.mirror === '', '结束时应恢复默认键');
+    await keyButton(settings, label).filter({ hasText: 'Not set' }).waitFor({ state: 'visible' });
+    if (!await reset().isDisabled()) throw new Error('恢复默认后按钮应禁用');
+    await section.screenshot({ path: path.join(dir, 'settings-restored.png'), animations: 'disabled' });
+    await focusFixture();
+    await fixture.keyboard.press('KeyC');
+    await fixture.waitForTimeout(400);
+    const finished = (await statuses(fixture)).filter(text => text.startsWith('Channels:'));
+    if (finished.length) throw new Error(`再次恢复默认后 C 不应切换：${JSON.stringify(finished)}`);
+    const prefs = JSON.stringify((await stored()).sitePrefs ?? {});
+    if (prefs !== '{}') throw new Error(`快捷键写入了 sitePrefs：${prefs}`);
+    const unknown = await unknownStorageKeys(worker);
+    if (unknown.length) throw new Error(`出现了未登记的存储键：${unknown.join(',')}`);
+    const state = {
+      ok: true,
+      permissions: registered.permissions,
+      suggested: registered.suggested,
+      conflict,
+      taken,
+      fullscreen: documentFullscreen,
+      imported: true,
+      restored: true,
+      sitePrefs: {},
+      unknownStorageKeys: unknown,
+    };
+    await writeFile(path.join(dir, 'state.json'), `${JSON.stringify(state, null, 2)}\n`);
+    return state;
+  } finally {
+    await popup?.close().catch(() => {});
+    await cross?.close().catch(() => {});
+    await fixture?.close().catch(() => {});
     await settings?.close().catch(() => {});
   }
 }

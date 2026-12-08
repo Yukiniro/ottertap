@@ -28,6 +28,7 @@ channelTakenOver: "Cette page contrôle déjà ce média : ses canaux ne peuvent
 cmdMute: "Couper ou rétablir le son"
 cmdPictureInPicture: "Activer ou quitter l'image dans l'image"
 cmdMirror: "Retourner la vidéo ou la rétablir"
+cmdChannelNext: "Passer au mode de canal suivant"
 cmdMarkSet: "Poser un repère de lecture"
 cmdMarkJump: "Aller au repère de lecture"
 cmdMediaPrev: "Choisir le média précédent"

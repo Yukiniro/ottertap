@@ -227,6 +227,15 @@ export function pipRequestFailureKey(error: unknown, readyState: number): PipFai
 const channelMessages = { stereo: 'channelStereo', mono: 'channelMono', left: 'channelLeft', right: 'channelRight' } as const;
 export const channelLabel = (mode: ChannelMode) => i18n.t(channelMessages[mode]);
 
+const channelFailureKeys = ['channelCrossOrigin', 'channelTakenOver', 'channelNeedsGesture'] as const;
+export type ChannelFailureKey = (typeof channelFailureKeys)[number];
+
+/** The same short note the panel already shows when a channel change is refused. */
+export function channelFailureKey(message: string): ChannelFailureKey | '' {
+  for (const key of channelFailureKeys) if (message === i18n.t(key)) return key;
+  return '';
+}
+
 function pictureInPictureError(error: DOMException, readyState: number) {
   return i18n.t(pipRequestFailureKey(error, readyState));
 }

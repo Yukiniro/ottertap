@@ -1,13 +1,14 @@
 import { i18n } from '#i18n';
+import { isChannelMode, nextChannelMode } from './amplifier';
 import { defaultKeybinds, pressedKey, type KeyPress, type Keybinds } from './keybinds';
-import { isPipFailureKey, lockedMedia } from './media';
+import { channelLabel, isPipFailureKey, lockedMedia } from './media';
 import { nextRate } from './rate';
 import { sleepMinutes } from './sleep-timer';
 import { actualSkipSeconds, hintSkipSeconds } from './skip';
 import { isSkipSeconds, normalizeCoarseStep, normalizeSkipSeconds, normalizeVolumeStep } from './settings';
 import { steppedVolume, volumeStepForWheel } from './volume';
 import { formatTime } from './utils';
-import type { MediaCommand, MediaState, PageState, WheelDirection } from './types';
+import type { ChannelMode, MediaCommand, MediaState, PageState, WheelDirection } from './types';
 
 export type HotkeyAction =
   | { type: 'volume'; delta: number }
@@ -26,11 +27,14 @@ export type HotkeyAction =
   /** Mute other audible tabs and unmute this one. Same batch as the panel button. */
   | { type: 'listenCurrent' }
   /** Restore the last mute-others or listen-current batch. */
-  | { type: 'undoMuteOthers' };
+  | { type: 'undoMuteOthers' }
+  /** Stereo → mono → left → right → stereo. The command carries the next mode. */
+  | { type: 'channel' };
 
 export type MirrorMarkHintKey = 'mirrorOnHint' | 'mirrorOffHint' | 'markSetHint' | 'markJumpHint';
 export type PipSuccessHintKey = 'pipOnHint' | 'pipOffHint';
-export type ActionHintKey = 'play' | 'paused' | 'skipBack' | 'skipForward' | 'mute' | 'unmute' | 'shortcutFrameBack' | 'shortcutFrameForward' | 'frameStepUnavailable' | 'audioSelectedHint' | 'mediaOnlyOne' | MirrorMarkHintKey | PipSuccessHintKey;
+export type ChannelCycleHintKey = `channelMode:${ChannelMode}`;
+export type ActionHintKey = 'play' | 'paused' | 'skipBack' | 'skipForward' | 'mute' | 'unmute' | 'shortcutFrameBack' | 'shortcutFrameForward' | 'frameStepUnavailable' | 'audioSelectedHint' | 'mediaOnlyOne' | MirrorMarkHintKey | PipSuccessHintKey | ChannelCycleHintKey;
 
 export const volumeGestureEvent = 'ottertap-volume-gesture';
 export const rateHintEvent = 'ottertap-rate';
@@ -64,10 +68,11 @@ export function hotkeyFromKeyboard(event: KeyInput, { singleKey = false, onMedia
     return name === 'm' ? { type: 'mute' } : null;
   }
   const name = pressedKey(event, keybinds);
-  // Frame keys, and any mirror, mark, media, picture-in-picture, sleep, listen-current, or undo key the user bound, work even when single-key mode is off.
+  // Frame keys, and any mirror, mark, channel, media, picture-in-picture, sleep, listen-current, or undo key the user bound, work even when single-key mode is off.
   if (name === keybinds.frameBack) return { type: 'frame', direction: -1 };
   if (name === keybinds.frameForward) return { type: 'frame', direction: 1 };
   if (keybinds.mirror && name === keybinds.mirror) return { type: 'mirror' };
+  if (keybinds.channelNext && name === keybinds.channelNext) return { type: 'channel' };
   if (keybinds.markSet && name === keybinds.markSet) return { type: 'mark', action: 'set' };
   if (keybinds.markJump && name === keybinds.markJump) return { type: 'mark', action: 'jump' };
   if (keybinds.mediaPrev && name === keybinds.mediaPrev) return { type: 'media', direction: -1 };
@@ -150,7 +155,7 @@ export function isHotkeyAction(value: unknown): value is HotkeyAction {
     return typeof amount === 'number' && Number.isFinite(amount) && Math.abs(amount) <= 150;
   }
   if (action.type === 'rate') return action.direction === 1 || action.direction === -1 || action.direction === 0;
-  if (action.type === 'toggle' || action.type === 'mute' || action.type === 'pip' || action.type === 'mirror') return true;
+  if (action.type === 'toggle' || action.type === 'mute' || action.type === 'pip' || action.type === 'mirror' || action.type === 'channel') return true;
   if (action.type === 'mark') return action.action === 'set' || action.action === 'jump';
   if (action.type === 'sleep') return action.action === 'start' || action.action === 'cancel';
   if (action.type === 'listenCurrent' || action.type === 'undoMuteOthers') return true;
@@ -186,6 +191,7 @@ export function commandForHotkey(action: HotkeyAction, media: MediaState, rememb
   if (action.type === 'mute') return { type: 'mute' };
   if (action.type === 'pip') return { type: 'pip' };
   if (action.type === 'mirror') return { type: 'mirror', value: media.mirrored !== true };
+  if (action.type === 'channel') return { type: 'channel', value: nextChannelMode(isChannelMode(media.channel) ? media.channel : undefined) };
   if (action.type === 'mark') return { type: 'mark', action: action.action };
   if (action.type === 'frame') return { type: 'frame', direction: action.direction };
   if (action.type === 'skip') {
@@ -218,6 +224,11 @@ export function pipSuccessHintKey(inPip: boolean): PipSuccessHintKey {
 }
 
 export function actionHintText(key: string, seconds?: number) {
+  if (key.startsWith('channelMode:')) {
+    const mode = key.slice('channelMode:'.length);
+    return isChannelMode(mode) ? i18n.t('channelModeLabel', { mode: channelLabel(mode) }) : '';
+  }
+  if (key === 'channelCrossOrigin' || key === 'channelTakenOver' || key === 'channelNeedsGesture') return i18n.t(key);
   if (key === 'skipBack' || key === 'skipForward') return i18n.t(key, { seconds: hintSkipSeconds(seconds) });
   if (key === 'resumeJumpHint') return i18n.t(key, { time: formatTime(seconds ?? 0) });
   if (key === 'sleepStartHint') {
@@ -237,6 +248,10 @@ export function actionHintKey(action: HotkeyAction, media: MediaState): ActionHi
   if (action.type === 'mirror' || action.type === 'mark') {
     const command = commandForHotkey(action, media);
     return command ? mirrorMarkHintKey(command) : '';
+  }
+  if (action.type === 'channel') {
+    const command = commandForHotkey(action, media);
+    return command?.type === 'channel' ? `channelMode:${command.value}` : '';
   }
   return '';
 }
@@ -309,7 +324,7 @@ export function createHotkeyInput(send: (action: HotkeyAction, target?: string) 
       held.add(id);
       if (event.altKey) useAlt();
       // A held key repeats. Mirror, marks, media steps, picture-in-picture, and sleep are one shot per press.
-      if (event.repeat && (action.type === 'mirror' || action.type === 'mark' || action.type === 'media' || action.type === 'pip' || action.type === 'sleep' || action.type === 'listenCurrent' || action.type === 'undoMuteOthers')) return true;
+      if (event.repeat && (action.type === 'mirror' || action.type === 'mark' || action.type === 'channel' || action.type === 'media' || action.type === 'pip' || action.type === 'sleep' || action.type === 'listenCurrent' || action.type === 'undoMuteOthers')) return true;
       queue(action, action.type === 'volume' ? target : undefined);
       return true;
     },

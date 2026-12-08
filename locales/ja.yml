@@ -28,6 +28,7 @@ channelTakenOver: "このページがメディアを制御しているため、�
 cmdMute: "ミュートまたは解除"
 cmdPictureInPicture: "ピクチャーインピクチャーを開始または終了"
 cmdMirror: "映像を左右反転または元に戻す"
+cmdChannelNext: "次のチャンネルに切り替える"
 cmdMarkSet: "再生位置にマークを付ける"
 cmdMarkJump: "マークした位置へ移動"
 cmdMediaPrev: "前のメディアを選ぶ"

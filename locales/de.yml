@@ -28,6 +28,7 @@ channelTakenOver: "Diese Seite steuert das Medium bereits, daher lassen sich die
 cmdMute: "Stummschalten oder Ton an"
 cmdPictureInPicture: "Bild-in-Bild starten oder beenden"
 cmdMirror: "Video horizontal spiegeln oder zurücksetzen"
+cmdChannelNext: "Zum nächsten Kanalmodus wechseln"
 cmdMarkSet: "Fortschrittsmarke setzen"
 cmdMarkJump: "Zur Fortschrittsmarke springen"
 cmdMediaPrev: "Vorheriges Medium auswählen"
