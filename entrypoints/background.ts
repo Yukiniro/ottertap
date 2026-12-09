@@ -2,7 +2,7 @@ import { i18n } from '#i18n';
 import { browser } from 'wxt/browser';
 import { extensionStore, settingsKey } from '../lib/extension-store';
 import { createSitePrefSession, isResumeExcluded, isSiteEnabled, mergeSettingsChange, normalizeSettings, withRememberedCommand } from '../lib/settings';
-import { cycleMediaId, frameFailureKey, isMediaCommand, keptSelection, lockedMedia, mirrorMarkFailureKey, pipFailureKey } from '../lib/media';
+import { channelFailureKey, cycleMediaId, frameFailureKey, isMediaCommand, keptSelection, lockedMedia, mirrorMarkFailureKey, pipFailureKey } from '../lib/media';
 import { actionForCommand } from '../lib/commands';
 import { actionHintKey, applySkipStep, applyVolumeStep, directedWheelNotches, isHotkeyAction, mirrorMarkHintKey, pipSuccessHintKey, planHotkey, shownPercent, type HotkeyAction } from '../lib/hotkey';
 import { nextRate } from '../lib/rate';
@@ -422,7 +422,7 @@ export default defineBackground(() => {
     const { media, failed, typing } = await collect(tabId);
     const saved = lockedId(tabId, media, failed);
     if (saved && !media.some(item => item.id === saved)) return false;
-    if (typing && (action.type === 'mirror' || action.type === 'mark')) return false;
+    if (typing && (action.type === 'mirror' || action.type === 'mark' || action.type === 'channel')) return false;
     const settings = await currentSettings();
     const plan = planHotkey({ host, enabled: true, media, selectedId: saved }, action, undefined, undefined, settings.skipWithRate);
     if (!plan) return false;
@@ -443,8 +443,13 @@ export default defineBackground(() => {
         const key = mirrorMarkFailureKey(error.message);
         if (key) { showAction(tabId, key); return true; }
       }
+      if (plan.command.type === 'channel' && error instanceof Error) {
+        const key = channelFailureKey(error.message);
+        if (key) { showAction(tabId, key); return true; }
+      }
       throw error;
     }
+    if (plan.command.type === 'channel') await rememberCommand(host, plan.command);
     const key = actionHintKey(action, plan.media);
     const jumped = plan.command.type === 'skip' ? Math.abs(plan.command.value) : undefined;
     if (key) showAction(tabId, key, action.type === 'skip' ? jumped : undefined);

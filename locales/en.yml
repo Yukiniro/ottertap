@@ -28,6 +28,7 @@ channelTakenOver: "This page already controls this media, so its channels cannot
 cmdMute: "Mute or unmute"
 cmdPictureInPicture: "Enter or exit picture-in-picture"
 cmdMirror: "Mirror or restore the video"
+cmdChannelNext: "Switch to the next channel mode"
 cmdMarkSet: "Set a progress mark"
 cmdMarkJump: "Jump to the progress mark"
 cmdMediaPrev: "Select the previous media"

@@ -19,6 +19,7 @@ export const keybindActions = [
   'sleepCancel',
   'listenCurrent',
   'undoMuteOthers',
+  'channelNext',
 ] as const;
 export type KeybindAction = (typeof keybindActions)[number];
 export type Keybinds = Record<KeybindAction, string>;
@@ -43,6 +44,7 @@ export const defaultKeybinds: Keybinds = {
   sleepCancel: '',
   listenCurrent: '',
   undoMuteOthers: '',
+  channelNext: '',
 };
 
 /** Single-key mode arrows. They can't be rebound, so a custom key may not take them. */

@@ -594,6 +594,7 @@ export function SettingsPage({ back }: { back?: () => void }) {
     sleepCancel: i18n.t('cmdSleepCancel'),
     listenCurrent: i18n.t('cmdListenCurrent'),
     undoMuteOthers: i18n.t('cmdUndoMuteOthers'),
+    channelNext: i18n.t('cmdChannelNext'),
     volumeUp: i18n.t('shortcutVolumeUp', { percent: volumeStep }),
     volumeDown: i18n.t('shortcutVolumeDown', { percent: volumeStep })
   };
@@ -828,6 +829,7 @@ export function SettingsPage({ back }: { back?: () => void }) {
             { id: 'frame-back', key: keyButton('frameBack'), description: ownerLabels.frameBack },
             { id: 'frame-forward', key: keyButton('frameForward'), description: ownerLabels.frameForward },
             { id: 'mirror', key: keyButton('mirror'), description: ownerLabels.mirror },
+            { id: 'channel-next', key: keyButton('channelNext'), description: ownerLabels.channelNext },
             { id: 'mark-set', key: keyButton('markSet'), description: ownerLabels.markSet },
             { id: 'mark-jump', key: keyButton('markJump'), description: ownerLabels.markJump },
             { id: 'media-prev', key: keyButton('mediaPrev'), description: ownerLabels.mediaPrev },
@@ -842,7 +844,7 @@ export function SettingsPage({ back }: { back?: () => void }) {
             { id: 'speed-reset', key: 'Alt + 0', description: i18n.t('shortcutSpeedReset') },
             { id: 'mute', key: 'Alt + M', description: i18n.t('cmdMute') }
           ]} />
-          {keyErrorFor(['frameBack', 'frameForward', 'mirror', 'markSet', 'markJump', 'mediaPrev', 'mediaNext', 'pip', 'sleepStart', 'sleepCancel', 'listenCurrent', 'undoMuteOthers'])}
+          {keyErrorFor(['frameBack', 'frameForward', 'mirror', 'channelNext', 'markSet', 'markJump', 'mediaPrev', 'mediaNext', 'pip', 'sleepStart', 'sleepCancel', 'listenCurrent', 'undoMuteOthers'])}
           <p className="mt-3 text-xs leading-5 text-muted-foreground">{i18n.t('shortcutsMac')}</p>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">{i18n.t('shortcutsRateKeys')}</p>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">{i18n.t('shortcutsFrameKeys', { back: keyText(keybinds.frameBack), forward: keyText(keybinds.frameForward) })}</p>
