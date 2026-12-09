@@ -879,10 +879,10 @@ export default defineBackground(() => {
         const mediaId = typeof message.id === 'string' && /^\d+:\d+$/.test(message.id) ? message.id : '';
         if (message.type === 'read') {
           if (!enabled) return { host, enabled, media: [], selectedId: '' };
-          // Only the panel (an extension page) pays for the ledger read; the in-page pill skips it.
+          // The panel and the volume pill both read the existing ledger. No new key.
           // Exclusion follows each media's own document host, like the save gate: an excluded iframe
           // inside an unexcluded page shows no resume controls for that media.
-          const attachResume = sender.tab ? (media: MediaState[]) => media : async (media: MediaState[]) => {
+          const attachResume = async (media: MediaState[]) => {
             const keys = [...new Set(media.filter(item => !isResumeExcluded(item.host ?? '', settings.resumeExcludedSites)).map(item => item.resumeKey).filter((key): key is string => typeof key === 'string'))];
             if (!keys.length) return media;
             const stored = await browser.storage.local.get(keys);
