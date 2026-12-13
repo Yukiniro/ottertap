@@ -1,5 +1,31 @@
 # ottertap-extension
 
+## 1.10.0
+
+### Minor Changes
+
+- [#207](https://github.com/Yukiniro/ottertap/pull/207) [`03ce506`](https://github.com/Yukiniro/ottertap/commit/03ce506e96a84100150651b369598ab2001c53ba) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 当前媒体开始播放时，可以自动静音其他正在出声的标签。默认关闭。
+
+- [#222](https://github.com/Yukiniro/ottertap/pull/222) [`ce3a011`](https://github.com/Yukiniro/ottertap/commit/ce3a0112631a9dd1b22cf8dc4f6d1ba7e389f2b0) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 页内快捷键和浏览器扩展命令可以绑定「切换到下一档声道」。没有默认键。成功时页面顶部短暂显示当前声道。
+
+- [#218](https://github.com/Yukiniro/ottertap/pull/218) [`04e5250`](https://github.com/Yukiniro/ottertap/commit/04e52507e639d3d43197d43e16890148895708c3) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 展开音量药丸后，可在「更多」里切换立体声、单声道、只听左声道和只听右声道。
+
+- [#220](https://github.com/Yukiniro/ottertap/pull/220) [`ac920a6`](https://github.com/Yukiniro/ottertap/commit/ac920a64ceab2f0cb887d498df223261ad23726f) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 展开音量药丸后，可在「更多」里设标记并跳回同一时刻。
+
+- [#219](https://github.com/Yukiniro/ottertap/pull/219) [`201fdb3`](https://github.com/Yukiniro/ottertap/commit/201fdb306b9ec4ef9e17bc578c799b398a43e0f0) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 展开音量药丸后，可在「更多」里开关当前视频的水平镜像。
+
+- [#223](https://github.com/Yukiniro/ottertap/pull/223) [`a752201`](https://github.com/Yukiniro/ottertap/commit/a752201cf2f145be457a31610fca527aedb49e50) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 展开音量药丸后，本条媒体有已存接着看进度时，可在「更多」里跳到接着看或清除接着看。
+
+- [#221](https://github.com/Yukiniro/ottertap/pull/221) [`fcb7ce6`](https://github.com/Yukiniro/ottertap/commit/fcb7ce6137fc3ac53d951092811ed44b5ee6b207) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 展开音量药丸后，可在「更多」里按默认时长开始睡眠定时，进行中可取消或再续 15 分钟。
+
+- [#206](https://github.com/Yukiniro/ottertap/pull/206) [`cf64abc`](https://github.com/Yukiniro/ottertap/commit/cf64abc1dc4777ba48d338ba551965e6d2f989e8) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 弹出面板可以只听当前标签：静音其他正在发声的标签，并在当前标签被浏览器静音时取消静音。
+
+- [#205](https://github.com/Yukiniro/ottertap/pull/205) [`0f8c8ca`](https://github.com/Yukiniro/ottertap/commit/0f8c8ca3835dbb1a0fb0419da63738dddc6a73ee) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 弹出面板可以撤销最近一次实际静音的其他标签，只恢复仍能证明属于这次操作的标签。
+
+- [#209](https://github.com/Yukiniro/ottertap/pull/209) [`be76542`](https://github.com/Yukiniro/ottertap/commit/be76542fa2d9c8f8258d3409ca02d76fdb48843c) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 静音其他、只听当前和撤销真实成功后，面板、页内快捷键、扩展命令和自动静音都会在页面上给出一条短提示。自动静音的设置说明写清了默认关闭、只改浏览器标签静音、只撤销可归属的上一批、5 秒冷却。
+
+- [#208](https://github.com/Yukiniro/ottertap/pull/208) [`ab2d964`](https://github.com/Yukiniro/ottertap/commit/ab2d9640b7479ea400ac9a3a21cf69376f964fa2) Thanks [@Yukiniro](https://github.com/Yukiniro)! - 页内快捷键和浏览器扩展命令可以绑定「只听当前」和「撤销上一次静音其他」。两条都没有默认键。
+
 ## 1.9.0
 
 ### Minor Changes
